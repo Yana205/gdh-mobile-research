@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sources — Match &amp; Merge X-ray</title>
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header class="site-head wrap">
+  <div class="eyebrow">GameDevelopHer · mobile research</div>
+  <nav class="toplinks" aria-label="Site"><a href="./">← All games</a><a href="gdd.html">📄 GDD template</a></nav>
+</header>
+<main class="wrap">
+  <article class="article">
+    <h1>Sources</h1>
+    <p class="muted">Every video, article and store page behind the X-rays, grouped by game. Built from <code>data/games.json</code>.</p>
+    <div id="list"><p class="muted">Loading…</p></div>
+    <section id="extra"></section>
+  </article>
+</main>
+<footer class="site-foot wrap">Extra notes come from <code>data/sources-extra.md</code>.</footer>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+(async () => {
+  const list = document.getElementById('list'), extra = document.getElementById('extra');
+  const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+  const ok = u => { try { return /^https?:$/.test(new URL(u).protocol); } catch (e) { return false; } };
+  try {
+    const data = await (await fetch('data/games.json', { cache: 'no-cache' })).json();
+    list.innerHTML = '';
+    let total = 0;
+    data.groups.forEach(grp => {
+      if (!grp.games.length) return;
+      list.append(el('h2', null, grp.label));
+      grp.games.forEach(g => {
+        const items = [], seen = new Set();
+        const add = (t, u, s) => { if (!ok(u) || seen.has(u)) return; seen.add(u); items.push({ t, u, s }); };
+        (g.sources || []).forEach(s => add(s.t, s.u, 'source'));
+        if (g.glance?.video?.u) add(g.glance.video.t || 'Gameplay video', g.glance.video.u, 'video');
+        Object.entries(g.glance?.stores || {}).forEach(([k, u]) => u && add(k === 'ios' ? 'App Store' : 'Google Play', u, 'store'));
+        (g.vids || []).forEach(v => add(v.t, v.u, v.s || (v.doc ? 'article' : 'video')));
+        const box = el('div', 'srcgame'); box.id = 'src-' + g.key;
+        const h3 = el('h3'); const a = el('a', null, g.tab); a.href = './#' + g.key; h3.append(a); box.append(h3);
+        const ul = el('ul');
+        items.forEach(x => { const li = el('li'); const l = el('a', null, x.t); l.href = x.u; l.target = '_blank'; l.rel = 'noopener'; li.append(l, ' ', el('span', 's', x.s)); ul.append(li); });
+        if (!items.length) ul.append(el('li', 'todo', 'No sources yet.'));
+        total += items.length; box.append(ul); list.append(box);
+      });
+    });
+    list.prepend(el('p', 'muted', `${total} links across ${data.groups.reduce((n, g) => n + g.games.length, 0)} games.`));
+  } catch (e) { console.error(e); list.textContent = 'Could not load data/games.json.'; }
+  try { const md = await (await fetch('data/sources-extra.md', { cache: 'no-cache' })).text(); extra.innerHTML = marked.parse(md); }
+  catch (e) { console.error(e); }
+})();
+</script>
+</body>
+</html>

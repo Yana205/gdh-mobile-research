@@ -1,0 +1,138 @@
+# data/games.json schema
+
+The whole site is driven by `data/games.json`. No build step: edit the JSON, commit, and GitHub Pages serves it.
+Validate before committing: `python3 -m json.tool data/games.json > /dev/null`.
+
+## Top level
+
+```json
+{ "version": 1, "groups": [ Group, ... ] }
+```
+
+### Group
+
+| field | type | notes |
+|---|---|---|
+| `id` | string | Stable id, used by the filter chips. Current ids: `swap`, `blast`, `chain`, `rising`, `merge2`, `tray`, `concepts`. |
+| `label` | string | Chip + section heading. |
+| `blurb` | string | One-line description under the heading. |
+| `games` | Game[] | Order = card order. An empty array shows a "research in progress" placeholder. |
+| `concept` | bool, optional | `true` for original GameDevelopHer ideas. Every game in the group is badged "Original idea · not a market game". |
+
+## Game
+
+Fields marked **engine** drive the X-ray demo; change them carefully.
+
+| field | type | notes |
+|---|---|---|
+| `key` | string | Unique, URL-safe. Used as the card id and deep link: `index.html#rm`. |
+| `tab` | string | Game name shown on the card. |
+| `studio` | string | `"Studio · genre"`. The part before `·` is the studio, the part after is the genre chip. |
+| `scene` | string | **engine.** Board stand-in, see [Scenes](#scenes-and-fx). |
+| `custom` | string, optional | **engine.** Use a hand-coded demo instead of the data-driven one. Only value today: `"matchMasters"`. With `custom`, the JS defines the input logic; `rows`/`tour` in JSON still provide labels and the walk-through. |
+| `title` | string | Heading of the X-ray diagram. |
+| `intro` | string (HTML allowed: `<b>`) | Lead paragraph in the detail view and the first narration line. |
+| `counters` | `[{k, label, v}]` | **engine.** HUD numbers. `k` is the state key used by `delta`/`needs`, `v` the start value. |
+| `meter` | `{k, label, max}`, optional | **engine.** Shows counter `k` as a progress bar instead of a pill. |
+| `skin` | `{r,b,g,y,p}` emoji map, optional | **engine.** Grid scenes: draw these emoji on the five tile colours. |
+| `items` | string[], optional | **engine.** `tray` scene: emoji used for the item pile (default 7 items). Needs at least 4 for `trayfull`. |
+| `rows` | Row[] | **engine.** One row per player input. |
+| `tour` | `[[rowId, branchKey, caption?, holdMs?], ...]` | **engine.** Walk-through steps. Unknown `rowId` is skipped; unknown `branchKey` falls back to the row's first button. |
+| `takes` | string[] | "We take →" chips (mechanics worth copying). Also the fallback for "Why it works". |
+| `vids` | `[{t, s, u, doc?}]` | Watch / read links. `s` = site label, `doc: true` = article icon instead of video. First YouTube link gives the card thumbnail. |
+| `pitch` | `{oneLiner, twist, booster, goal, art}`, optional | Concepts only: the pitch shown on the card. |
+| `concept` | bool, optional | Set automatically for games in a `concept` group. |
+| `glance` | Glance | At-a-glance card content (all optional, use `null` / `[]` when unknown). |
+| `details` | Details | Detail tabs (all optional). |
+| `sources` | `[{t, u}]` | Research sources; listed in the Sources tab and on `sources.html`. |
+
+### Row (engine)
+
+```json
+{ "id": "swipe", "input": "Swipe tile", "ctx": "match shape?" | null, "branches": [Branch, ...] }
+```
+
+- `input`: the input node (purple). `ctx`: the lookup node (green); `null` means no lookup, the input goes straight to the action.
+- Each **branch** is one outcome of that input:
+
+| field | notes |
+|---|---|
+| `key` | Unique within the row. Referenced by `tour`. |
+| `action` | Action node text. |
+| `mech`, `recv`, `sys[0]`, `sys[1]` | Mechanic → receivers → systems nodes (yellow). Omit any you don't need. |
+| `blocked` | `true` = the lookup refuses (pink node). Blocked branches get no button unless `button: true`. A row's first non-button blocked branch is what plays when another branch's `needs` are not met. |
+| `button` | Show a button for a blocked branch (e.g. "No match: swap back"). |
+| `fx` | Board animation to play, see below. Unknown names are ignored safely (the X-ray still runs). |
+| `delta` | `{counterKey: number | "=N"}` applied after the fx. Numbers add, `"=N"` sets. Values never go below 0. |
+| `needs` | `{counterKey: min}`; if not met, the row's blocked branch plays instead. `null` = always allowed. |
+| `say` | Narration (HTML `<b>` allowed). |
+| `from` | Small purple tag above the action node, e.g. `"from Royal Match"`. |
+
+## Scenes and fx
+
+| `scene` | Board | fx values it understands |
+|---|---|---|
+| `swap` | 6×6 gem grid (swap match-3) | `match3`, `match4`, `match5`, `matchL`, `star`, `swapback`, `rowclear`, `rocket`, `colclear`, `bomb`, `colorclear`, `smash`, `shuffle`, plus any grid fx below |
+| `blast` | 6×6 cube grid (tap-blast, rising stack) | `blast` (2–4), `blast3` (3–4), `blast5`, `blast7`, `blast9`, `blastbig` (5–9), `tapsingle`, `rise`, plus any grid fx |
+| `chain` | 6×6 grid (connect / draw a line) | `chain` (3–4), `chain5`, `chain8`, `tapsingle`, plus any grid fx |
+| `merge` | 6×5 merge board with a generator | `spawn`, `spawn2`, `merge`, `bigmerge`, `fuse`, `move`, `snap`, `deliver`, `build`, `zap3`, `toggle` |
+| `tray` | Item pile + 7-slot collection tray (triple / tile match) | `pick`, `triple`, `trayfull`, `magnet`, `undo`, `shuffle` |
+
+`swap`, `blast` and `chain` share one grid engine, so every grid fx works on all three (the scene only changes the tile look).
+
+**Generic fx (every scene):** `nope` (shake the board), `win` (level-clear banner), `gameover` (game-over banner), `none` (no board change).
+
+### Tray fx in detail
+
+| fx | what it shows |
+|---|---|
+| `pick` | Tap one item: it flies into the tray, next to its twins. |
+| `triple` | Items land until three match, then the three clear with a burst. |
+| `trayfull` | Fills all 7 slots without a triple, shows the "Tray full" fail banner, then empties the tray. |
+| `magnet` | Booster: pulls three of one kind out of the pile and clears them. |
+| `undo` | The last item put in the tray goes back to its spot in the pile. |
+| `shuffle` | The pile reshuffles. |
+
+Example tray game (add to the `tray` group):
+
+```json
+{ "key": "mf", "tab": "Match Factory!", "studio": "Peak · triple match", "scene": "tray", "title": "Tap three, clear the tray",
+  "intro": "Tap items off the pile into a 7-slot tray. Three of a kind clear; a full tray fails the level.",
+  "counters": [{"k":"slots","label":"free slots","v":7},{"k":"goal","label":"goal items","v":0}],
+  "rows": [{"id":"tap","input":"Tap item","ctx":"triple in tray?","branches":[
+    {"key":"pick","action":"Into the tray","mech":"Fill a slot","recv":"Tray","sys":["Slot −1"],"fx":"pick","delta":{"slots":-1}},
+    {"key":"triple","action":"Third of a kind","mech":"Clear triple","recv":"Tray · Goals","sys":["Slots +3","Goal +3"],"fx":"triple","delta":{"goal":3}},
+    {"key":"full","action":"Tray full: fail","blocked":true,"button":true,"fx":"trayfull"}]}],
+  "tour": [["tap","pick"],["tap","triple"],["tap","full"]],
+  "takes": [], "vids": [], "sources": [] }
+```
+
+(Add `glance` and `details` objects as described below.)
+
+## Glance
+
+```json
+{
+  "stores": { "ios": "https://apps.apple.com/..." | null, "android": "https://play.google.com/..." | null },
+  "studio": "Dream Games" | null,        // overrides the studio part of `studio`
+  "launched": "2021" | null,             // shown next to the studio
+  "why": ["short bullet", "...", "..."], // 3 bullets; falls back to `takes`
+  "stats": [{ "label": "downloads", "value": "200M+" }], // first 3 shown
+  "shots": ["https://.../screenshot1.jpg"],  // portrait phone screenshots, lazy-loaded, tap to enlarge
+  "gif": "https://.../loop.gif" | null,      // replaces the YouTube thumbnail
+  "video": { "t": "Gameplay", "u": "https://www.youtube.com/watch?v=..." } | null // preferred video, listed first
+}
+```
+
+## Details
+
+```json
+{
+  "rules": ["One rule per line"],
+  "screens": [{ "name": "Map", "desc": "What the player sees and does here" }],
+  "monetization": { "currencies": [], "iap": [], "ads": "string or null", "sinks": [], "liveops": [], "social": [] },
+  "flow": ["Ordered", "core-loop", "steps"]
+}
+```
+
+Empty fields show a "not researched yet" note. Only `http(s)` URLs are rendered as links or images.

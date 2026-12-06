@@ -1,0 +1,4015 @@
+{
+ "version": 1,
+ "groups": [
+  {
+   "id": "swap",
+   "label": "Swap match-3",
+   "blurb": "Swap two neighbours to line up 3+. Bigger shapes leave power-ups; goals must be met before moves run out.",
+   "games": [
+    {
+     "key": "rm",
+     "tab": "Royal Match",
+     "studio": "Dream Games · match-3",
+     "scene": "swap",
+     "title": "Power-ups that chase goals",
+     "intro": "Swap two neighbours to line up 3+. Bigger shapes leave power-ups (Rocket, Propeller, TNT, Light Ball) that crack obstacles before moves run out; wins pay stars that restore the King's castle.",
+     "counters": [
+      {
+       "k": "moves",
+       "label": "moves left",
+       "v": 20
+      },
+      {
+       "k": "goal",
+       "label": "obstacles cleared",
+       "v": 0
+      },
+      {
+       "k": "power",
+       "label": "power-ups on board",
+       "v": 0
+      },
+      {
+       "k": "stars",
+       "label": "stars",
+       "v": 0
+      }
+     ],
+     "rows": [
+      {
+       "id": "swipe",
+       "input": "Swipe tile",
+       "ctx": "match shape?",
+       "branches": [
+        {
+         "key": "m3",
+         "action": "Match 3",
+         "mech": "Clear 3 + hit neighbours",
+         "recv": "Board · Obstacles",
+         "sys": [
+          "Cascade: fall + refill",
+          "Goal +3"
+         ],
+         "fx": "match3",
+         "delta": {
+          "moves": -1,
+          "goal": 3
+         },
+         "needs": null,
+         "say": "Three in a line clear and damage the boxes beside them. Gravity refills from the top, so one swap can chain into cascades.",
+         "from": null
+        },
+        {
+         "key": "m4",
+         "action": "4 in a line → Rocket",
+         "mech": "Spawn power-up",
+         "recv": "Board · Power-ups",
+         "sys": [
+          "Rocket on moved tile",
+          "Goal +2"
+         ],
+         "fx": "match4",
+         "delta": {
+          "moves": -1,
+          "goal": 2,
+          "power": 1
+         },
+         "needs": null,
+         "say": "Four in a row leave a Rocket on the tile you moved. A 2x2 square instead makes a Propeller that flies to a goal tile.",
+         "from": null
+        },
+        {
+         "key": "mL",
+         "action": "L or T → TNT",
+         "mech": "Spawn power-up",
+         "recv": "Board · Power-ups",
+         "sys": [
+          "TNT at the corner",
+          "Goal +2"
+         ],
+         "fx": "matchL",
+         "delta": {
+          "moves": -1,
+          "goal": 2,
+          "power": 1
+         },
+         "needs": null,
+         "say": "Same swipe, different shape: an L or T match leaves TNT, which later blasts the area around it.",
+         "from": null
+        },
+        {
+         "key": "m5",
+         "action": "5 in a line → Light Ball",
+         "mech": "Spawn power-up",
+         "recv": "Board · Power-ups",
+         "sys": [
+          "Light Ball spawns",
+          "Goal +3"
+         ],
+         "fx": "match5",
+         "delta": {
+          "moves": -1,
+          "goal": 3,
+          "power": 1
+         },
+         "needs": null,
+         "say": "Five in a line is the rarest shape and pays the strongest piece: a Light Ball that wipes every tile of one colour.",
+         "from": null
+        },
+        {
+         "key": "none",
+         "action": "No match: swap back",
+         "blocked": true,
+         "button": true,
+         "fx": "swapback",
+         "say": "No line forms, so the tiles slide back. No move is spent; the lookup simply refuses the action."
+        }
+       ]
+      },
+      {
+       "id": "tap",
+       "input": "Tap power-up",
+       "ctx": "which power-up?",
+       "branches": [
+        {
+         "key": "rocket",
+         "action": "Fire Rocket",
+         "mech": "Clear a full row",
+         "recv": "Row · Obstacles",
+         "sys": [
+          "Goal +4",
+          "Cascade: fall + refill"
+         ],
+         "fx": "rowclear",
+         "delta": {
+          "moves": -1,
+          "goal": 4,
+          "power": -1
+         },
+         "needs": {
+          "power": 1
+         },
+         "say": "The Rocket shoots across its line, hitting every obstacle in the way. Power-ups are how you reach goals that plain matches can't.",
+         "from": null
+        },
+        {
+         "key": "light",
+         "action": "Fire Light Ball",
+         "mech": "Clear one colour",
+         "recv": "Board · Obstacles",
+         "sys": [
+          "Goal +5",
+          "Big cascade refill"
+         ],
+         "fx": "colorclear",
+         "delta": {
+          "moves": -1,
+          "goal": 5,
+          "power": -1
+         },
+         "needs": {
+          "power": 1
+         },
+         "say": "The Light Ball removes every tile of one colour, damaging obstacles next to each. Swapping it into another power-up combines them.",
+         "from": null
+        },
+        {
+         "key": "nopow",
+         "action": "No power-up on board",
+         "blocked": true,
+         "fx": "nope",
+         "say": "Nothing to fire yet. The lookup finds no power-up, so you have to build one with a bigger match first."
+        }
+       ]
+      },
+      {
+       "id": "win",
+       "input": "Last obstacle hit",
+       "ctx": "all goals met?",
+       "branches": [
+        {
+         "key": "win",
+         "action": "Level won",
+         "mech": "Pay stars + coins",
+         "recv": "Castle · Wallet",
+         "sys": [
+          "Star → castle task",
+          "Streak → Butler's Gift"
+         ],
+         "fx": "win",
+         "delta": {
+          "stars": 1
+         },
+         "needs": {
+          "goal": 12
+         },
+         "say": "Clearing every goal wins the level. The star is spent on castle restoration tasks, and win streaks unlock free starting boosters.",
+         "from": null
+        },
+        {
+         "key": "notyet",
+         "action": "Goals left: keep going",
+         "blocked": true,
+         "fx": "nope",
+         "say": "Obstacles remain, so no win yet. Run out of moves here and the game offers +5 moves for coins: its main sink."
+        }
+       ]
+      },
+      {
+       "id": "boost",
+       "input": "Pick pre-level booster",
+       "ctx": null,
+       "branches": [
+        {
+         "key": "tnt",
+         "action": "Start with TNT",
+         "mech": "Pre-placed power-up",
+         "recv": "Board · Inventory",
+         "sys": [
+          "Inventory −1 TNT",
+          "Coins restock boosters"
+         ],
+         "fx": "bomb",
+         "delta": {
+          "goal": 3
+         },
+         "needs": null,
+         "say": "Before the level, you pick boosters (Rocket, TNT, Light Ball) that start on the board. Spending inventory buys a head start on hard levels.",
+         "from": "pre-level booster"
+        }
+       ]
+      }
+     ],
+     "tour": [
+      [
+       "swipe",
+       "m3",
+       "Match 3 cracks boxes, board cascades"
+      ],
+      [
+       "tap",
+       "rocket",
+       "No power-up yet → blocked"
+      ],
+      [
+       "swipe",
+       "m4",
+       "4 in a line → Rocket"
+      ],
+      [
+       "tap",
+       "rocket",
+       "Rocket clears a whole row",
+       600
+      ],
+      [
+       "swipe",
+       "none",
+       "No match → swap back, no move lost"
+      ],
+      [
+       "win",
+       "win",
+       "Goals left → no win yet"
+      ],
+      [
+       "swipe",
+       "m5",
+       "5 in a line → Light Ball"
+      ],
+      [
+       "tap",
+       "light",
+       "Light Ball wipes one colour"
+      ],
+      [
+       "win",
+       "win",
+       "Goals met → star for the castle",
+       600
+      ]
+     ],
+     "takes": [
+      "Shape-coded power-ups",
+      "Free failed swaps",
+      "Stars fund castle"
+     ],
+     "vids": [
+      {
+       "t": "Gameplay · part 1",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=BI_yENVLHRY"
+      },
+      {
+       "t": "Levels 1–16",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=FYU6x5lFmuI"
+      },
+      {
+       "t": "Full walkthrough · part 1",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=X_9fOs7vvVU"
+      },
+      {
+       "t": "Royal Match: the new king?",
+       "s": "Deconstructor of Fun",
+       "u": "https://www.deconstructoroffun.com/blog/2021/3/21/royal-match-the-new-king-from-turkey",
+       "doc": true
+      }
+     ],
+     "glance": {
+      "stores": {
+       "ios": null,
+       "android": null
+      },
+      "studio": null,
+      "launched": null,
+      "why": [],
+      "stats": [],
+      "shots": [],
+      "gif": null,
+      "video": null
+     },
+     "details": {
+      "rules": [],
+      "screens": [],
+      "monetization": {
+       "currencies": [],
+       "iap": [],
+       "ads": null,
+       "sinks": [],
+       "liveops": [],
+       "social": []
+      },
+      "flow": []
+     },
+     "sources": []
+    },
+    {
+     "key": "ccs",
+     "tab": "Candy Crush Saga",
+     "studio": "King · match-3",
+     "scene": "swap",
+     "title": "Stripes, wraps, colour bombs",
+     "intro": "Swap neighbouring candies to match 3+. Four in a line makes a Striped candy, L/T a Wrapped one, five a Color Bomb (a 2x2 square now makes a Fish); clear the jelly within the move limit.",
+     "counters": [
+      {
+       "k": "moves",
+       "label": "moves left",
+       "v": 20
+      },
+      {
+       "k": "jelly",
+       "label": "jelly cleared",
+       "v": 0
+      },
+      {
+       "k": "special",
+       "label": "special candies",
+       "v": 0
+      }
+     ],
+     "rows": [
+      {
+       "id": "swipe",
+       "input": "Swipe candy",
+       "ctx": "match shape?",
+       "branches": [
+        {
+         "key": "m3",
+         "action": "Match 3",
+         "mech": "Clear 3 candies",
+         "recv": "Board · Jelly",
+         "sys": [
+          "Cascade: fall + refill",
+          "Jelly +3"
+         ],
+         "fx": "match3",
+         "delta": {
+          "moves": -1,
+          "jelly": 3
+         },
+         "needs": null,
+         "say": "Three candies in a line clear and the jelly under them goes. New candies fall in, and lucky cascades are free extra matches.",
+         "from": null
+        },
+        {
+         "key": "m4",
+         "action": "4 in a line → Striped",
+         "mech": "Spawn special candy",
+         "recv": "Board · Specials",
+         "sys": [
+          "Stripes follow the line",
+          "Jelly +2"
+         ],
+         "fx": "match4",
+         "delta": {
+          "moves": -1,
+          "jelly": 2,
+          "special": 1
+         },
+         "needs": null,
+         "say": "Four in a line leave a Striped candy. Its stripes depend on the direction of your swipe, which sets the line it clears.",
+         "from": null
+        },
+        {
+         "key": "mL",
+         "action": "L or T → Wrapped",
+         "mech": "Spawn special candy",
+         "recv": "Board · Specials",
+         "sys": [
+          "Wrapped explodes twice",
+          "Jelly +2"
+         ],
+         "fx": "matchL",
+         "delta": {
+          "moves": -1,
+          "jelly": 2,
+          "special": 1
+         },
+         "needs": null,
+         "say": "An L or T shape makes a Wrapped candy, which blasts the area around it twice. Same input, different shape, different tool.",
+         "from": null
+        },
+        {
+         "key": "m5",
+         "action": "5 in a line → Color Bomb",
+         "mech": "Spawn special candy",
+         "recv": "Board · Specials",
+         "sys": [
+          "Color Bomb spawns",
+          "Jelly +3"
+         ],
+         "fx": "match5",
+         "delta": {
+          "moves": -1,
+          "jelly": 3,
+          "special": 1
+         },
+         "needs": null,
+         "say": "Five in a line make the Color Bomb, the special the whole genre copied. It has no colour of its own.",
+         "from": null
+        },
+        {
+         "key": "none",
+         "action": "No match: swap back",
+         "blocked": true,
+         "button": true,
+         "fx": "swapback",
+         "say": "No line forms, so the candies swap back and the move counter stays put."
+        }
+       ]
+      },
+      {
+       "id": "special",
+       "input": "Swap special candy",
+       "ctx": "which special?",
+       "branches": [
+        {
+         "key": "striped",
+         "action": "Fire Striped candy",
+         "mech": "Clear a full row",
+         "recv": "Row · Jelly",
+         "sys": [
+          "Jelly +4",
+          "Cascade: fall + refill"
+         ],
+         "fx": "rowclear",
+         "delta": {
+          "moves": -1,
+          "jelly": 4,
+          "special": -1
+         },
+         "needs": {
+          "special": 1
+         },
+         "say": "Matching the Striped candy fires it along its stripe line, clearing jelly in places your swaps can't reach.",
+         "from": null
+        },
+        {
+         "key": "cbomb",
+         "action": "Color Bomb + candy",
+         "mech": "Clear that colour",
+         "recv": "Board · Jelly",
+         "sys": [
+          "Jelly +5",
+          "Big cascade refill"
+         ],
+         "fx": "colorclear",
+         "delta": {
+          "moves": -1,
+          "jelly": 5,
+          "special": -1
+         },
+         "needs": {
+          "special": 1
+         },
+         "say": "Swap the Color Bomb with any candy and every candy of that colour vanishes. Swap two specials together for even bigger combos.",
+         "from": null
+        },
+        {
+         "key": "nospec",
+         "action": "No special on board",
+         "blocked": true,
+         "fx": "nope",
+         "say": "There's no special candy to fire yet. You need a match of four or more first."
+        }
+       ]
+      },
+      {
+       "id": "hammer",
+       "input": "Tap Lollipop Hammer",
+       "ctx": null,
+       "branches": [
+        {
+         "key": "smash",
+         "action": "Smash one candy",
+         "mech": "Remove tile, no move",
+         "recv": "Board · Inventory",
+         "sys": [
+          "Inventory −1 hammer",
+          "Gold bars restock it"
+         ],
+         "fx": "smash",
+         "delta": {
+          "jelly": 1
+         },
+         "needs": null,
+         "say": "The in-game booster removes any single candy or blocker without spending a move. It's the paid way out of a stuck board.",
+         "from": "in-game booster"
+        }
+       ]
+      },
+      {
+       "id": "win",
+       "input": "Last jelly cleared",
+       "ctx": "all jelly gone?",
+       "branches": [
+        {
+         "key": "sugar",
+         "action": "Sugar Crush!",
+         "mech": "Leftover moves → bonus",
+         "recv": "Score · Saga map",
+         "sys": [
+          "Moves turn into specials",
+          "Next map level unlocks"
+         ],
+         "fx": "win",
+         "delta": {
+          "moves": "=0"
+         },
+         "needs": {
+          "jelly": 12
+         },
+         "say": "With goals done, leftover moves become specials that detonate for bonus score. The win moves you one node further on the saga map.",
+         "from": null
+        },
+        {
+         "key": "notyet",
+         "action": "Jelly left: keep going",
+         "blocked": true,
+         "fx": "nope",
+         "say": "Jelly remains, so no win yet. Run out of moves and you lose a life unless you buy +5 moves."
+        }
+       ]
+      }
+     ],
+     "tour": [
+      [
+       "swipe",
+       "m3",
+       "Match 3 → jelly underneath clears"
+      ],
+      [
+       "special",
+       "striped",
+       "No special yet → blocked"
+      ],
+      [
+       "swipe",
+       "m4",
+       "4 in a line → Striped candy"
+      ],
+      [
+       "special",
+       "striped",
+       "Striped fires a whole row",
+       600
+      ],
+      [
+       "swipe",
+       "none",
+       "No match → candies swap back"
+      ],
+      [
+       "win",
+       "sugar",
+       "Jelly left → no win yet"
+      ],
+      [
+       "swipe",
+       "m5",
+       "5 in a line → Color Bomb"
+      ],
+      [
+       "special",
+       "cbomb",
+       "Color Bomb clears one colour"
+      ],
+      [
+       "win",
+       "sugar",
+       "All jelly gone → Sugar Crush",
+       600
+      ]
+     ],
+     "takes": [
+      "Shape → power mapping",
+      "Specials combine",
+      "Sugar Crush payoff"
+     ],
+     "vids": [
+      {
+       "t": "Gameplay · puzzle through candy",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=QBYydx2enhQ"
+      },
+      {
+       "t": "Tutorial · levels 1–10",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=HS9iNa3JvcU"
+      },
+      {
+       "t": "Latest version on iPad Pro",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=vxkBVBbfNUw"
+      },
+      {
+       "t": "How the Fish was rebuilt",
+       "s": "PocketGamer.biz",
+       "u": "https://www.pocketgamer.biz/how-player-feedback-memes-and-rebuilt-architecture-led-to-candy-crushs-fish-30",
+       "doc": true
+      }
+     ],
+     "glance": {
+      "stores": {
+       "ios": null,
+       "android": null
+      },
+      "studio": null,
+      "launched": null,
+      "why": [],
+      "stats": [],
+      "shots": [],
+      "gif": null,
+      "video": null
+     },
+     "details": {
+      "rules": [],
+      "screens": [],
+      "monetization": {
+       "currencies": [],
+       "iap": [],
+       "ads": null,
+       "sinks": [],
+       "liveops": [],
+       "social": []
+      },
+      "flow": []
+     },
+     "sources": []
+    },
+    {
+     "key": "mm",
+     "tab": "Match Masters",
+     "studio": "Candivore · PvP match-3",
+     "scene": "swap",
+     "custom": "matchMasters",
+     "title": "One swipe, four outcomes",
+     "intro": "PvP match-3: two players share one board and take turns, two moves each.",
+     "rows": [
+      {
+       "id": "stake",
+       "input": "Tap Play with booster",
+       "ctx": "booster owned?",
+       "branches": [
+        {
+         "key": "ok",
+         "action": "Stake booster",
+         "mech": "Booster = entry fee",
+         "recv": "Match",
+         "sys": [
+          "Win: booster returns",
+          "Lose: booster gone"
+         ]
+        },
+        {
+         "key": "no",
+         "blocked": true,
+         "action": "Blocked: none left"
+        }
+       ]
+      },
+      {
+       "id": "swipe",
+       "input": "Swipe gem",
+       "ctx": "turn + match size",
+       "branches": [
+        {
+         "key": "m3",
+         "action": "Match 3",
+         "mech": "Clear gems",
+         "recv": "Board · Score",
+         "sys": [
+          "Cascade: fall + refill",
+          "Score +1 per gem"
+         ]
+        },
+        {
+         "key": "m4",
+         "action": "Match 4 or 5",
+         "mech": "Special gem",
+         "recv": "Board · Turn",
+         "sys": [
+          "Line · Bomb · Lightning",
+          "Extra move"
+         ]
+        },
+        {
+         "key": "star",
+         "action": "Match my star colour",
+         "mech": "Charge booster",
+         "recv": "Booster meter",
+         "sys": [
+          "Charge: full at 6",
+          "Rival charges on red"
+         ]
+        },
+        {
+         "key": "none",
+         "blocked": true,
+         "action": "No match: swap back"
+        }
+       ]
+      },
+      {
+       "id": "boost",
+       "input": "Tap booster",
+       "ctx": "charged?",
+       "branches": [
+        {
+         "key": "fire",
+         "action": "Fire booster",
+         "mech": "Booster power",
+         "recv": "Board · Score",
+         "sys": [
+          "Free action, no move",
+          "30+ boosters, rarity tiers"
+         ]
+        },
+        {
+         "key": "no",
+         "blocked": true,
+         "action": "Blocked: not charged"
+        }
+       ]
+      },
+      {
+       "id": "perk",
+       "input": "Tap perk",
+       "ctx": "used yet?",
+       "branches": [
+        {
+         "key": "use",
+         "action": "Use perk",
+         "mech": "Hammer / Shuffle",
+         "recv": "Board",
+         "sys": [
+          "Once per match",
+          "Free action, no move"
+         ]
+        },
+        {
+         "key": "no",
+         "blocked": true,
+         "action": "Blocked: already used"
+        }
+       ]
+      }
+     ],
+     "tour": [
+      [
+       "swipe",
+       "m3",
+       "Swipe → lookup checks match size → Match 3"
+      ],
+      [
+       "swipe",
+       "m4",
+       "Same input, bigger match → another branch"
+      ],
+      [
+       "swipe",
+       "star",
+       "Star colour → charges the booster"
+      ],
+      [
+       "boost",
+       "fire",
+       "Booster not full yet → blocked",
+       300
+      ],
+      [
+       "swipe",
+       "star",
+       "Another star match fills the meter"
+      ],
+      [
+       "boost",
+       "fire",
+       "Now it fires: free action",
+       500
+      ],
+      [
+       "swipe",
+       "none",
+       "No match → swap back, nothing fires"
+      ],
+      [
+       "perk",
+       "use",
+       "Perk: once per match"
+      ]
+     ],
+     "takes": [
+      "Limited moves",
+      "Charge-up booster",
+      "Bonus move for big plays"
+     ],
+     "vids": [
+      {
+       "t": "Gameplay · PvP board",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=ywMch5AXNhc"
+      },
+      {
+       "t": "Gameplay · part 1",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=jra8LV0-0k4"
+      },
+      {
+       "t": "Official trailer",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=KjaTsSGBb3Q"
+      },
+      {
+       "t": "Deconstruction",
+       "s": "Naavik",
+       "u": "https://naavik.co/deep-dives/match-masters-deconstruction/",
+       "doc": true
+      }
+     ],
+     "glance": {
+      "stores": {
+       "ios": null,
+       "android": null
+      },
+      "studio": null,
+      "launched": null,
+      "why": [],
+      "stats": [],
+      "shots": [],
+      "gif": null,
+      "video": null
+     },
+     "details": {
+      "rules": [],
+      "screens": [],
+      "monetization": {
+       "currencies": [],
+       "iap": [],
+       "ads": null,
+       "sinks": [],
+       "liveops": [],
+       "social": []
+      },
+      "flow": []
+     },
+     "sources": []
+    }
+   ]
+  },
+  {
+   "id": "blast",
+   "label": "Tap-blast / match-2",
+   "blurb": "No swapping: tap any group of 2+ touching same-colour pieces. Group size decides the power-up.",
+   "games": [
+    {
+     "key": "tb",
+     "tab": "Toon Blast",
+     "studio": "Peak · tap-blast puzzle",
+     "scene": "blast",
+     "title": "Tap groups, pop combos",
+     "intro": "No swapping: tap any group of 2+ touching same-colour cubes to pop it. Bigger groups leave a Rocket, Bomb or Disco Ball, and level goals must drop before moves run out.",
+     "counters": [
+      {
+       "k": "moves",
+       "label": "moves left",
+       "v": 25
+      },
+      {
+       "k": "goal",
+       "label": "goal items",
+       "v": 0
+      },
+      {
+       "k": "power",
+       "label": "power-ups on board",
+       "v": 0
+      },
+      {
+       "k": "stars",
+       "label": "stars",
+       "v": 0
+      }
+     ],
+     "rows": [
+      {
+       "id": "tap",
+       "input": "Tap cube group",
+       "ctx": "group size?",
+       "branches": [
+        {
+         "key": "g2",
+         "action": "Pop 2–4 cubes",
+         "mech": "Clear group",
+         "recv": "Board · Goals",
+         "sys": [
+          "Cascade: fall + refill",
+          "Goal +3"
+         ],
+         "fx": "blast",
+         "delta": {
+          "moves": -1,
+          "goal": 3
+         },
+         "needs": null,
+         "say": "Tap anywhere on a cluster of two or more same-colour cubes and the whole cluster pops. One tap, no swap: the fastest input in the genre.",
+         "from": null
+        },
+        {
+         "key": "g5",
+         "action": "5–6 cubes → Rocket",
+         "mech": "Spawn power-up",
+         "recv": "Board · Power-ups",
+         "sys": [
+          "Rocket where you tapped",
+          "Goal +3"
+         ],
+         "fx": "blast5",
+         "delta": {
+          "moves": -1,
+          "goal": 3,
+          "power": 1
+         },
+         "needs": null,
+         "say": "Pop five or more and a Rocket appears on the tapped cube. Its direction is random, so you plan around it.",
+         "from": null
+        },
+        {
+         "key": "g7",
+         "action": "7–8 cubes → Bomb",
+         "mech": "Spawn power-up",
+         "recv": "Board · Power-ups",
+         "sys": [
+          "Bomb where you tapped",
+          "Goal +3"
+         ],
+         "fx": "blast7",
+         "delta": {
+          "moves": -1,
+          "goal": 3,
+          "power": 1
+         },
+         "needs": null,
+         "say": "Seven or more cubes leave a Bomb. Cubes show a hint icon before you tap, so you can see what a group will make.",
+         "from": null
+        },
+        {
+         "key": "g9",
+         "action": "9+ cubes → Disco Ball",
+         "mech": "Spawn power-up",
+         "recv": "Board · Power-ups",
+         "sys": [
+          "Disco Ball spawns",
+          "Goal +3"
+         ],
+         "fx": "blast9",
+         "delta": {
+          "moves": -1,
+          "goal": 3,
+          "power": 1
+         },
+         "needs": null,
+         "say": "Nine or more cubes make a Disco Ball, the top tier. Growing big groups instead of popping small ones is the core skill.",
+         "from": null
+        },
+        {
+         "key": "lone",
+         "action": "Lone cube: nothing pops",
+         "blocked": true,
+         "button": true,
+         "fx": "tapsingle",
+         "say": "A single cube has no group, so the tap does nothing and no move is spent. Probing the board is free."
+        }
+       ]
+      },
+      {
+       "id": "power",
+       "input": "Tap power-up",
+       "ctx": "which power-up?",
+       "branches": [
+        {
+         "key": "rocket",
+         "action": "Fire Rocket",
+         "mech": "Clear row or column",
+         "recv": "Line · Goals",
+         "sys": [
+          "Goal +4",
+          "Cascade: fall + refill"
+         ],
+         "fx": "rocket",
+         "delta": {
+          "moves": -1,
+          "goal": 4,
+          "power": -1
+         },
+         "needs": {
+          "power": 1
+         },
+         "say": "Tapping the Rocket clears its whole line. Tap one next to another power-up and they merge into a bigger combo.",
+         "from": null
+        },
+        {
+         "key": "bomb",
+         "action": "Fire Bomb",
+         "mech": "Blast the area",
+         "recv": "Area · Goals",
+         "sys": [
+          "Goal +4",
+          "Cascade: fall + refill"
+         ],
+         "fx": "bomb",
+         "delta": {
+          "moves": -1,
+          "goal": 4,
+          "power": -1
+         },
+         "needs": {
+          "power": 1
+         },
+         "say": "The Bomb clears every cube around it, great for boxes and blockers that colour matches can't reach.",
+         "from": null
+        },
+        {
+         "key": "disco",
+         "action": "Fire Disco Ball",
+         "mech": "Clear one colour",
+         "recv": "Board · Goals",
+         "sys": [
+          "Goal +5",
+          "Big cascade refill"
+         ],
+         "fx": "colorclear",
+         "delta": {
+          "moves": -1,
+          "goal": 5,
+          "power": -1
+         },
+         "needs": {
+          "power": 1
+         },
+         "say": "The Disco Ball pops every cube of its colour at once, usually the biggest single swing toward the goal.",
+         "from": null
+        },
+        {
+         "key": "nopow",
+         "action": "No power-up on board",
+         "blocked": true,
+         "fx": "nope",
+         "say": "Nothing to fire yet. The lookup finds no power-up, so you need a group of 5+ first."
+        }
+       ]
+      },
+      {
+       "id": "win",
+       "input": "Last goal drops",
+       "ctx": "all goals met?",
+       "branches": [
+        {
+         "key": "win",
+         "action": "Level won",
+         "mech": "Pay stars + coins",
+         "recv": "Star Chest · Team",
+         "sys": [
+          "Stars fill Star Chest",
+          "Coins → boosters, team"
+         ],
+         "fx": "win",
+         "delta": {
+          "stars": 1
+         },
+         "needs": {
+          "goal": 12
+         },
+         "say": "All goals collected wins the level. Stars fill a chest of boosters, and team play and events turn solo wins into social progress.",
+         "from": null
+        },
+        {
+         "key": "notyet",
+         "action": "Goals left: keep popping",
+         "blocked": true,
+         "fx": "nope",
+         "say": "Goals remain, so no win yet. Out of moves, the game offers extra moves for coins, the classic near-miss sink."
+        }
+       ]
+      }
+     ],
+     "tour": [
+      [
+       "tap",
+       "g2",
+       "Tap a group of 2+ → it pops"
+      ],
+      [
+       "tap",
+       "lone",
+       "Lone cube → nothing, no move spent"
+      ],
+      [
+       "power",
+       "rocket",
+       "No power-up yet → blocked"
+      ],
+      [
+       "tap",
+       "g5",
+       "5+ cubes leave a Rocket"
+      ],
+      [
+       "power",
+       "rocket",
+       "Rocket clears a whole line",
+       600
+      ],
+      [
+       "win",
+       "win",
+       "Goals left → no win yet"
+      ],
+      [
+       "tap",
+       "g9",
+       "9+ cubes → Disco Ball"
+      ],
+      [
+       "power",
+       "disco",
+       "Disco Ball pops one colour"
+      ],
+      [
+       "win",
+       "win",
+       "Goals met → stars to the chest",
+       600
+      ]
+     ],
+     "takes": [
+      "One-tap input",
+      "Group size = reward",
+      "Free dead taps"
+     ],
+     "vids": [
+      {
+       "t": "Gameplay · part 1, combos",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=vSU-1j2MrAE"
+      },
+      {
+       "t": "Levels 1–10",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=jWHJqZGBQhI"
+      },
+      {
+       "t": "New update review",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=08tgYfrxZFQ"
+      },
+      {
+       "t": "Toon Blast tips and tricks",
+       "s": "Pocket Gamer",
+       "u": "https://www.pocketgamer.com/toon-blast/toon-blast-cheats-tips-and-tricks/",
+       "doc": true
+      }
+     ],
+     "glance": {
+      "stores": {
+       "ios": null,
+       "android": null
+      },
+      "studio": null,
+      "launched": null,
+      "why": [],
+      "stats": [],
+      "shots": [],
+      "gif": null,
+      "video": null
+     },
+     "details": {
+      "rules": [],
+      "screens": [],
+      "monetization": {
+       "currencies": [],
+       "iap": [],
+       "ads": null,
+       "sinks": [],
+       "liveops": [],
+       "social": []
+      },
+      "flow": []
+     },
+     "sources": []
+    }
+   ]
+  },
+  {
+   "id": "chain",
+   "label": "Connect / chain",
+   "blurb": "Drag one line through neighbouring same-colour pieces. Line length decides the payoff.",
+   "games": [
+    {
+     "key": "bf",
+     "tab": "Best Fiends",
+     "studio": "Seriously (Playtika) · connect",
+     "scene": "chain",
+     "title": "Draw lines, fiends attack",
+     "intro": "Drag one line through 3+ neighbouring same-colour pieces (diagonals count). Each colour feeds the matching fiend on your five-bug team, who hurls damage at the slug and charges a special; beat the slug before moves run out.",
+     "counters": [
+      {
+       "k": "moves",
+       "label": "moves left",
+       "v": 20
+      },
+      {
+       "k": "dmg",
+       "label": "damage to slug",
+       "v": 0
+      },
+      {
+       "k": "charge",
+       "label": "Temper's special",
+       "v": 3
+      }
+     ],
+     "meter": {
+      "k": "charge",
+      "label": "Temper's special",
+      "max": 6
+     },
+     "rows": [
+      {
+       "id": "drag",
+       "input": "Drag line",
+       "ctx": "line length?",
+       "branches": [
+        {
+         "key": "c3",
+         "action": "Connect 3–4",
+         "mech": "Colour fiend attacks",
+         "recv": "Fiend team · Slug",
+         "sys": [
+          "Damage by colour affinity",
+          "Fall + refill"
+         ],
+         "fx": "chain",
+         "delta": {
+          "moves": -1,
+          "dmg": 6,
+          "charge": 1
+         },
+         "needs": null,
+         "say": "The pieces fly to the fiend of that colour, who attacks the slug. Matching Temper's colour also tops up his special meter.",
+         "from": null
+        },
+        {
+         "key": "c5",
+         "action": "Connect 5+ → diamond",
+         "mech": "Bigger hit + bonus drop",
+         "recv": "Slug · Wallet",
+         "sys": [
+          "Longer line = more damage",
+          "Diamond chance up"
+         ],
+         "fx": "chain5",
+         "delta": {
+          "moves": -1,
+          "dmg": 15,
+          "charge": 2
+         },
+         "needs": null,
+         "say": "Same gesture, longer line: damage scales with length and long chains make diamonds more likely to drop. The stand-in shows that as a charged piece.",
+         "from": null
+        },
+        {
+         "key": "c8",
+         "action": "Huge chain → Slugmageddon",
+         "mech": "Team-wide mega attack",
+         "recv": "All fiends · Slug",
+         "sys": [
+          "Overkill hits next slug",
+          "Charge +3"
+         ],
+         "fx": "chain8",
+         "delta": {
+          "moves": -1,
+          "dmg": 30,
+          "charge": 3
+         },
+         "needs": null,
+         "say": "A very long line sets off a Slugmageddon hit. Damage beyond the slug's health carries over to the next slug, so big chains are never wasted.",
+         "from": null
+        },
+        {
+         "key": "short",
+         "action": "Line of 1–2: nothing",
+         "blocked": true,
+         "button": true,
+         "fx": "tapsingle",
+         "say": "Too short to count. The line snaps back, no move is spent and nobody attacks: the lookup just refuses it."
+        }
+       ]
+      },
+      {
+       "id": "fiend",
+       "input": "Tap Temper",
+       "ctx": "special charged?",
+       "branches": [
+        {
+         "key": "fire",
+         "action": "Fire horizontal bomb",
+         "mech": "Clear a row",
+         "recv": "Row · Slug",
+         "sys": [
+          "Charge resets to 0",
+          "Fall + refill"
+         ],
+         "fx": "rowclear",
+         "delta": {
+          "dmg": 10,
+          "charge": "=0"
+         },
+         "needs": {
+          "charge": 6
+         },
+         "say": "With a full meter, tapping Temper blasts a row (5 tiles at level 1, 13 at level 20). It costs no move, then the meter empties.",
+         "from": null
+        },
+        {
+         "key": "notready",
+         "action": "Not charged: no special",
+         "blocked": true,
+         "fx": "nope",
+         "say": "The meter isn't full, so the tap only shows Temper's stats. Connect more of his colour to charge him."
+        }
+       ]
+      },
+      {
+       "id": "slug",
+       "input": "Attack lands",
+       "ctx": "slug health gone?",
+       "branches": [
+        {
+         "key": "win",
+         "action": "Slug defeated",
+         "mech": "Rescue a fiend",
+         "recv": "Map · Team",
+         "sys": [
+          "Stars + gold reward",
+          "Freed fiend joins team"
+         ],
+         "fx": "win",
+         "delta": {},
+         "needs": {
+          "dmg": 60
+         },
+         "say": "Beating the slug clears the level. Boss wins free a kidnapped fiend, who joins the team with a new colour and special.",
+         "from": null
+        },
+        {
+         "key": "alive",
+         "action": "Slug still up: keep going",
+         "blocked": true,
+         "fx": "nope",
+         "say": "The slug has health left. Run out of moves here and you lose the energy spent to play the level."
+        }
+       ]
+      },
+      {
+       "id": "meta",
+       "input": "Upgrade fiend",
+       "ctx": null,
+       "branches": [
+        {
+         "key": "lvl",
+         "action": "Spend gold + meteormites",
+         "mech": "Raise attack stat",
+         "recv": "Fiend · Wallet",
+         "sys": [
+          "Temper attack 150 → 900",
+          "Evolve: bigger special"
+         ],
+         "fx": "none",
+         "delta": {},
+         "needs": null,
+         "say": "Outside levels, gold and meteormites level fiends and evolve them (caterpillar to butterfly), so every line hits harder. Energy gates how often you play.",
+         "from": "meta loop"
+        }
+       ]
+      }
+     ],
+     "tour": [
+      [
+       "drag",
+       "c3",
+       "Connect 3 → fiend hits slug"
+      ],
+      [
+       "fiend",
+       "fire",
+       "Special not charged → blocked"
+      ],
+      [
+       "drag",
+       "short",
+       "2-piece line → nothing happens"
+      ],
+      [
+       "drag",
+       "c5",
+       "5+ line → bigger hit, diamond"
+      ],
+      [
+       "fiend",
+       "fire",
+       "Charged → Temper's row bomb",
+       600
+      ],
+      [
+       "slug",
+       "win",
+       "Slug still standing → keep going"
+      ],
+      [
+       "drag",
+       "c8",
+       "Huge chain → Slugmageddon",
+       600
+      ],
+      [
+       "slug",
+       "win",
+       "Slug down → fiend rescued",
+       600
+      ],
+      [
+       "meta",
+       "lvl",
+       "Gold + meteormites level fiends"
+      ]
+     ],
+     "takes": [
+      "Colour feeds a hero",
+      "Line length = damage",
+      "Overkill carries over"
+     ],
+     "vids": [
+      {
+       "t": "Levels 1–20",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=B_NXEBrqlCw"
+      },
+      {
+       "t": "Levels 11–20, no boosters",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=kC3455Gc2i0"
+      },
+      {
+       "t": "Levels 26–50",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=ES2WeQ0yaOg"
+      },
+      {
+       "t": "Bugs battle slugs (launch)",
+       "s": "Pocket Gamer",
+       "u": "https://www.pocketgamer.com/best-fiends/cute-bugs-battle-slimy-slugs-in-best-fiends-a-new-mix-of-tile-matching-puzzler-a",
+       "doc": true
+      }
+     ],
+     "glance": {
+      "stores": {
+       "ios": null,
+       "android": null
+      },
+      "studio": null,
+      "launched": null,
+      "why": [],
+      "stats": [],
+      "shots": [],
+      "gif": null,
+      "video": null
+     },
+     "details": {
+      "rules": [],
+      "screens": [],
+      "monetization": {
+       "currencies": [],
+       "iap": [],
+       "ads": null,
+       "sinks": [],
+       "liveops": [],
+       "social": []
+      },
+      "flow": []
+     },
+     "sources": []
+    }
+   ]
+  },
+  {
+   "id": "rising",
+   "label": "Rising stack",
+   "blurb": "The board keeps pushing up from below. Clear groups fast, or wait for a bigger payout and risk the top.",
+   "games": [
+    {
+     "key": "cc",
+     "tab": "Cash Cow",
+     "studio": "Webkinz (Ganz) · rising tap-match",
+     "scene": "blast",
+     "title": "Bottles rise, you cash in",
+     "intro": "Tap groups of 3+ matching milk bottles. The stack keeps rising toward the top; bigger groups pay more money. Fill the money meter to level up, and don't let a bottle touch the top.",
+     "counters": [
+      {
+       "k": "money",
+       "label": "money",
+       "v": 0
+      },
+      {
+       "k": "height",
+       "label": "rows to spare",
+       "v": 3
+      },
+      {
+       "k": "meter",
+       "label": "Money meter",
+       "v": 2
+      }
+     ],
+     "meter": {
+      "k": "meter",
+      "label": "Money meter → next level",
+      "max": 6
+     },
+     "skin": {
+      "r": "🥛",
+      "b": "🥛",
+      "g": "🥛",
+      "y": "🥛",
+      "p": "🥛"
+     },
+     "rows": [
+      {
+       "id": "tap",
+       "input": "Tap bottle group",
+       "ctx": "group size?",
+       "branches": [
+        {
+         "key": "small",
+         "action": "Group of 3–4",
+         "mech": "Remove bottles",
+         "recv": "Board · Money",
+         "sys": [
+          "Bottles settle down",
+          "Money +"
+         ],
+         "fx": "blast3",
+         "delta": {
+          "money": 3,
+          "meter": 1
+         },
+         "say": "Tap 3 or more touching bottles of one colour: they are removed and pay out."
+        },
+        {
+         "key": "big",
+         "action": "Group of 5+",
+         "mech": "Bigger payout",
+         "recv": "Money meter",
+         "sys": [
+          "Bigger groups pay more",
+          "Meter fills faster"
+         ],
+         "fx": "blastbig",
+         "delta": {
+          "money": 10,
+          "meter": 2
+         },
+         "say": "A bigger group pays much more and fills the money meter faster."
+        },
+        {
+         "key": "one",
+         "action": "Under 3: nothing",
+         "blocked": true,
+         "button": true,
+         "fx": "tapsingle",
+         "say": "Fewer than 3 bottles: nothing happens. The stack keeps rising anyway."
+        }
+       ]
+      },
+      {
+       "id": "rise",
+       "input": "Timer ticks",
+       "ctx": "touching the top?",
+       "branches": [
+        {
+         "key": "up",
+         "action": "Row rises",
+         "mech": "Stack pushes up",
+         "recv": "Board",
+         "sys": [
+          "Constant time pressure",
+          "One row less to spare"
+         ],
+         "fx": "rise",
+         "delta": {
+          "height": -1
+         },
+         "needs": {
+          "height": 1
+         },
+         "say": "Bottles are constantly moving toward the top: a new row pushes the stack up."
+        },
+        {
+         "key": "over",
+         "action": "Touches the top",
+         "blocked": true,
+         "fx": "gameover",
+         "say": "A bottle touched the top: game over."
+        }
+       ]
+      },
+      {
+       "id": "add",
+       "input": "Tap ADD ROW",
+       "ctx": null,
+       "branches": [
+        {
+         "key": "add",
+         "action": "Add a row now",
+         "mech": "Speed up on purpose",
+         "recv": "Board",
+         "sys": [
+          "More bottles to match",
+          "Less room to spare"
+         ],
+         "fx": "rise",
+         "delta": {
+          "height": -1
+         },
+         "say": "ADD ROW brings the next row in early: more to match, less room to spare."
+        }
+       ]
+      },
+      {
+       "id": "meter",
+       "input": "Money meter full",
+       "ctx": "meter full?",
+       "branches": [
+        {
+         "key": "next",
+         "action": "Next level",
+         "mech": "Level up",
+         "recv": "Level",
+         "sys": [
+          "Fresh board",
+          "KinzCash to your account"
+         ],
+         "fx": "win",
+         "delta": {
+          "meter": "=0",
+          "height": "=3"
+         },
+         "needs": {
+          "meter": 6
+         },
+         "say": "The money meter is full: on to the next level."
+        },
+        {
+         "key": "wait",
+         "action": "Keep collecting",
+         "blocked": true,
+         "fx": "nope",
+         "say": "The meter isn't full yet. Keep clearing groups, bigger ones fill it faster."
+        }
+       ]
+      }
+     ],
+     "tour": [
+      [
+       "tap",
+       "small",
+       "Tap 3+ matching bottles → removed, money +"
+      ],
+      [
+       "rise",
+       "up",
+       "Timer: the stack rises one row"
+      ],
+      [
+       "tap",
+       "one",
+       "Under 3 bottles: nothing happens"
+      ],
+      [
+       "tap",
+       "big",
+       "Bigger group → bigger payout"
+      ],
+      [
+       "meter",
+       "next",
+       "Meter not full yet → keep collecting"
+      ],
+      [
+       "tap",
+       "big",
+       "Another big group fills the meter"
+      ],
+      [
+       "meter",
+       "next",
+       "Money meter full → next level",
+       500
+      ],
+      [
+       "add",
+       "add",
+       "ADD ROW: more pressure on purpose"
+      ],
+      [
+       "rise",
+       "up",
+       "Rising again…"
+      ],
+      [
+       "rise",
+       "up",
+       "One row from the top"
+      ],
+      [
+       "rise",
+       "up",
+       "Touches the top → game over",
+       600
+      ]
+     ],
+     "takes": [
+      "Rising stack = time pressure",
+      "Minimum group of 3",
+      "ADD ROW risk/reward"
+     ],
+     "vids": [
+      {
+       "t": "Cash Cow trophy tutorial",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=-6xx3R7GVEI"
+      },
+      {
+       "t": "Webkinz: Cash Cow",
+       "s": "App Store",
+       "u": "https://apps.apple.com/us/app/id1456291876",
+       "doc": true
+      }
+     ],
+     "glance": {
+      "stores": {
+       "ios": null,
+       "android": null
+      },
+      "studio": null,
+      "launched": null,
+      "why": [],
+      "stats": [],
+      "shots": [],
+      "gif": null,
+      "video": null
+     },
+     "details": {
+      "rules": [],
+      "screens": [],
+      "monetization": {
+       "currencies": [],
+       "iap": [],
+       "ads": null,
+       "sinks": [],
+       "liveops": [],
+       "social": []
+      },
+      "flow": []
+     },
+     "sources": []
+    }
+   ]
+  },
+  {
+   "id": "merge2",
+   "label": "Merge-2",
+   "blurb": "Tap generators, merge twins up a chain, spend the results on orders, tasks and story.",
+   "games": [
+    {
+     "key": "mmn",
+     "tab": "Merge Mansion",
+     "studio": "Metacore · merge-2 + story",
+     "scene": "merge",
+     "title": "Dry toolboxes, diamond bubbles",
+     "intro": "Tap generators for tools, merge them up, and spend them on Grandma's garden and mansion tasks that move the mystery forward. Generators hold a few charges, then run dry and recharge. Press <b>Walk-through</b> or any input.",
+     "counters": [
+      {
+       "k": "energy",
+       "label": "energy",
+       "v": 5
+      },
+      {
+       "k": "charges",
+       "label": "toolbox charges",
+       "v": 2
+      },
+      {
+       "k": "diamonds",
+       "label": "diamonds",
+       "v": 12
+      },
+      {
+       "k": "items",
+       "label": "task items",
+       "v": 0
+      }
+     ],
+     "meter": {
+      "k": "charges",
+      "label": "Toolbox charges",
+      "max": 3
+     },
+     "rows": [
+      {
+       "id": "gen",
+       "input": "Tap toolbox",
+       "ctx": "charges + energy?",
+       "branches": [
+        {
+         "key": "spawn",
+         "action": "Drop item",
+         "mech": "Generate item",
+         "recv": "Board · Toolbox",
+         "sys": [
+          "Energy −1 per tap",
+          "Charges run dry, recharge"
+         ],
+         "fx": "spawn",
+         "delta": {
+          "energy": -1,
+          "charges": -1
+         },
+         "needs": {
+          "energy": 1,
+          "charges": 1
+         },
+         "say": "Each tap costs energy and one of the toolbox's charges. Two clocks gate you: your energy and the generator's own recharge.",
+         "from": "twist vs Travel Town"
+        },
+        {
+         "key": "dry",
+         "action": "Dry: recharge timer",
+         "blocked": true,
+         "fx": "nope",
+         "say": "The toolbox is out of charges. Energy alone is not enough: wait for its timer or pay diamonds to skip it."
+        }
+       ]
+      },
+      {
+       "id": "drag",
+       "input": "Drag item",
+       "ctx": "what's under it?",
+       "branches": [
+        {
+         "key": "twin",
+         "action": "Onto twin",
+         "mech": "Merge 2 → next level",
+         "recv": "Item chain · Bubble",
+         "sys": [
+          "Chain climbs to task tool",
+          "Sometimes drops a bubble"
+         ],
+         "fx": "merge",
+         "delta": {
+          "items": 1
+         },
+         "needs": null,
+         "say": "Two twins merge one level up, toward the tool a task asks for. Now and then a merge also floats out a bubbled copy."
+        },
+        {
+         "key": "snap",
+         "action": "Not a twin: snaps back",
+         "blocked": true,
+         "fx": "snap",
+         "say": "Different items do not merge. It snaps back and nothing downstream fires.",
+         "button": true
+        }
+       ]
+      },
+      {
+       "id": "gem",
+       "input": "Spend diamonds",
+       "ctx": "bubble or timer?",
+       "branches": [
+        {
+         "key": "bubble",
+         "action": "Pop bubble",
+         "mech": "Buy duplicate",
+         "recv": "Board · Diamonds",
+         "sys": [
+          "Timed: pops if ignored",
+          "Free twin to merge with"
+         ],
+         "fx": "spawn",
+         "delta": {
+          "diamonds": -8
+         },
+         "needs": {
+          "diamonds": 8
+         },
+         "say": "A bubbled copy sits on the board with a countdown. Pay diamonds and it becomes a real item; wait and it is gone.",
+         "from": "twist vs Travel Town"
+        },
+        {
+         "key": "skip",
+         "action": "Skip recharge",
+         "mech": "Refill charges",
+         "recv": "Toolbox · Diamonds",
+         "sys": [
+          "Diamonds buy time",
+          "Charges back to full"
+         ],
+         "fx": "toggle",
+         "delta": {
+          "diamonds": -6,
+          "charges": "=3"
+         },
+         "needs": {
+          "diamonds": 6
+         },
+         "say": "Diamonds skip the generator's recharge timer, so the toolbox can drop items again right away."
+        },
+        {
+         "key": "poor",
+         "action": "Too few diamonds",
+         "blocked": true,
+         "fx": "nope",
+         "say": "Not enough diamonds. The bubble's timer runs out and it pops: the shop pressure point."
+        }
+       ]
+      },
+      {
+       "id": "task",
+       "input": "Tap task",
+       "ctx": "tools on board?",
+       "branches": [
+        {
+         "key": "done",
+         "action": "Complete task",
+         "mech": "Clear garden task",
+         "recv": "Task list · Story",
+         "sys": [
+          "Items consumed → XP",
+          "Next area + story beat"
+         ],
+         "fx": "deliver",
+         "delta": {
+          "items": -2
+         },
+         "needs": {
+          "items": 2
+         },
+         "say": "The task takes the tools off the board and pays XP. Finished tasks reveal the next room or garden plot and a story beat."
+        },
+        {
+         "key": "miss",
+         "action": "Missing tool: keep merging",
+         "blocked": true,
+         "fx": "nope",
+         "say": "The task needs a tool you have not merged yet. Tasks tell you which chain to work on."
+        }
+       ]
+      }
+     ],
+     "tour": [
+      [
+       "gen",
+       "spawn",
+       "Tap toolbox → energy and a charge spent"
+      ],
+      [
+       "gen",
+       "spawn",
+       "Last charge used"
+      ],
+      [
+       "drag",
+       "twin",
+       "Merge twins toward a task tool"
+      ],
+      [
+       "gen",
+       "dry",
+       "Energy left, but the toolbox is dry",
+       600
+      ],
+      [
+       "gem",
+       "skip",
+       "Diamonds skip the recharge"
+      ],
+      [
+       "gem",
+       "poor",
+       "Too few diamonds: the bubble pops",
+       600
+      ],
+      [
+       "drag",
+       "twin",
+       "Another merge"
+      ],
+      [
+       "task",
+       "done",
+       "Tools spent → task done, story moves"
+      ]
+     ],
+     "takes": [
+      "Generator charges",
+      "Timed bubble upsell",
+      "Tasks unlock rooms"
+     ],
+     "vids": [
+      {
+       "t": "Gameplay walkthrough",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=x1V8ThEqJTE"
+      },
+      {
+       "t": "Walkthrough #1",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=lEKC_n_E2N4"
+      },
+      {
+       "t": "Gameplay walkthrough · part 1",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=G8iLf0iHzBI"
+      },
+      {
+       "t": "Beginner's guide: generators, bubbles",
+       "s": "Level Winner",
+       "u": "https://www.levelwinner.com/merge-mansion-beginners-guide-tips-tricks-strategies/",
+       "doc": true
+      }
+     ],
+     "glance": {
+      "stores": {
+       "ios": null,
+       "android": null
+      },
+      "studio": null,
+      "launched": null,
+      "why": [],
+      "stats": [],
+      "shots": [],
+      "gif": null,
+      "video": null
+     },
+     "details": {
+      "rules": [],
+      "screens": [],
+      "monetization": {
+       "currencies": [],
+       "iap": [],
+       "ads": null,
+       "sinks": [],
+       "liveops": [],
+       "social": []
+      },
+      "flow": []
+     },
+     "sources": []
+    },
+    {
+     "key": "gh",
+     "tab": "Gossip Harbor",
+     "studio": "Microfun · merge-2 + story",
+     "scene": "merge",
+     "title": "Serve orders, buy story",
+     "intro": "Merge food to fill customer orders at Quinn's harbor restaurant. Order coins have one job: paying for the next story step. Press <b>Walk-through</b> or any input.",
+     "counters": [
+      {
+       "k": "energy",
+       "label": "energy",
+       "v": 6
+      },
+      {
+       "k": "taps",
+       "label": "temp source taps",
+       "v": 1
+      },
+      {
+       "k": "dishes",
+       "label": "dishes ready",
+       "v": 0
+      },
+      {
+       "k": "coins",
+       "label": "coins",
+       "v": 0
+      }
+     ],
+     "meter": {
+      "k": "taps",
+      "label": "Shellfish source",
+      "max": 3
+     },
+     "rows": [
+      {
+       "id": "gen",
+       "input": "Tap generator",
+       "ctx": "energy? free cell?",
+       "branches": [
+        {
+         "key": "spawn",
+         "action": "Spawn",
+         "mech": "Generate item",
+         "recv": "Board · Energy",
+         "sys": [
+          "Energy −1 per tap",
+          "New sources by player level"
+         ],
+         "fx": "spawn",
+         "delta": {
+          "energy": -1
+         },
+         "needs": {
+          "energy": 1
+         },
+         "say": "Tap a permanent generator: it costs one energy and drops a low-level ingredient. Energy is the main thing the game sells."
+        },
+        {
+         "key": "noen",
+         "action": "No energy: ad or gems",
+         "blocked": true,
+         "fx": "nope",
+         "say": "Out of energy. Refills start cheap and get more expensive each time you buy one."
+        }
+       ]
+      },
+      {
+       "id": "temp",
+       "input": "Tap temp generator",
+       "ctx": "taps left?",
+       "branches": [
+        {
+         "key": "drop",
+         "action": "Drop seafood",
+         "mech": "Limited source",
+         "recv": "Board · Temp source",
+         "sys": [
+          "Vanishes after N taps",
+          "Split + re-merge extends it"
+         ],
+         "fx": "spawn2",
+         "delta": {
+          "energy": -1,
+          "taps": -1
+         },
+         "needs": {
+          "energy": 1,
+          "taps": 1
+         },
+         "say": "Some generators are temporary: they drop the final chain items for a fixed number of taps, then disappear.",
+         "from": "twist vs Travel Town"
+        },
+        {
+         "key": "gone",
+         "action": "Spent: generator vanishes",
+         "blocked": true,
+         "fx": "nope",
+         "say": "No taps left, so the temporary generator is gone. You need to merge up a new one."
+        }
+       ]
+      },
+      {
+       "id": "drag",
+       "input": "Drag item",
+       "ctx": "what's under it?",
+       "branches": [
+        {
+         "key": "twin",
+         "action": "Onto twin",
+         "mech": "Merge 2 → next level",
+         "recv": "Item chain · Orders",
+         "sys": [
+          "Each level doubles cost",
+          "Top dish = big order"
+         ],
+         "fx": "merge",
+         "delta": {
+          "dishes": 1
+         },
+         "needs": null,
+         "say": "Twins merge into the next dish. Every level doubles the ingredients needed, so high-level orders take a long time."
+        },
+        {
+         "key": "snap",
+         "action": "Not a twin: snaps back",
+         "blocked": true,
+         "fx": "snap",
+         "say": "Different items: no merge, it snaps back.",
+         "button": true
+        }
+       ]
+      },
+      {
+       "id": "order",
+       "input": "Tap customer order",
+       "ctx": "dish on board?",
+       "branches": [
+        {
+         "key": "serve",
+         "action": "Serve dish",
+         "mech": "Fill order",
+         "recv": "Customer · Wallet",
+         "sys": [
+          "Coins per dish level",
+          "New order on cooldown"
+         ],
+         "fx": "deliver",
+         "delta": {
+          "dishes": -1,
+          "coins": 5
+         },
+         "needs": {
+          "dishes": 1
+         },
+         "say": "The dish goes to the customer and pays coins. A new order arrives on a cooldown, so hard orders can carry over to the next session."
+        },
+        {
+         "key": "miss",
+         "action": "Missing dish: keep merging",
+         "blocked": true,
+         "fx": "nope",
+         "say": "No matching dish on the board yet. The order tells you which chain to merge next."
+        }
+       ]
+      },
+      {
+       "id": "story",
+       "input": "Tap story step",
+       "ctx": "coins enough?",
+       "branches": [
+        {
+         "key": "step",
+         "action": "Pay coins",
+         "mech": "Advance story",
+         "recv": "Restaurant · Chapter",
+         "sys": [
+          "Rebuilds Quinn's restaurant",
+          "XP + energy rewards"
+         ],
+         "fx": "build",
+         "delta": {
+          "coins": -10
+         },
+         "needs": {
+          "coins": 10
+         },
+         "say": "Coins buy the next story step, which plays a dialogue and rebuilds part of the restaurant. New episodes come out weekly."
+        },
+        {
+         "key": "poor",
+         "action": "Need coins: serve more",
+         "blocked": true,
+         "fx": "nope",
+         "say": "The story step costs more coins than you have. Serve more orders first."
+        }
+       ]
+      }
+     ],
+     "tour": [
+      [
+       "gen",
+       "spawn",
+       "Tap generator → spend energy, get ingredient"
+      ],
+      [
+       "temp",
+       "drop",
+       "Temp generator uses its last tap"
+      ],
+      [
+       "drag",
+       "twin",
+       "Merge twins into a dish"
+      ],
+      [
+       "order",
+       "serve",
+       "Serve the order → coins"
+      ],
+      [
+       "story",
+       "poor",
+       "Story step costs 10: blocked",
+       600
+      ],
+      [
+       "temp",
+       "gone",
+       "Temp generator is gone"
+      ],
+      [
+       "drag",
+       "twin",
+       "Merge another dish"
+      ],
+      [
+       "order",
+       "serve",
+       "Serve again → 10 coins"
+      ],
+      [
+       "story",
+       "step",
+       "Coins → next story chapter",
+       600
+      ]
+     ],
+     "takes": [
+      "Coins only buy story",
+      "Temporary generators",
+      "Order cooldowns"
+     ],
+     "vids": [
+      {
+       "t": "Gameplay walkthrough · part 1",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=vc9q6n7NmGQ"
+      },
+      {
+       "t": "Part 1 gameplay walkthrough",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=rSqN06o10qk"
+      },
+      {
+       "t": "First gameplay walkthrough",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=fIZqtLFNs3M"
+      },
+      {
+       "t": "Finding genre success: Gossip Harbor",
+       "s": "Deconstructor of Fun",
+       "u": "https://www.deconstructoroffun.com/blog/2024/8/19/finding-genre-success-the-case-of-gossip-harbor",
+       "doc": true
+      }
+     ],
+     "glance": {
+      "stores": {
+       "ios": null,
+       "android": null
+      },
+      "studio": null,
+      "launched": null,
+      "why": [],
+      "stats": [],
+      "shots": [],
+      "gif": null,
+      "video": null
+     },
+     "details": {
+      "rules": [],
+      "screens": [],
+      "monetization": {
+       "currencies": [],
+       "iap": [],
+       "ads": null,
+       "sinks": [],
+       "liveops": [],
+       "social": []
+      },
+      "flow": []
+     },
+     "sources": []
+    },
+    {
+     "key": "lp",
+     "tab": "Love & Pies",
+     "studio": "Trailmix · merge-2 mystery",
+     "scene": "merge",
+     "title": "Bake, unlock, solve the fire",
+     "intro": "Merge ingredients into cakes and pies for café customers, then spend the coins renovating Amelia's café. Renovations play the story of who burned it down. Most of the board starts locked. Press <b>Walk-through</b> or any input.",
+     "counters": [
+      {
+       "k": "energy",
+       "label": "energy",
+       "v": 2
+      },
+      {
+       "k": "treats",
+       "label": "treats ready",
+       "v": 0
+      },
+      {
+       "k": "coins",
+       "label": "coins",
+       "v": 0
+      },
+      {
+       "k": "tiles",
+       "label": "open tiles",
+       "v": 24
+      }
+     ],
+     "meter": {
+      "k": "tiles",
+      "label": "Board unlocked",
+      "max": 63
+     },
+     "rows": [
+      {
+       "id": "gen",
+       "input": "Tap oven",
+       "ctx": "energy? cooled down?",
+       "branches": [
+        {
+         "key": "spawn",
+         "action": "Bake",
+         "mech": "Generate item",
+         "recv": "Board · Energy",
+         "sys": [
+          "Energy −1 per tap",
+          "Cooldown per generator"
+         ],
+         "fx": "spawn",
+         "delta": {
+          "energy": -1
+         },
+         "needs": {
+          "energy": 1
+         },
+         "say": "Each tap on a generator costs one energy, and each generator also has a cooldown. You choose which ones to run."
+        },
+        {
+         "key": "wait",
+         "action": "No energy / cooling down",
+         "blocked": true,
+         "fx": "nope",
+         "say": "No energy, or the oven is cooling down. Energy gates progress here because there is no fail state."
+        }
+       ]
+      },
+      {
+       "id": "drag",
+       "input": "Drag item",
+       "ctx": "what's under it?",
+       "branches": [
+        {
+         "key": "twin",
+         "action": "Onto twin",
+         "mech": "Merge 2 → next level",
+         "recv": "Item chain · Orders",
+         "sys": [
+          "9 chains, 6 generators",
+          "Each level doubles cost"
+         ],
+         "fx": "merge",
+         "delta": {
+          "treats": 1
+         },
+         "needs": null,
+         "say": "Two matching ingredients merge into the next treat in the chain, getting closer to what customers order."
+        },
+        {
+         "key": "lock",
+         "action": "Onto locked twin",
+         "mech": "Merge + unlock tile",
+         "recv": "Board space",
+         "sys": [
+          "Most of 9×7 starts locked",
+          "Board opens up to 63 tiles"
+         ],
+         "fx": "bigmerge",
+         "delta": {
+          "tiles": 1
+         },
+         "needs": null,
+         "say": "Merging onto a matching locked item frees that tile. The board gets bigger as you play, so space is a reward.",
+         "from": "twist vs Travel Town"
+        },
+        {
+         "key": "parts",
+         "action": "Part onto part",
+         "mech": "Build a generator",
+         "recv": "New generator",
+         "sys": [
+          "Parts come from chests",
+          "e.g. 32 bees → Beehouse"
+         ],
+         "fx": "fuse",
+         "delta": {},
+         "needs": null,
+         "say": "Generators are merged up from parts, for example bees into a Beehouse. Building one opens a new ingredient chain.",
+         "from": "twist vs Travel Town"
+        },
+        {
+         "key": "snap",
+         "action": "Not a twin: snaps back",
+         "blocked": true,
+         "fx": "snap",
+         "say": "Different items do not merge. It snaps back.",
+         "button": true
+        }
+       ]
+      },
+      {
+       "id": "order",
+       "input": "Tap café order",
+       "ctx": "treat on board?",
+       "branches": [
+        {
+         "key": "serve",
+         "action": "Serve treat",
+         "mech": "Fill café order",
+         "recv": "Customer · Wallet",
+         "sys": [
+          "Orders = main coin income",
+          "Bigger treat, more coins"
+         ],
+         "fx": "deliver",
+         "delta": {
+          "treats": -1,
+          "coins": 10
+         },
+         "needs": {
+          "treats": 1
+         },
+         "say": "A customer at the top takes the treat and pays coins. Orders are the main way to earn coins."
+        },
+        {
+         "key": "miss",
+         "action": "Missing treat: keep baking",
+         "blocked": true,
+         "fx": "nope",
+         "say": "Nothing on the board matches the order yet. Keep merging that chain."
+        }
+       ]
+      },
+      {
+       "id": "reno",
+       "input": "Tap renovate",
+       "ctx": "coins enough?",
+       "branches": [
+        {
+         "key": "build",
+         "action": "Renovate",
+         "mech": "Fix up café",
+         "recv": "Café · Mystery",
+         "sys": [
+          "Dialogue → whodunit clues",
+          "Some: pick 1 of 3 decor"
+         ],
+         "fx": "build",
+         "delta": {
+          "coins": -10
+         },
+         "needs": {
+          "coins": 10
+         },
+         "say": "Coins pay for a café renovation. Each one plays a story scene in the arson whodunit, and some let you choose a decor style."
+        },
+        {
+         "key": "poor",
+         "action": "Need coins: serve more",
+         "blocked": true,
+         "fx": "nope",
+         "say": "Not enough coins to renovate. Serve more orders first."
+        }
+       ]
+      }
+     ],
+     "tour": [
+      [
+       "gen",
+       "spawn",
+       "Tap oven → energy −1, ingredient drops"
+      ],
+      [
+       "gen",
+       "spawn",
+       "Last energy spent"
+      ],
+      [
+       "drag",
+       "twin",
+       "Merge twins into a treat"
+      ],
+      [
+       "drag",
+       "lock",
+       "Merge onto a locked twin → tile opens",
+       600
+      ],
+      [
+       "gen",
+       "wait",
+       "No energy, oven cooling: blocked"
+      ],
+      [
+       "drag",
+       "parts",
+       "Parts merge into a new generator"
+      ],
+      [
+       "order",
+       "serve",
+       "Serve the café order → coins"
+      ],
+      [
+       "order",
+       "miss",
+       "No treat left: order waits"
+      ],
+      [
+       "reno",
+       "build",
+       "Coins → renovate, next clue",
+       600
+      ]
+     ],
+     "takes": [
+      "Unlock board by merging",
+      "Build generators from parts",
+      "Coins buy story scenes"
+     ],
+     "vids": [
+      {
+       "t": "Gameplay walkthrough · part 1",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=HcDBZcl4l60"
+      },
+      {
+       "t": "Gameplay · day 1",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=nc7_wB2xufE"
+      },
+      {
+       "t": "Merge gameplay",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=XN0bbYTs5JU"
+      },
+      {
+       "t": "Love & Pies: pivot to merge-2",
+       "s": "Naavik",
+       "u": "https://naavik.co/deep-dives/deep-dive-love-and-pies-merge2/",
+       "doc": true
+      }
+     ],
+     "glance": {
+      "stores": {
+       "ios": null,
+       "android": null
+      },
+      "studio": null,
+      "launched": null,
+      "why": [],
+      "stats": [],
+      "shots": [],
+      "gif": null,
+      "video": null
+     },
+     "details": {
+      "rules": [],
+      "screens": [],
+      "monetization": {
+       "currencies": [],
+       "iap": [],
+       "ads": null,
+       "sinks": [],
+       "liveops": [],
+       "social": []
+      },
+      "flow": []
+     },
+     "sources": []
+    }
+   ]
+  },
+  {
+   "id": "tray",
+   "label": "Triple / tile match",
+   "blurb": "Tap items off a pile into a 7-slot tray; three of a kind clear, a full tray fails the level. (Research in progress.)",
+   "games": []
+  },
+  {
+   "id": "concepts",
+   "label": "Our concepts",
+   "blurb": "Original GameDevelopHer ideas, not market games: each one remixes mechanics from the games above with one new twist.",
+   "games": [
+    {
+     "key": "b1",
+     "tab": "Updraft",
+     "studio": "idea · bird match-3",
+     "scene": "swap",
+     "title": "Birds fall upward",
+     "intro": "Swap birds to match 3+. Gravity is flipped: cleared birds fly off the top, new birds rise from below, and trapped chicks must float up to the sky.",
+     "pitch": {
+      "oneLiner": "Match-3 where birds fly up: free trapped chicks by letting them float to the sky.",
+      "twist": "Reverse gravity: refill rises from below, chicks escape at the top edge.",
+      "booster": "Eagle Dive: charge-up meter, clears a 3×3.",
+      "goal": "Float every chick to the top row.",
+      "art": "5 birds, chick, cloud, 2 specials, eagle, sky: ~11"
+     },
+     "counters": [
+      {
+       "k": "moves",
+       "label": "moves left",
+       "v": 20
+      },
+      {
+       "k": "chicks",
+       "label": "chicks to free",
+       "v": 2
+      },
+      {
+       "k": "charge",
+       "label": "Eagle charge",
+       "v": 3
+      }
+     ],
+     "meter": {
+      "k": "charge",
+      "label": "Eagle charge",
+      "max": 6
+     },
+     "skin": {
+      "r": "🦜",
+      "b": "🐦",
+      "g": "🦆",
+      "y": "🐤",
+      "p": "🦩"
+     },
+     "rows": [
+      {
+       "id": "swipe",
+       "input": "Swipe bird",
+       "ctx": "match size?",
+       "branches": [
+        {
+         "key": "m3",
+         "action": "Match 3",
+         "mech": "Birds take off",
+         "recv": "Board · Meter",
+         "sys": [
+          "Refill rises from below",
+          "Charge +1"
+         ],
+         "fx": "match3",
+         "delta": {
+          "moves": -1,
+          "charge": 1
+         },
+         "needs": null,
+         "say": "Three birds fly off the top. Everything below shifts <b>up</b> and new birds rise from the bottom edge.",
+         "from": "twist"
+        },
+        {
+         "key": "m4",
+         "action": "Match 4",
+         "mech": "Spawn Gust feather",
+         "recv": "Board · Meter",
+         "sys": [
+          "Gust clears a row",
+          "Charge +2"
+         ],
+         "fx": "match4",
+         "delta": {
+          "moves": -1,
+          "charge": 2
+         },
+         "needs": null,
+         "say": "Four in a line leaves a Gust feather behind: a line-clear special, exactly like Royal Match's rocket.",
+         "from": "from Royal Match"
+        },
+        {
+         "key": "m5",
+         "action": "Match 5",
+         "mech": "Tornado + bonus move",
+         "recv": "Board · Moves",
+         "sys": [
+          "Clears one colour",
+          "Move refunded"
+         ],
+         "fx": "match5",
+         "delta": {
+          "moves": 0,
+          "charge": 3
+         },
+         "needs": null,
+         "say": "A five-match spawns a Tornado and refunds the move. Big plays feel rewarded, like Match Masters' bonus move.",
+         "from": "from Match Masters"
+        },
+        {
+         "key": "none",
+         "action": "No match: swap back",
+         "blocked": true,
+         "button": true,
+         "fx": "swapback",
+         "say": "No line of three, so the birds hop back. No move is spent."
+        }
+       ]
+      },
+      {
+       "id": "special",
+       "input": "Swap a special",
+       "ctx": "which special?",
+       "branches": [
+        {
+         "key": "gust",
+         "action": "Fire Gust feather",
+         "mech": "Clear a row",
+         "recv": "Board · Chicks",
+         "sys": [
+          "Row clears at once",
+          "Chicks under it rise"
+         ],
+         "fx": "rowclear",
+         "delta": {
+          "moves": -1
+         },
+         "needs": null,
+         "say": "The Gust wipes a whole row. Any chick below that row now has an open path to float up.",
+         "from": "from Royal Match"
+        }
+       ]
+      },
+      {
+       "id": "chick",
+       "input": "Chick under a gap",
+       "ctx": "reached top row?",
+       "branches": [
+        {
+         "key": "free",
+         "action": "Chick reaches the sky",
+         "mech": "Rescue chick",
+         "recv": "Goals · HUD",
+         "sys": [
+          "Chick flies off screen",
+          "Chick goal −1"
+         ],
+         "fx": "star",
+         "delta": {
+          "chicks": -1
+         },
+         "needs": null,
+         "say": "Pet Rescue in reverse: chicks bob upward through gaps and fly free when they reach the top edge.",
+         "from": "twist"
+        }
+       ]
+      },
+      {
+       "id": "boost",
+       "input": "Tap Eagle booster",
+       "ctx": "charge full?",
+       "branches": [
+        {
+         "key": "fire",
+         "action": "Eagle Dive",
+         "mech": "Clear 3×3 area",
+         "recv": "Board · Meter",
+         "sys": [
+          "Smash 3×3 by a chick",
+          "Charge reset"
+         ],
+         "fx": "bomb",
+         "delta": {
+          "charge": "=0"
+         },
+         "needs": {
+          "charge": 6
+         },
+         "say": "The meter is full: the eagle dives and clears a 3×3 block. It costs no move.",
+         "from": "from Match Masters"
+        },
+        {
+         "key": "wait",
+         "action": "Eagle still charging",
+         "blocked": true,
+         "fx": "nope",
+         "say": "The meter isn't full yet. Matches charge it, and bigger matches charge it faster."
+        }
+       ]
+      },
+      {
+       "id": "end",
+       "input": "Last chick freed",
+       "ctx": "goals done?",
+       "branches": [
+        {
+         "key": "win",
+         "action": "Level complete",
+         "mech": "Win pop-up",
+         "recv": "UI · Progress",
+         "sys": [
+          "Stars from moves left",
+          "Next level unlocks"
+         ],
+         "fx": "win",
+         "delta": {},
+         "needs": null,
+         "say": "All chicks are in the sky. Leftover moves turn into flying birds for bonus score.",
+         "from": "from Royal Match"
+        }
+       ]
+      }
+     ],
+     "tour": [
+      [
+       "swipe",
+       "m3",
+       "Match 3: birds fly up, refill from below"
+      ],
+      [
+       "boost",
+       "fire",
+       "Eagle not charged yet"
+      ],
+      [
+       "swipe",
+       "m4",
+       "Match 4 leaves a Gust feather"
+      ],
+      [
+       "special",
+       "gust",
+       "Gust clears the row above a chick"
+      ],
+      [
+       "chick",
+       "free",
+       "Chick floats up and flies free",
+       600
+      ],
+      [
+       "boost",
+       "fire",
+       "Meter full: the Eagle dives",
+       600
+      ],
+      [
+       "swipe",
+       "m5",
+       "Match 5: Tornado + bonus move"
+      ],
+      [
+       "chick",
+       "free",
+       "Second chick reaches the sky"
+      ],
+      [
+       "end",
+       "win",
+       "All chicks freed"
+      ]
+     ],
+     "takes": [
+      "Flip gravity, nothing else",
+      "Pet Rescue goal, inverted",
+      "Eagle charge meter"
+     ],
+     "vids": [
+      {
+       "t": "Pet Rescue Saga · gameplay",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=OzLMQuGymBg"
+      },
+      {
+       "t": "Angry Birds Match · walkthrough pt 1",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=0p17OncvfQc"
+      }
+     ],
+     "concept": true,
+     "glance": {
+      "stores": {
+       "ios": null,
+       "android": null
+      },
+      "studio": null,
+      "launched": null,
+      "why": [],
+      "stats": [],
+      "shots": [],
+      "gif": null,
+      "video": null
+     },
+     "details": {
+      "rules": [],
+      "screens": [],
+      "monetization": {
+       "currencies": [],
+       "iap": [],
+       "ads": null,
+       "sinks": [],
+       "liveops": [],
+       "social": []
+      },
+      "flow": []
+     },
+     "sources": []
+    },
+    {
+     "key": "b2",
+     "tab": "Egg Watch",
+     "studio": "idea · bird match-3",
+     "scene": "swap",
+     "title": "Crack, hatch, peck",
+     "intro": "Swap birds to match 3+. Eggs sit on the board as blockers: two matches beside an egg hatch it, and the chick pops out as a free special.",
+     "pitch": {
+      "oneLiner": "Match-3 where eggs block the board and hatch into helpful chicks after two nearby matches.",
+      "twist": "Eggs crack on 1 adjacent match, hatch on the 2nd, chick clears 3×3.",
+      "booster": "Wise Owl: charge-up meter, cracks every egg once.",
+      "goal": "Hatch every egg before moves run out.",
+      "art": "5 birds, egg, cracked egg, chick, nest bomb, owl: ~12"
+     },
+     "counters": [
+      {
+       "k": "moves",
+       "label": "moves left",
+       "v": 22
+      },
+      {
+       "k": "eggs",
+       "label": "eggs to hatch",
+       "v": 2
+      },
+      {
+       "k": "cracks",
+       "label": "cracked eggs",
+       "v": 0
+      },
+      {
+       "k": "charge",
+       "label": "Owl charge",
+       "v": 4
+      }
+     ],
+     "meter": {
+      "k": "charge",
+      "label": "Owl charge",
+      "max": 6
+     },
+     "skin": {
+      "r": "🐓",
+      "b": "🐧",
+      "g": "🦜",
+      "y": "🐥",
+      "p": "🦉"
+     },
+     "rows": [
+      {
+       "id": "swipe",
+       "input": "Swipe bird",
+       "ctx": "match shape?",
+       "branches": [
+        {
+         "key": "m3",
+         "action": "Match 3",
+         "mech": "Clear birds",
+         "recv": "Board · Meter",
+         "sys": [
+          "Cascade: fall + refill",
+          "Charge +1"
+         ],
+         "fx": "match3",
+         "delta": {
+          "moves": -1,
+          "charge": 1
+         },
+         "needs": null,
+         "say": "A plain match clears three birds, the column drops and refills, and the Owl meter ticks up.",
+         "from": null
+        },
+        {
+         "key": "mL",
+         "action": "L or T match",
+         "mech": "Spawn Nest Bomb",
+         "recv": "Board · Meter",
+         "sys": [
+          "Nest Bomb appears",
+          "Charge +1"
+         ],
+         "fx": "matchL",
+         "delta": {
+          "moves": -1,
+          "charge": 1
+         },
+         "needs": null,
+         "say": "An L or T shape leaves a Nest Bomb, the same rule as Royal Match's TNT.",
+         "from": "from Royal Match"
+        },
+        {
+         "key": "m5",
+         "action": "Match 5",
+         "mech": "Rainbow + bonus move",
+         "recv": "Board · Moves",
+         "sys": [
+          "Clears one colour",
+          "Move refunded"
+         ],
+         "fx": "match5",
+         "delta": {
+          "moves": 0,
+          "charge": 2
+         },
+         "needs": null,
+         "say": "Five in a row clears a whole colour and gives the move back, the Match Masters reward for big plays.",
+         "from": "from Match Masters"
+        },
+        {
+         "key": "none",
+         "action": "No match: swap back",
+         "blocked": true,
+         "button": true,
+         "fx": "swapback",
+         "say": "No match, so the birds swap back and no move is spent."
+        }
+       ]
+      },
+      {
+       "id": "egg",
+       "input": "Match beside an egg",
+       "ctx": "egg cracked yet?",
+       "branches": [
+        {
+         "key": "crack",
+         "action": "Egg cracks",
+         "mech": "Egg takes 1 hit",
+         "recv": "Egg · HUD",
+         "sys": [
+          "Egg shows a crack",
+          "Cracked +1"
+         ],
+         "fx": "smash",
+         "delta": {
+          "cracks": 1
+         },
+         "needs": null,
+         "say": "The first match next to an egg cracks the shell. The egg still blocks its cell.",
+         "from": "twist"
+        },
+        {
+         "key": "hatch",
+         "action": "Egg hatches",
+         "mech": "Chick pecks 3×3",
+         "recv": "Board · Goals",
+         "sys": [
+          "Chick clears a 3×3",
+          "Egg goal −1"
+         ],
+         "fx": "bomb",
+         "delta": {
+          "cracks": "=0",
+          "eggs": -1
+         },
+         "needs": {
+          "cracks": 1
+         },
+         "say": "A second match hatches the egg, and the chick pecks out a 3×3 area. The goal turns into a free special.",
+         "from": "twist"
+        },
+        {
+         "key": "whole",
+         "action": "Egg still whole",
+         "blocked": true,
+         "fx": "nope",
+         "say": "This egg hasn't cracked yet. Every egg needs two hits before it hatches."
+        }
+       ]
+      },
+      {
+       "id": "special",
+       "input": "Swap Nest Bomb",
+       "ctx": null,
+       "branches": [
+        {
+         "key": "nest",
+         "action": "Nest Bomb explodes",
+         "mech": "Clear 3×3 area",
+         "recv": "Board · Eggs",
+         "sys": [
+          "Clears a 3×3 area",
+          "Cracks nearby eggs"
+         ],
+         "fx": "bomb",
+         "delta": {
+          "moves": -1,
+          "cracks": 1
+         },
+         "needs": null,
+         "say": "The Nest Bomb clears a 3×3 and counts as a hit on any egg inside the blast.",
+         "from": "from Royal Match"
+        }
+       ]
+      },
+      {
+       "id": "boost",
+       "input": "Tap Owl booster",
+       "ctx": "charge full?",
+       "branches": [
+        {
+         "key": "fire",
+         "action": "Owl hoots",
+         "mech": "Crack every egg",
+         "recv": "Eggs · Meter",
+         "sys": [
+          "All eggs take 1 hit",
+          "Charge reset"
+         ],
+         "fx": "shuffle",
+         "delta": {
+          "charge": "=0",
+          "cracks": 1
+         },
+         "needs": {
+          "charge": 6
+         },
+         "say": "The meter is full: the Owl's hoot cracks every egg on the board at once. It costs no move.",
+         "from": "from Match Masters"
+        },
+        {
+         "key": "wait",
+         "action": "Owl still charging",
+         "blocked": true,
+         "fx": "nope",
+         "say": "The meter isn't full yet. Keep matching to charge the Owl."
+        }
+       ]
+      },
+      {
+       "id": "end",
+       "input": "Last egg hatched",
+       "ctx": "goals done?",
+       "branches": [
+        {
+         "key": "win",
+         "action": "Level complete",
+         "mech": "Win pop-up",
+         "recv": "UI · Progress",
+         "sys": [
+          "Chicks join your nest",
+          "Next level unlocks"
+         ],
+         "fx": "win",
+         "delta": {},
+         "needs": null,
+         "say": "Every egg has hatched, and the new chicks join the player's collection, like Angry Birds Match's hatchlings.",
+         "from": "from Angry Birds Match"
+        }
+       ]
+      }
+     ],
+     "tour": [
+      [
+       "swipe",
+       "m3",
+       "Match 3 charges the Owl"
+      ],
+      [
+       "egg",
+       "hatch",
+       "Egg needs two hits first"
+      ],
+      [
+       "egg",
+       "crack",
+       "Match beside the egg: it cracks"
+      ],
+      [
+       "egg",
+       "hatch",
+       "Second hit: chick hatches, pecks 3×3",
+       600
+      ],
+      [
+       "swipe",
+       "mL",
+       "L-shape makes a Nest Bomb"
+      ],
+      [
+       "special",
+       "nest",
+       "Nest Bomb cracks the last egg"
+      ],
+      [
+       "boost",
+       "fire",
+       "Owl full: cracks every egg",
+       600
+      ],
+      [
+       "egg",
+       "hatch",
+       "Last egg hatches"
+      ],
+      [
+       "end",
+       "win",
+       "All eggs hatched"
+      ]
+     ],
+     "takes": [
+      "2-hit blocker = goal",
+      "Goals become specials",
+      "Owl charge meter"
+     ],
+     "vids": [
+      {
+       "t": "Angry Birds Match 3 · walkthrough",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=fMuLiEv98pk"
+      },
+      {
+       "t": "Farm Heroes Saga · walkthrough",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=oLmIbQK9dA4"
+      }
+     ],
+     "concept": true,
+     "glance": {
+      "stores": {
+       "ios": null,
+       "android": null
+      },
+      "studio": null,
+      "launched": null,
+      "why": [],
+      "stats": [],
+      "shots": [],
+      "gif": null,
+      "video": null
+     },
+     "details": {
+      "rules": [],
+      "screens": [],
+      "monetization": {
+       "currencies": [],
+       "iap": [],
+       "ads": null,
+       "sinks": [],
+       "liveops": [],
+       "social": []
+      },
+      "flow": []
+     },
+     "sources": []
+    },
+    {
+     "key": "b3",
+     "tab": "Hungry Beaks",
+     "studio": "idea · bird tap-blast",
+     "scene": "blast",
+     "title": "Feed the hungry nests",
+     "intro": "Tap groups of 2+ matching birds to pop them. Nests on the board show the colour their chick wants, so pop that colour next to a nest to feed it.",
+     "pitch": {
+      "oneLiner": "Tap-blast bird groups and pop the right colour beside nests to feed hungry chicks.",
+      "twist": "Nests ask for a colour; popping it beside them feeds the chick.",
+      "booster": "Mother Bird: charge-up meter, feeds every nest once.",
+      "goal": "Feed every chick before moves run out.",
+      "art": "5 birds, nest, chick, 3 specials, mother bird: ~11"
+     },
+     "counters": [
+      {
+       "k": "moves",
+       "label": "moves left",
+       "v": 20
+      },
+      {
+       "k": "feed",
+       "label": "meals to serve",
+       "v": 3
+      },
+      {
+       "k": "charge",
+       "label": "Mother charge",
+       "v": 4
+      }
+     ],
+     "meter": {
+      "k": "charge",
+      "label": "Mother Bird charge",
+      "max": 6
+     },
+     "skin": {
+      "r": "🐦",
+      "b": "🐧",
+      "g": "🦜",
+      "y": "🐤",
+      "p": "🦉"
+     },
+     "rows": [
+      {
+       "id": "tap",
+       "input": "Tap bird group",
+       "ctx": "group size?",
+       "branches": [
+        {
+         "key": "g2",
+         "action": "Pop 2–4 birds",
+         "mech": "Clear group",
+         "recv": "Board · Meter",
+         "sys": [
+          "Collapse + refill",
+          "Charge +1"
+         ],
+         "fx": "blast",
+         "delta": {
+          "moves": -1,
+          "charge": 1
+         },
+         "needs": null,
+         "say": "A small group pops, the birds above drop in, and the Mother Bird meter ticks up.",
+         "from": null
+        },
+        {
+         "key": "g5",
+         "action": "Pop 5–6 birds",
+         "mech": "Spawn Rocket Feather",
+         "recv": "Board · Meter",
+         "sys": [
+          "Rocket Feather appears",
+          "Charge +1"
+         ],
+         "fx": "blast5",
+         "delta": {
+          "moves": -1,
+          "charge": 1
+         },
+         "needs": null,
+         "say": "Five or more leave a Rocket Feather on the tapped cell, Toon Blast's group-size rule.",
+         "from": "from Toon Blast"
+        },
+        {
+         "key": "g7",
+         "action": "Pop 7–8 birds",
+         "mech": "Spawn Egg Bomb",
+         "recv": "Board · Meter",
+         "sys": [
+          "Egg Bomb appears",
+          "Charge +2"
+         ],
+         "fx": "blast7",
+         "delta": {
+          "moves": -1,
+          "charge": 2
+         },
+         "needs": null,
+         "say": "Seven or more leave an Egg Bomb that clears the area around it.",
+         "from": "from Toon Blast"
+        },
+        {
+         "key": "g9",
+         "action": "Pop 9+ birds",
+         "mech": "Rainbow + bonus move",
+         "recv": "Board · Moves",
+         "sys": [
+          "Rainbow appears",
+          "Move refunded"
+         ],
+         "fx": "blast9",
+         "delta": {
+          "moves": 0,
+          "charge": 2
+         },
+         "needs": null,
+         "say": "Nine or more make a Rainbow that clears a whole colour, and the move is refunded.",
+         "from": "from Match Masters"
+        },
+        {
+         "key": "one",
+         "action": "Single bird: nothing",
+         "blocked": true,
+         "button": true,
+         "fx": "tapsingle",
+         "say": "A lone bird wiggles and stays put. Groups need two or more."
+        }
+       ]
+      },
+      {
+       "id": "nest",
+       "input": "Pop beside a nest",
+       "ctx": "colour it wants?",
+       "branches": [
+        {
+         "key": "feed",
+         "action": "Chick eats",
+         "mech": "Serve one meal",
+         "recv": "Nest · Goals",
+         "sys": [
+          "Nest asks new colour",
+          "Meal goal −1"
+         ],
+         "fx": "colorclear",
+         "delta": {
+          "feed": -1
+         },
+         "needs": null,
+         "say": "The right colour popped beside the nest feeds the chick, then the nest asks for a new colour. Players plan which group to pop.",
+         "from": "twist"
+        },
+        {
+         "key": "wrong",
+         "action": "Wrong colour",
+         "blocked": true,
+         "button": true,
+         "fx": "nope",
+         "say": "The chick wanted another colour, so its beak stays open. The pop still clears the board."
+        }
+       ]
+      },
+      {
+       "id": "boost",
+       "input": "Tap Mother Bird",
+       "ctx": "charge full?",
+       "branches": [
+        {
+         "key": "fire",
+         "action": "Mother Bird swoops",
+         "mech": "Feed every nest",
+         "recv": "Nests · Meter",
+         "sys": [
+          "Each nest gets a meal",
+          "Charge reset"
+         ],
+         "fx": "rocket",
+         "delta": {
+          "charge": "=0",
+          "feed": -2
+         },
+         "needs": {
+          "charge": 6
+         },
+         "say": "The meter is full: the Mother Bird flies across the board and feeds every nest once. It costs no move.",
+         "from": "from Match Masters"
+        },
+        {
+         "key": "wait",
+         "action": "Mother still charging",
+         "blocked": true,
+         "fx": "nope",
+         "say": "The meter isn't full yet. Bigger groups charge it faster."
+        }
+       ]
+      },
+      {
+       "id": "end",
+       "input": "Last chick fed",
+       "ctx": "goals done?",
+       "branches": [
+        {
+         "key": "win",
+         "action": "Level complete",
+         "mech": "Win pop-up",
+         "recv": "UI · Progress",
+         "sys": [
+          "Chicks fledge and fly",
+          "Next level unlocks"
+         ],
+         "fx": "win",
+         "delta": {},
+         "needs": null,
+         "say": "Every chick is full and fledges. Leftover moves become popping birds for bonus score.",
+         "from": "from Toon Blast"
+        }
+       ]
+      }
+     ],
+     "tour": [
+      [
+       "tap",
+       "g2",
+       "Pop 3 birds: board collapses"
+      ],
+      [
+       "nest",
+       "wrong",
+       "Wrong colour: beak stays open"
+      ],
+      [
+       "boost",
+       "fire",
+       "Mother Bird not ready"
+      ],
+      [
+       "tap",
+       "g5",
+       "5 birds make a Rocket Feather"
+      ],
+      [
+       "nest",
+       "feed",
+       "Right colour: the chick eats",
+       600
+      ],
+      [
+       "boost",
+       "fire",
+       "Mother Bird feeds every nest",
+       600
+      ],
+      [
+       "tap",
+       "g9",
+       "9+: Rainbow + bonus move"
+      ],
+      [
+       "end",
+       "win",
+       "All chicks fed"
+      ]
+     ],
+     "takes": [
+      "Colour-request goals",
+      "Toon Blast group sizes",
+      "One-tap fast levels"
+     ],
+     "vids": [
+      {
+       "t": "Angry Birds Dream Blast · first 20 levels",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=bPX4wrQudWY"
+      },
+      {
+       "t": "Farm Heroes Saga · gameplay",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=N9wd8bqs-og"
+      }
+     ],
+     "concept": true,
+     "glance": {
+      "stores": {
+       "ios": null,
+       "android": null
+      },
+      "studio": null,
+      "launched": null,
+      "why": [],
+      "stats": [],
+      "shots": [],
+      "gif": null,
+      "video": null
+     },
+     "details": {
+      "rules": [],
+      "screens": [],
+      "monetization": {
+       "currencies": [],
+       "iap": [],
+       "ads": null,
+       "sinks": [],
+       "liveops": [],
+       "social": []
+      },
+      "flow": []
+     },
+     "sources": []
+    },
+    {
+     "key": "b4",
+     "tab": "Great Migration",
+     "studio": "idea · animal tap-blast",
+     "scene": "blast",
+     "title": "Herd on the move",
+     "intro": "Tap groups of 2+ matching safari animals. Clearing the dust at the front edge moves the herd on: the board scrolls one section towards the waterhole.",
+     "pitch": {
+      "oneLiner": "Animal tap-blast on a scrolling board: clear the path and the herd migrates forward.",
+      "twist": "Clear the front edge and the board scrolls a section closer.",
+      "booster": "Elephant Charge: charge-up meter, clears the path ahead.",
+      "goal": "Reach the waterhole in limited moves.",
+      "art": "5 animals, dust, 2 specials, elephant, 2 backdrops: ~11"
+     },
+     "counters": [
+      {
+       "k": "moves",
+       "label": "moves left",
+       "v": 25
+      },
+      {
+       "k": "km",
+       "label": "sections to go",
+       "v": 2
+      },
+      {
+       "k": "path",
+       "label": "path cleared",
+       "v": 0
+      },
+      {
+       "k": "charge",
+       "label": "Elephant charge",
+       "v": 4
+      }
+     ],
+     "meter": {
+      "k": "charge",
+      "label": "Elephant charge",
+      "max": 6
+     },
+     "skin": {
+      "r": "🦁",
+      "b": "🐘",
+      "g": "🐊",
+      "y": "🦒",
+      "p": "🦛"
+     },
+     "rows": [
+      {
+       "id": "tap",
+       "input": "Tap animal herd",
+       "ctx": "herd size?",
+       "branches": [
+        {
+         "key": "g2",
+         "action": "Pop 2–4 animals",
+         "mech": "Clear group",
+         "recv": "Board · Path",
+         "sys": [
+          "Dust ahead clears",
+          "Path +1 · charge +1"
+         ],
+         "fx": "blast",
+         "delta": {
+          "moves": -1,
+          "path": 1,
+          "charge": 1
+         },
+         "needs": null,
+         "say": "A small herd pops, the animals behind close the gap, and some dust at the front edge clears.",
+         "from": null
+        },
+        {
+         "key": "g5",
+         "action": "Pop 5–6 animals",
+         "mech": "Spawn Stampede",
+         "recv": "Board · Path",
+         "sys": [
+          "Stampede rocket appears",
+          "Path +2 · charge +1"
+         ],
+         "fx": "blast5",
+         "delta": {
+          "moves": -1,
+          "path": 2,
+          "charge": 1
+         },
+         "needs": null,
+         "say": "Five or more animals turn into a Stampede that runs down a whole line, Toon Blast's rocket rule.",
+         "from": "from Toon Blast"
+        },
+        {
+         "key": "g7",
+         "action": "Pop 7+ animals",
+         "mech": "Spawn Dust Storm",
+         "recv": "Board · Moves",
+         "sys": [
+          "Area bomb appears",
+          "Move refunded"
+         ],
+         "fx": "blast7",
+         "delta": {
+          "moves": 0,
+          "path": 2,
+          "charge": 2
+         },
+         "needs": null,
+         "say": "A huge herd makes a Dust Storm bomb and refunds the move, rewarding big plays like Match Masters.",
+         "from": "from Match Masters"
+        },
+        {
+         "key": "one",
+         "action": "Single animal: nothing",
+         "blocked": true,
+         "button": true,
+         "fx": "tapsingle",
+         "say": "One animal alone can't move. Groups need two or more."
+        }
+       ]
+      },
+      {
+       "id": "edge",
+       "input": "Front edge clears",
+       "ctx": "path fully clear?",
+       "branches": [
+        {
+         "key": "go",
+         "action": "Herd migrates on",
+         "mech": "Scroll one section",
+         "recv": "Camera · Goals",
+         "sys": [
+          "New section slides in",
+          "Sections left −1"
+         ],
+         "fx": "shuffle",
+         "delta": {
+          "path": "=0",
+          "km": -1
+         },
+         "needs": {
+          "path": 2
+         },
+         "say": "With the edge clear, the whole board scrolls one section: up in portrait, sideways in landscape. New animals and dust slide in.",
+         "from": "twist"
+        },
+        {
+         "key": "dust",
+         "action": "Dust still blocks",
+         "blocked": true,
+         "fx": "nope",
+         "say": "There's still dust at the front edge. Pop groups that touch it to open the path."
+        }
+       ]
+      },
+      {
+       "id": "boost",
+       "input": "Tap Elephant booster",
+       "ctx": "charge full?",
+       "branches": [
+        {
+         "key": "fire",
+         "action": "Elephant Charge",
+         "mech": "Clear the front edge",
+         "recv": "Path · Meter",
+         "sys": [
+          "Front line cleared",
+          "Charge reset"
+         ],
+         "fx": "rocket",
+         "delta": {
+          "charge": "=0",
+          "path": 2
+         },
+         "needs": {
+          "charge": 6
+         },
+         "say": "The meter is full: the elephant charges along the front edge and clears the whole path. It costs no move.",
+         "from": "from Match Masters"
+        },
+        {
+         "key": "wait",
+         "action": "Elephant still charging",
+         "blocked": true,
+         "fx": "nope",
+         "say": "The meter isn't full yet. Bigger herds charge it faster."
+        }
+       ]
+      },
+      {
+       "id": "end",
+       "input": "Last section reached",
+       "ctx": "goals done?",
+       "branches": [
+        {
+         "key": "win",
+         "action": "Herd reaches water",
+         "mech": "Win pop-up",
+         "recv": "UI · Progress",
+         "sys": [
+          "Stars from moves left",
+          "Next route unlocks"
+         ],
+         "fx": "win",
+         "delta": {},
+         "needs": null,
+         "say": "The herd reaches the waterhole. A map marker moves to the next route.",
+         "from": "from Pet Rescue Saga"
+        }
+       ]
+      }
+     ],
+     "tour": [
+      [
+       "tap",
+       "g2",
+       "Tap a herd: dust clears ahead"
+      ],
+      [
+       "boost",
+       "fire",
+       "Elephant still charging"
+      ],
+      [
+       "edge",
+       "go",
+       "Path not clear yet"
+      ],
+      [
+       "tap",
+       "g5",
+       "5 animals make a Stampede"
+      ],
+      [
+       "edge",
+       "go",
+       "Path clear: the board scrolls on",
+       600
+      ],
+      [
+       "boost",
+       "fire",
+       "Elephant charges the front edge",
+       600
+      ],
+      [
+       "edge",
+       "go",
+       "Herd reaches the last section"
+      ],
+      [
+       "end",
+       "win",
+       "Herd reaches the waterhole"
+      ]
+     ],
+     "takes": [
+      "Scrolling board = progress",
+      "Same grid, new sections",
+      "Elephant charge meter"
+     ],
+     "vids": [
+      {
+       "t": "Angry Birds Dream Blast · walkthrough",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=dueGI1Zoh_E"
+      },
+      {
+       "t": "Pet Rescue Saga · walkthrough",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=N7jvTkReu-E"
+      }
+     ],
+     "concept": true,
+     "glance": {
+      "stores": {
+       "ios": null,
+       "android": null
+      },
+      "studio": null,
+      "launched": null,
+      "why": [],
+      "stats": [],
+      "shots": [],
+      "gif": null,
+      "video": null
+     },
+     "details": {
+      "rules": [],
+      "screens": [],
+      "monetization": {
+       "currencies": [],
+       "iap": [],
+       "ads": null,
+       "sinks": [],
+       "liveops": [],
+       "social": []
+      },
+      "flow": []
+     },
+     "sources": []
+    }
+   ],
+   "concept": true
+  }
+ ]
+}

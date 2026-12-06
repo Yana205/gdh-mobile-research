@@ -1,0 +1,43 @@
+# Match & Merge X-ray — GameDevelopHer mobile research
+
+**Live site: https://yana205.github.io/gdh-mobile-research/**
+
+A public research site by [GameDevelopHer](https://github.com/Yana205/gdh-mobile-research) that X-rays the mechanics of hit mobile match and merge games (Royal Match, Candy Crush Saga, Match Masters, Toon Blast, Best Fiends, Cash Cow, Merge Mansion, Gossip Harbor, Love & Pies) plus our own original concept ideas.
+
+Each game card works in two steps:
+
+1. **At a glance**: studio, store links, why it works, key stats, screenshots, a gameplay clip and videos.
+2. **Open X-ray ▸**: a live board stand-in with the player's inputs. Every input sends a signal through the flow
+   *input → lookup → action → mechanic → receivers → systems*, so you can see what a single tap does in the game. Tabs below cover core loop, rules, screens, monetization and sources.
+
+Deep link to any game with its key, e.g. `#rm` (Royal Match) or `#mm` (Match Masters).
+
+## Pages and files
+
+| path | what |
+|---|---|
+| `index.html` | Game cards + X-ray detail |
+| `gdd.html` | Renders `data/gdd.md` (GDD template) |
+| `sources.html` | All sources from `games.json`, plus `data/sources-extra.md` |
+| `data/games.json` | **All game content.** See `data/SCHEMA.md` |
+| `data/SCHEMA.md` | Every field, the allowed `scene` values and `fx` values per scene |
+| `assets/js/xray.js` | X-ray engine, board scenes (grid, merge, tray) and the Match Masters demo |
+| `assets/js/app.js` | Page shell: filters, cards, detail view, deep links, lightbox |
+| `assets/css/site.css` | Styles (light/dark) |
+
+No build step: plain HTML, CSS and JS. Fonts come from Google Fonts and Markdown rendering from `marked` on jsDelivr.
+
+## Add or edit a game
+
+1. Open `data/games.json` and find the right group (`swap`, `blast`, `chain`, `rising`, `merge2`, `tray`, `concepts`).
+2. Copy an existing game of the same scene type and change it. Read `data/SCHEMA.md` first: `scene`, `rows`, `fx`, `delta`, `needs` and `tour` drive the animation, so use only the listed fx names.
+3. Fill `glance`, `details` and `sources` as you research. Anything left `null` / `[]` shows a placeholder.
+4. Check the JSON is valid: `python3 -m json.tool data/games.json > /dev/null`
+5. Preview locally: `python3 -m http.server 8000`, then open http://localhost:8000/ and press **Open X-ray ▸ → Walk-through** on your game.
+6. Commit and push to `main`. GitHub Pages republishes in about a minute.
+
+Concept games (the `concepts` group) are our original ideas, not market games, and are labelled that way on the site.
+
+## Credits
+
+Research and design by the GameDevelopHer team. Board stand-ins are simplified models of each mechanic, not the real games. Game names and trademarks belong to their owners.

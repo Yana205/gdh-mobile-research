@@ -64,3 +64,4 @@ Playwright suites used so far live outside the repo (`/home/claude/tools/test_si
 - Elementals' board is 5×6, so the Studio checklist flags "square board" ✗ for proposal A. Decide: switch to 6×6, or confirm a non-square board is acceptable.
 - Proposals B and C: X-ray rows, levels and sound lists were written from the 3-concept summary; the team should review them in the Studio.
 - The Elementals card uses the hand-coded demo; its data rows in proposals.json are a simplified mirror for the Studio preview. Keep them in sync if the design changes.
+- Script/style links carry ?v=<date> cache-bust tags; bump them on every release (sed one-liner in this file's history).

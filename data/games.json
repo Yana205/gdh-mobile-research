@@ -331,16 +331,16 @@
       ],
       "stats": [
        {
-        "label": "2025 revenue",
-        "value": "~$1.9B (AppMagic, Jan-Dec 21 2025)"
+        "label": "2025 revenue · AppMagic, Jan-Dec 21 2025",
+        "value": "~$1.9B"
        },
        {
-        "label": "Lifetime revenue",
-        "value": "~$5.8B (Nov 2025)"
+        "label": "Lifetime revenue · Nov 2025",
+        "value": "~$5.8B"
        },
        {
-        "label": "US App Store rating",
-        "value": "4.69 from ~3.9M ratings (Dec 2026)"
+        "label": "US App Store rating · 3.9M ratings, Dec 2026",
+        "value": "4.69★"
        }
       ],
       "shots": [
@@ -780,12 +780,12 @@
       ],
       "stats": [
        {
-        "label": "Lifetime revenue",
-        "value": "$20B+ (King, 2023)"
+        "label": "Lifetime revenue · King, 2023",
+        "value": "$20B+"
        },
        {
-        "label": "2025 revenue",
-        "value": "~$876.5M (Business of Apps est.)"
+        "label": "2025 revenue · Business of Apps est.",
+        "value": "~$876.5M"
        },
        {
         "label": "Levels",
@@ -1111,12 +1111,12 @@
       ],
       "stats": [
        {
-        "label": "Lifetime IAP revenue",
-        "value": "$200M+ (Jul 2023)"
+        "label": "Lifetime IAP revenue · Jul 2023",
+        "value": "$200M+"
        },
        {
-        "label": "Installs",
-        "value": "50M+ (Jul 2023)"
+        "label": "Installs · Jul 2023",
+        "value": "50M+"
        },
        {
         "label": "Monthly IAP",
@@ -1707,24 +1707,24 @@
       ],
       "stats": [
        {
-        "label": "Lifetime revenue",
-        "value": "$766M (Jul 2026, AppMagic)"
+        "label": "Lifetime revenue · Jul 2026, AppMagic",
+        "value": "$766M"
        },
        {
         "label": "Year-one revenue",
         "value": "$301.1M"
        },
        {
-        "label": "Best month",
-        "value": "$58.9M (Jan 2026)"
+        "label": "Best month · Jan 2026",
+        "value": "$58.9M"
        },
        {
-        "label": "App Store rating",
-        "value": "4.7 from 1.18M ratings (US)"
+        "label": "App Store rating · 1.18M ratings, US",
+        "value": "4.7★"
        },
        {
-        "label": "Spend split",
-        "value": "iOS 63% / Android 37%"
+        "label": "Spend split (37% Android)",
+        "value": "63% iOS"
        }
       ],
       "shots": [
@@ -2403,28 +2403,28 @@
       ],
       "stats": [
        {
-        "label": "Lifetime revenue",
-        "value": "$2B+ (Sensor Tower, Q3 2019)"
+        "label": "Lifetime revenue · Sensor Tower, Q3 2019",
+        "value": "$2B+"
        },
        {
-        "label": "Installs",
-        "value": "410M (Q3 2019)"
+        "label": "Installs · Q3 2019",
+        "value": "410M"
        },
        {
         "label": "US share of revenue",
         "value": "55% ($1.1B)"
        },
        {
-        "label": "iOS US rating",
-        "value": "4.72 / 776,282 ratings (Oct 2026)"
+        "label": "iOS US rating · 776,282 ratings, Oct 2026",
+        "value": "4.72★"
        },
        {
-        "label": "Latest iOS version",
-        "value": "1.328.3 (2026-09-29)"
+        "label": "Latest iOS update (v1.328.3)",
+        "value": "Sep 2026"
        },
        {
-        "label": "Level types",
-        "value": "7 core: Soda, Frosting, Bubble, Honey, Chocolate, Bubble Gum, Jam"
+        "label": "Level types: Soda, Frosting, Bubble, Honey, Chocolate, Gum, Jam",
+        "value": "7"
        }
       ],
       "shots": [
@@ -3044,28 +3044,28 @@
       ],
       "stats": [
        {
-        "label": "Lifetime net IAP",
-        "value": "$4.47B (AppMagic, 2026)"
+        "label": "Lifetime net IAP · AppMagic, 2026",
+        "value": "$4.47B"
        },
        {
-        "label": "Lifetime downloads",
-        "value": "728.8M (AppMagic, 2026)"
+        "label": "Lifetime downloads · AppMagic, 2026",
+        "value": "728.8M"
        },
        {
-        "label": "2025 IAP revenue",
-        "value": "$396M (#17, AppMagic) / $436M (Udonis)"
+        "label": "2025 IAP revenue · AppMagic #17 / Udonis",
+        "value": "$396–436M"
        },
        {
-        "label": "Peak year",
-        "value": "2020: $668M net, 205.6M downloads"
+        "label": "Peak year 2020 · 205.6M downloads",
+        "value": "$668M"
        },
        {
         "label": "DAU / MAU (May 2026)",
         "value": "7.3M / 17.8M"
        },
        {
-        "label": "US App Store rating",
-        "value": "4.69★ (1.69M ratings)"
+        "label": "US App Store rating · 1.69M ratings",
+        "value": "4.69★"
        },
        {
         "label": "Levels",
@@ -3732,28 +3732,28 @@
       ],
       "stats": [
        {
-        "label": "Lifetime player spending",
-        "value": "$6B (AppMagic, Aug 2025)"
+        "label": "Lifetime player spending · AppMagic, Aug 2025",
+        "value": "$6B"
        },
        {
-        "label": "Lifetime net revenue",
-        "value": "$3.6B (AppMagic, Aug 2025)"
+        "label": "Lifetime net revenue · AppMagic, Aug 2025",
+        "value": "$3.6B"
        },
        {
-        "label": "Installs",
-        "value": "773.5M (Playrix, Oct 2026)"
+        "label": "Installs · Playrix, Oct 2026",
+        "value": "773.5M"
        },
        {
-        "label": "RPD",
-        "value": "$5.69 (AppMagic, 2025)"
+        "label": "RPD · AppMagic, 2025",
+        "value": "$5.69"
        },
        {
         "label": "H1 2026 trend",
         "value": "+8% YoY"
        },
        {
-        "label": "US App Store rating",
-        "value": "4.65★ (2.18M ratings)"
+        "label": "US App Store rating · 2.18M ratings",
+        "value": "4.65★"
        },
        {
         "label": "Levels",
@@ -4253,16 +4253,16 @@
       ],
       "stats": [
        {
-        "label": "Lifetime revenue",
-        "value": "~$2.6B (Jul 2024)"
+        "label": "Lifetime revenue · Jul 2024",
+        "value": "~$2.6B"
        },
        {
         "label": "H1 2024 revenue",
         "value": "$212.7M"
        },
        {
-        "label": "US App Store rating",
-        "value": "4.72 from ~2.8M ratings (Dec 2026)"
+        "label": "US App Store rating · 2.8M ratings, Dec 2026",
+        "value": "4.72★"
        }
       ],
       "shots": [
@@ -4661,16 +4661,16 @@
       ],
       "stats": [
        {
-        "label": "Downloads",
-        "value": "~100M (Aug 2019)"
+        "label": "Downloads · Aug 2019",
+        "value": "~100M"
        },
        {
-        "label": "Revenue run rate",
-        "value": "$100M+/yr (2019)"
+        "label": "Revenue run rate · 2019",
+        "value": "$100M+/yr"
        },
        {
-        "label": "Acquisition",
-        "value": "~$275M by Playtika (2019, reported)"
+        "label": "Playtika acquisition · 2019, reported",
+        "value": "~$275M"
        }
       ],
       "shots": [
@@ -5055,16 +5055,16 @@
       ],
       "stats": [
        {
-        "label": "Price",
-        "value": "$0.99 paid, no IAP listed"
+        "label": "Paid app, no IAP listed",
+        "value": "$0.99"
        },
        {
-        "label": "App Store ratings",
-        "value": "12 ratings, 3.7 avg (US)"
+        "label": "App Store · 12 US ratings",
+        "value": "3.7★"
        },
        {
-        "label": "Last update",
-        "value": "v1.0, Mar 2019"
+        "label": "Last update (v1.0)",
+        "value": "Mar 2019"
        }
       ],
       "shots": [
@@ -5428,16 +5428,16 @@
       ],
       "stats": [
        {
-        "label": "Lifetime revenue",
-        "value": ">$700M (Metacore, Sep 2025)"
+        "label": "Lifetime revenue · Metacore, Sep 2025",
+        "value": ">$700M"
        },
        {
-        "label": "Downloads",
-        "value": ">60M (Sep 2025)"
+        "label": "Downloads · Sep 2025",
+        "value": ">60M"
        },
        {
-        "label": "App Store rating",
-        "value": "4.56 from ~203K US ratings (Oct 2026)"
+        "label": "US rating · 203K ratings, · Oct 2026",
+        "value": "4.56★"
        }
       ],
       "shots": [
@@ -5849,16 +5849,16 @@
       ],
       "stats": [
        {
-        "label": "Audience",
-        "value": "79% female, avg age 32 (Naavik, 2025)"
+        "label": "Audience · avg age 32 (Naavik, 2025)",
+        "value": "79% female"
        },
        {
-        "label": "ARPDAU",
-        "value": "$0.26 (Naavik, 2025)"
+        "label": "ARPDAU · Naavik, 2025",
+        "value": "$0.26"
        },
        {
-        "label": "App Store rating",
-        "value": "4.62 from ~213K US ratings (Nov 2026)"
+        "label": "US rating · 213K ratings, · Nov 2026",
+        "value": "4.62★"
        }
       ],
       "shots": [
@@ -6265,16 +6265,16 @@
       ],
       "stats": [
        {
-        "label": "App Store rating",
-        "value": "4.70 from ~54K US ratings (Oct 2026)"
+        "label": "US rating · 54K ratings, · Oct 2026",
+        "value": "4.70★"
        },
        {
-        "label": "Supercell investment",
-        "value": "Majority stake + $60M (2022)"
+        "label": "Supercell majority stake + investment (2022)",
+        "value": "$60M"
        },
        {
-        "label": "Live years",
-        "value": "6th year of live ops (Sep 2026)"
+        "label": "Of live ops (Sep 2026)",
+        "value": "6th year"
        }
       ],
       "shots": [
@@ -6830,28 +6830,28 @@
       ],
       "stats": [
        {
-        "label": "Lifetime revenue",
-        "value": "~$308M (Udonis/AppMagic, Jun 2026) – $432M+ (AppMagic via Mobidictum, Apr 2026)"
+        "label": "Lifetime revenue · Udonis / AppMagic, 2026",
+        "value": "$308M–432M+"
        },
        {
-        "label": "Monthly revenue",
-        "value": "$15–17M (2025–26)"
+        "label": "Monthly revenue · 2025–26",
+        "value": "$15–17M"
        },
        {
-        "label": "Downloads",
-        "value": "43M+ (Jun 2026)"
+        "label": "Downloads · Jun 2026",
+        "value": "43M+"
        },
        {
-        "label": "MAU / DAU",
-        "value": "~2.3M / ~500K"
+        "label": "MAU (~500K DAU)",
+        "value": "~2.3M"
        },
        {
-        "label": "US iOS rating",
-        "value": "4.8★ · 798,598 ratings (Dec 2026)"
+        "label": "US iOS rating · 798,598 ratings, Dec 2026",
+        "value": "4.8★"
        },
        {
-        "label": "Ads",
-        "value": "None (IAP-only)"
+        "label": "Ads · IAP-only",
+        "value": "None"
        }
       ],
       "shots": [

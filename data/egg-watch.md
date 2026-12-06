@@ -1,5 +1,243 @@
-# Egg Watch: Game Design Document
+# Egg Watch: GDD and 3-level progression
 
-> **Full GDD coming soon.** The definitive design text will replace this file.
+*Focus proposal · Dec 6, 2026 · editable version: [Concept Studio](studio.html)*
 
-Until then, the structured design lives in `data/proposals.json` (proposal **D**). Open it in the [Concept Studio](studio.html#p=D) or see the [Egg Watch card](./#ew).
+## Overview
+
+Egg Watch is a swipe match-3 in the Candy Crush mould where every level is won by hatching eggs and fledging the chicks into birds. Three levels, three mechanics, one 7×7 board, playable in 3 to 5 minutes a level.
+
+**Pitch:** Match berries and seeds next to speckled eggs to crack them, match the chicks that hatch, and watch each new bird fly off to crack the next egg for you.
+
+**Fantasy:** a gentle meadow nest-sitter. You are not fighting anything; you are helping a clutch of eggs become a flock.
+
+**The one thing that makes it ours:** birds you raise help raise the next ones. A fledged bird flies to the nearest egg and cracks it, so a good move can set off a hatch chain across the board. That is the moment the trailer and the recording are built around.
+
+| Brief requirement | How Egg Watch meets it |
+| --- | --- |
+| 3 levels | Hatchery, Meadow, Storm Ridge |
+| 3 mechanics | Match and specials · Egg to chick to bird lifecycle · Mother Owl meter |
+| Win and lose states | Win: goal birds fledged. Lose: out of moves |
+| Menu | Splash, Nest Map, Settings |
+| Pop-ups | Level goal, Owl tutorial, Win, Out of moves, Starter pack |
+| Sound | 10 events, listed under Screens, pop-ups and sound |
+| Square board, reflows | 7×7 board, HUD moves beside it in landscape |
+
+**Design pillars**
+
+1. **Read at a glance.** Tiles are food, eggs are eggs, chicks are chicks. Nothing on the board shares a silhouette.
+2. **Every hatch is a party.** Crack, hatch and fledge each get their own sound and animation; the fledge is the biggest one.
+3. **Few elements, many interactions.** Five elements, and almost every pair of them does something (see the interaction matrix).
+4. **Fail close, retry fast.** Levels are tuned to end one or two birds short, and retry has no loading screen.
+
+## Core rules
+
+The player swipes to swap two neighbouring tiles; a swap that makes a line of 3 or more is kept and costs one move, any other swap slides back for free. Two verbs only: swipe, and tap the Owl.
+
+**Board:** 7×7, square, gravity down, refill from the top. Tiles are five foods so they never read as birds: red berry, blue berry, green seed, yellow corn, purple plum. Level 1 uses four of them.
+
+**Mechanic 1: Match and specials**
+
+| Match shape | Result | Effect when matched or swapped |
+| --- | --- | --- |
+| 3 in a line | Clear | Hits every egg next to the cleared tiles |
+| 4 in a line | Feather | Gusts along its row or column, hitting everything in it |
+| L or T | Nest Bomb | Clears a 3×3 area |
+| 5 in a line | Sunburst | Swap with any tile: clears every tile of that colour |
+
+Two specials swapped together combine (Feather + Feather = cross, Feather + Nest Bomb = 3 rows, Sunburst + anything = all of that colour become that special). This follows the Homescapes combination rule.
+
+**Mechanic 2: Egg → Chick → Bird**
+
+1. **Egg.** A speckled egg in one of the five colours sits in a cell and does not fall. It takes 2 hits: the first cracks it, the second hatches it.
+2. **Chick.** The egg becomes a chick tile of the egg's colour. A chick falls and swaps like any tile.
+3. **Bird.** When a chick is part of a match, or caught in a special, it fledges: it becomes a bird, flies to the nearest uncracked or cracked egg and hits it once. If no eggs are left, the bird clears its row on the way out.
+4. **Goal.** Each level asks for a number of birds fledged; the HUD counts them up.
+
+A hit is any match touching the egg, any special whose area covers it, or a bird landing on it. Golden eggs (level 3 only) need 3 hits and hatch a golden chick whose bird clears a cross (its row and column).
+
+**Mechanic 3: Mother Owl**
+
+Every match adds 1 charge and every special adds 2; the meter is full at 10. Tapping the full Owl makes every egg on the board take one hit and costs no move. It is the comeback button when eggs sit in corners.
+
+**Win:** the goal number of birds fledged. Leftover moves turn into birds that fly off the top for bonus coins (the Gardenscapes leftover-moves payout).
+
+**Lose:** moves reach 0 with the goal unmet. The Out of moves pop-up offers +5 moves.
+
+## Interaction matrix
+
+Five elements produce 12 distinct interactions out of 15 pairs; the three blanks are deliberate so each element keeps one clear job. No new blocker is added in the three levels, only new ways for these five to meet.
+
+| × | Tile | Special | Egg | Chick | Owl |
+| --- | --- | --- | --- | --- | --- |
+| **Tile** | 3+ in a line clear | Matching a special fires it | Match next to egg = 1 hit | Chick in a match fledges | Each match +1 charge |
+| **Special** |  | Two swapped = combo | Every egg in the area takes 1 hit | Chick in the area fledges | Each special +2 charge |
+| **Egg** |  |  | none (eggs never affect eggs) | Its bird flies to the nearest egg: 1 hit | Owl hits every egg once |
+| **Chick** |  |  |  | 3 chicks matched = 3 birds at once | none (Owl only helps eggs) |
+| **Owl** |  |  |  |  | none (one Owl) |
+
+**The chain this creates:** a match cracks an egg, a second match hatches it, matching the chick sends a bird to crack the next egg. On a well-set board one swap can hatch two eggs and fledge three birds. Every level should leave room for that moment, and level 3 should be impossible to finish without at least one chain.
+
+## Three-level progression
+
+Each level adds exactly one new idea and removes one safety net: level 1 teaches the lifecycle, level 2 adds reach (specials and the Owl), level 3 demands chains. Element types stay at 3 or 4 per level, inside the Playrix limit.
+
+| | 1 Hatchery | 2 Meadow | 3 Storm Ridge |
+| --- | --- | --- | --- |
+| Teaches | Crack, hatch, fledge | Reach far eggs | Chain hatches |
+| Tile colours | 4 | 5 | 5 |
+| Eggs | 4, centre | 6, 2 on edges or corners | 8, 2 of them golden |
+| Goal (birds) | 4 | 6 | 8 |
+| Moves | 25 | 22 | 20 |
+| Specials on | Feather | Feather, Nest Bomb | All three |
+| Owl meter | Hidden | Introduced | On |
+| Element types | 3 (tile, egg, chick) | 4 (+ Owl) | 4 (+ golden egg) |
+| First-try win target | about 90% | about 70% | about 45% |
+| Mood | Morning, calm | Midday, breezy | Dusk, wind and rain |
+
+The win targets and move counts are starting values for playtests, not tested numbers. Tune moves so a lost level usually ends one or two birds short.
+
+**Level 1: Hatchery (tutorial)**
+
+- Board opens with a pre-set swap highlighted next to the first egg (a scripted first move, as in Toon Blast and Gardenscapes level 1).
+- Pop-up beats, one at a time: "Match next to the egg" → egg cracks → "Again!" → egg hatches → "Match the chick" → bird flies off.
+- The fourth egg is placed so the third bird lands on it: the player sees a bird crack an egg before they are told it can.
+- Generous on purpose: 25 moves for 4 birds means the level is almost unloseable. Lock this level early and stop changing it (Royal Kingdom kept its first 13 levels identical through a full reset).
+
+**Level 2: Meadow**
+
+- Two eggs sit in corners where plain matches rarely reach. The answer is a Feather, a Nest Bomb or the Owl.
+- The Owl meter appears with a one-screen tutorial pop-up the first time it fills.
+- Second idea: specials hit eggs in their whole area. A Feather along the bottom row hitting two eggs at once is the scripted "aha".
+
+**Level 3: Storm Ridge**
+
+- Two golden eggs need 3 hits and hatch golden chicks whose birds clear a cross.
+- Eggs are spaced so that at least one bird-cracks-egg chain is needed to finish in 20 moves.
+- Sunburst is unlocked; swapping it with a chick's colour fledges every chick of that colour at once, the biggest moment in the game.
+- The last bird of the level flies to the Nest Map and unlocks the Aviary page.
+
+**What to borrow, with references**
+
+- Max 3 to 4 element types per level, every level beatable without boosters: [Playrix level design rules](https://gameworldobserver.com/2019/09/27/playrix-levels-elements-match-3)
+- New ideas fast early, and no two hard levels in a row: same source
+- Level 1 as a scripted, unloseable tutorial: [Toon Blast Level 1, full video](https://www.youtube.com/watch?v=Np6E8kFnzz0) and [Gardenscapes Level 1](https://www.youtube.com/watch?v=cqS_iKKShtM)
+- Freeze the first levels once they test well: [Royal Kingdom analysis, Deconstructor of Fun](https://www.deconstructoroffun.com/blog/2024/07/01/royal-kingdom-will-it-outgrow-its-big-brothers-influence)
+- Single-hit vs multi-hit blockers as a difficulty lever: [Royal Match obstacle breakdown](https://pranaysarepaka.substack.com/p/royal-match-breakdown-part-3)
+
+## Screens, pop-ups and sound
+
+Six screens and five pop-ups cover the brief; the board screen is the only one that needs both portrait and landscape layouts.
+
+| Screen | What is on it |
+| --- | --- |
+| Splash | Logo, a mother bird over a nest, Tap to start |
+| Nest Map | 3 nests along a branch (one per level), stars earned, coins, Aviary and Settings buttons |
+| Board + HUD | 7×7 board; moves left; goal "birds 0 / 6" with a bird icon; Owl meter and button; pause. Portrait: HUD on top, Owl under the board. Landscape: HUD in a column to the left |
+| Aviary | Album of the birds raised, one card per colour plus the golden bird |
+| Shop (mock) | 3 coin packs with fake prices, Owl charges, Feathers |
+| Settings | Sound, music, vibration, language |
+
+| Pop-up | When | Offer or content |
+| --- | --- | --- |
+| Level goal | Level start | "Raise 6 birds in 22 moves" with the egg count |
+| Owl tutorial | First full Owl meter, level 2 | One image, one line, OK |
+| Win | Goal met | 1 to 3 stars by moves left, coins, Next |
+| Out of moves | Moves reach 0 | Watch an ad (fake, 3 seconds) for +5 moves, or 900 coins for +5 moves, or Give up. Board stays visible behind it |
+| Starter pack | After winning level 1 | Full Owl + 2 Feathers, one fake price, close button visible |
+
+**Mock monetization:** the Out of moves pop-up is the main sink, as in every top match-3; [about 95% of match-3 revenue comes from extra moves after a fail](https://naavik.co/deep-dives/candy-crush-10-year-reign/), and [Gardenscapes prices +5 moves at 900 coins](https://www.talkandroid.com/460356-gardenscapes-new-acres-tips-strategies/). Buying is mocked: tapping a price grants the item.
+
+**Sound events**
+
+| Event | Sound |
+| --- | --- |
+| Swap | Soft leaf rustle |
+| Match | Light pluck, pitch rises with cascade depth |
+| Swap back | Short wooden knock |
+| Crack | Small eggshell tick |
+| Hatch | Shell pop and a single cheep |
+| Fledge | Wing flutter and a bird call per colour |
+| Owl ready / hoot | Low chime / hoot with all eggs ticking at once |
+| Win | Rising dawn-chorus jingle |
+| Lose | Two falling notes, no harsh buzz |
+| UI tap | Soft pop |
+
+## Art concept brief
+
+The art goal is instant readability at phone size: chunky, round, soft-shaded 2D with one strong silhouette per element and a palette that shifts from morning to dusk across the three levels. About 45 sprites in total.
+
+**Style direction for the concept round**
+
+- Shapes: round and squat, no thin parts. Every board piece fills about 80% of its cell (Royal Match uses bigger pieces than other swap games).
+- Silhouettes: food tiles are round or oval; eggs are tall ovals with speckles; chicks are a round body with a beak; birds are shown in flight with wings out. No two elements share an outline.
+- Colour: five saturated tile hues on a desaturated meadow background, so the board pops. Each egg, chick and bird shares its tile colour so the player can see which colour hatches which chick.
+- Faces: chicks and birds have simple dot eyes; the Owl has a face that reacts to moves left (calm, then worried in the last 5 moves), as King Robert does in Royal Match.
+- Accessibility: each colour also has a speckle pattern on its egg, so colour-blind players can tell eggs apart.
+
+**Three concept questions for the artists to answer first**
+
+1. One board mock-up at phone size with 5 tiles, 1 egg in each state and 1 chick: does every piece read at 48 px?
+2. Egg to chick to bird as a 3-frame strip in one colour: does the change feel like growing up?
+3. The Nest Map in three moods (morning, midday, dusk): does it read as one journey?
+
+**Asset list**
+
+| Group | Items | Count |
+| --- | --- | --- |
+| Tiles | Red berry, blue berry, green seed, yellow corn, purple plum | 5 |
+| Eggs | 5 colours × whole and cracked, plus golden whole, cracked twice and cracked once | 13 |
+| Chicks | 5 colours + golden | 6 |
+| Birds in flight | 5 colours + golden | 6 |
+| Specials | Feather, Nest Bomb, Sunburst | 3 |
+| Owl | Idle, charged, hoot, worried | 4 |
+| Backgrounds | Hatchery morning, Meadow midday, Storm Ridge dusk | 3 |
+| Screens | Splash art, Nest Map, Aviary frame | 3 |
+| UI kit | Buttons, pop-up panel, moves and goal counters, stars, coin, icons | 1 kit |
+
+**Animation and VFX list**
+
+| Moment | Animation | VFX |
+| --- | --- | --- |
+| Match | Tiles squash and pop | Small petal burst in tile colour |
+| Crack | Egg wobbles, crack line appears | 2 to 3 shell flecks |
+| Hatch | Shell splits, chick pops up with a bounce | Shell pieces, a ring of light |
+| Fledge | Chick flaps and lifts off | Feather trail along the flight path to the next egg |
+| Bird hits egg | Short dive | Impact star |
+| Owl hoot | Owl spreads wings | Ripple across the board, every egg ticks |
+| Specials | Feather gust / bomb thump / sunburst rays | Line, ring and radial effects |
+| Win | Leftover moves become birds flying off the top | Confetti feathers |
+
+Keep every animation short and let the player swipe again while cascades are still playing; both are among Royal Match's most cited speed lessons ([Deconstructor of Fun](https://www.deconstructoroffun.com/blog/2021/3/21/royal-match-the-new-king-from-turkey), [5 UX lessons from Royal Match](https://thisweekinliveops.substack.com/p/5-simple-ux-lessons-from-royal-match)). Use few, saturated, chunky colours with distinct shapes; Toon Blast is the usual example of board clarity ([Deconstructor of Fun](https://www.deconstructoroffun.com/blog/2024/9/2/time-blast-will-it-revive-the-blast-subgenre)).
+
+## Two-week plan
+
+The lifecycle must be playable with grey boxes by day 4, because it is the riskiest part; art concepts run in parallel and lock on day 3.
+
+| Days | Producer and game designer | Developer and tech art | 2D artists |
+| --- | --- | --- | --- |
+| 1 to 2 | Lock rules and level table, pop-up copy | 7×7 swap, match, cascade with squares | Concept round: the 3 questions above |
+| 3 to 4 | Level 1 layout and script | Eggs, hits, chicks, birds flying to eggs | Lock style; tiles and eggs |
+| 5 to 7 | Levels 2 and 3 layouts, first playtests | Specials, combos, Owl, goal and moves | Chicks, birds, Owl, specials |
+| 8 to 10 | Tune moves from playtests | Pop-ups, map, Aviary, shop mock, landscape layout | Backgrounds, map, UI kit |
+| 11 to 12 | Bug triage, sound list final | Juice: VFX, sound hookup, no-wait input | Animation frames, polish |
+| 13 to 14 | Record win and lose video, slides | APK build, device test | Key art for the slides |
+
+**Open questions**
+
+- Who draws the concept round, and by which day?
+- Is the golden egg worth its 4 extra sprites, or should level 3 use more eggs instead?
+- Should a lost level show how many birds were missing, to make the near-miss visible?
+
+## Sources
+
+- [Playrix level design rules](https://gameworldobserver.com/2019/09/27/playrix-levels-elements-match-3), Game World Observer
+- [Royal Match: the new king from Turkey](https://www.deconstructoroffun.com/blog/2021/3/21/royal-match-the-new-king-from-turkey), Deconstructor of Fun
+- [5 simple UX lessons from Royal Match](https://thisweekinliveops.substack.com/p/5-simple-ux-lessons-from-royal-match)
+- [Royal Match deep dive](https://naavik.co/deep-dives/royal-match/), Naavik
+- [Royal Kingdom: will it outgrow its big brother](https://www.deconstructoroffun.com/blog/2024/07/01/royal-kingdom-will-it-outgrow-its-big-brothers-influence), Deconstructor of Fun
+- [Royal Match obstacle breakdown](https://pranaysarepaka.substack.com/p/royal-match-breakdown-part-3)
+- [Candy Crush's 10-year reign](https://naavik.co/deep-dives/candy-crush-10-year-reign/), Naavik
+- [Homescapes power-up combinations](https://playrix.helpshift.com/hc/a/14-homescapes/faq/16363-what-power-up-combinations-are-available-in-the-game), Playrix FAQ
+- [Gardenscapes tips: moves and leftover moves](https://www.talkandroid.com/460356-gardenscapes-new-acres-tips-strategies/), TalkAndroid
+- [Time Blast and blast readability](https://www.deconstructoroffun.com/blog/2024/9/2/time-blast-will-it-revive-the-blast-subgenre), Deconstructor of Fun
+- [Toon Blast Level 1](https://www.youtube.com/watch?v=Np6E8kFnzz0) and [Gardenscapes Level 1](https://www.youtube.com/watch?v=cqS_iKKShtM), YouTube

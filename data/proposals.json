@@ -232,39 +232,39 @@
    "sound": [
     {
      "event": "Swap",
-     "desc": ""
+     "desc": "Soft leaf rustle"
     },
     {
      "event": "Match",
-     "desc": ""
+     "desc": "Light pluck, pitch rises with cascade depth"
     },
     {
      "event": "Crack",
-     "desc": ""
+     "desc": "Small eggshell tick"
     },
     {
      "event": "Hatch",
-     "desc": ""
+     "desc": "Shell pop and a single cheep"
     },
     {
      "event": "Fledge / bird call",
-     "desc": ""
+     "desc": "Wing flutter and a bird call per colour"
     },
     {
      "event": "Owl hoot",
-     "desc": ""
+     "desc": "Hoot with all eggs ticking at once"
     },
     {
      "event": "Win jingle",
-     "desc": ""
+     "desc": "Rising dawn-chorus jingle"
     },
     {
      "event": "Lose sting",
-     "desc": ""
+     "desc": "Two falling notes, no harsh buzz"
     },
     {
      "event": "Button tap",
-     "desc": ""
+     "desc": "Soft pop"
     }
    ],
    "monetizationMock": {

@@ -9,7 +9,7 @@ lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 let cat = 'all';
 async function boot() {
   const [steal, games, props] = await Promise.all([json('data/steal.json', { categories: [], items: [] }), json('data/games.json', { groups: [] }), json('data/proposals.json', { proposals: [] })]);
-  const names = {}; games.groups.forEach(g => g.games.forEach(x => { names[x.key] = x.tab; })); (props.proposals || []).forEach(p => { names[p.key] = p.name; });
+  const names = {}; games.groups.forEach(g => g.games.forEach(x => { names[x.key] = x.tab; })); (props.proposals || []).forEach(p => { names[p.key] = p.name; }); (steal.refGames || []).forEach(g => { if (!names[g.key]) names[g.key] = g.tab + ' (reference)'; });
   const items = steal.items || [], cats = steal.categories || [];
   const catsBox = document.getElementById('cats'), fGame = document.getElementById('fGame'), fFor = document.getElementById('fFor'), board = document.getElementById('board'), count = document.getElementById('count');
   const chip = (id, label) => el('button', { class: 'chip-f', type: 'button', 'data-f': id, 'aria-pressed': String(id === cat), onclick: () => { cat = id; render(); } }, id !== 'all' ? el('i', { class: 'cdot', style: `background:${CAT_COLORS[id] || 'var(--muted)'}` }) : null, label, el('small', null, String(id === 'all' ? items.length : items.filter(i => i.cat === id).length)));
@@ -26,7 +26,7 @@ async function boot() {
     if (!list.length) { board.append(el('div', { class: 'empty' }, 'Nothing matches these filters.')); return; }
     const grid = el('div', { class: 'grid' });
     list.forEach(i => {
-      const sel = el('select', { 'aria-label': 'Proposal to add to' }, ['A', 'B', 'C'].map(x => new Option('Concept ' + x, x)));
+      const sel = el('select', { 'aria-label': 'Proposal to add to' }, ['D', 'A', 'B', 'C'].map(x => new Option('Concept ' + x, x)));
       const msg = el('span', { class: 'muted', role: 'status' });
       grid.append(el('article', { class: 'gcard stealcard' },
         el('div', { class: 'meta' }, el('i', { class: 'cdot', style: `background:${CAT_COLORS[i.cat] || 'var(--muted)'}` }), (cats.find(c => c.id === i.cat) || {}).label || i.cat, ' · ', el('a', { href: './#' + i.game }, names[i.game] || i.game)),

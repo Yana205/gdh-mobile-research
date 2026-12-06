@@ -386,3 +386,5 @@ dialog.lightbox .closebtn{position:absolute;top:8px;right:8px;background:rgba(0,
 .stealcard h3{font:700 17px/1.25 var(--f-display);margin:0}
 .stealcard p{margin:0;font-size:14px}
 .addrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:auto}
+
+.vbadge.good{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok);border-color:var(--ok)}

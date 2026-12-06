@@ -94,7 +94,7 @@ function refLink(ref) {
 function refChip(ref, opts = {}) {
   if (!ref) return el('span', { class: 'refchip off' }, 'no reference yet');
   const href = refLink(ref), v = ref.verified || 'unverified';
-  const badge = el('span', { class: 'vbadge' + (v === 'unverified' ? ' warn' : ''), title: 'How this reference was verified' }, v);
+  const badge = el('span', { class: 'vbadge' + (v === 'unverified' ? ' warn' : v === 'watched' ? ' good' : ''), title: v === 'watched' ? 'Timestamp checked by watching the video at this moment' : v === 'title' ? 'Video title names the level; content not checked' : 'How this reference was verified' }, v === 'watched' ? '✓ watched' : v);
   let main;
   if (ref.type === 'screenshot' && href) {
     main = el('button', { class: 'refchip shot', type: 'button', onclick: () => opts.onShot ? opts.onShot(href, ref.label) : window.open(href, '_blank', 'noopener') },

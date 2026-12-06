@@ -1,12 +1,4357 @@
 {
- "version": 1,
  "categories": [
-  {"id": "techart", "label": "Tech art & juice"},
-  {"id": "levels", "label": "Level progression"},
-  {"id": "monetization", "label": "Monetization"},
-  {"id": "popups", "label": "Pop-ups & offers"},
-  {"id": "ux", "label": "UX & onboarding"},
-  {"id": "meta", "label": "Meta & retention"}
+  {
+   "id": "techart",
+   "label": "Tech art & juice"
+  },
+  {
+   "id": "levels",
+   "label": "Level progression"
+  },
+  {
+   "id": "monetization",
+   "label": "Monetization"
+  },
+  {
+   "id": "popups",
+   "label": "Pop-ups & offers"
+  },
+  {
+   "id": "ux",
+   "label": "UX & onboarding"
+  },
+  {
+   "id": "meta",
+   "label": "Meta & retention"
+  }
  ],
- "items": []
+ "refGames": [
+  {
+   "key": "t3d",
+   "tab": "Triple Match 3D",
+   "studio": "BoomBox Games (Miniclip subsidiary)",
+   "genre": "3D triple-match / sort-from-pile, timed levels",
+   "stores": {
+    "ios": "https://apps.apple.com/us/app/triple-match-3d/id1607122287",
+    "android": "https://play.google.com/store/apps/details?id=com.master.triple3d.find&hl=en"
+   },
+   "for": "B",
+   "one": "Closest live template for B's tap-into-7-slot-tray loop: 7-slot bar, target items, timer, hidden-under-pile items; #2 grossing hybrid-casual 2023."
+  },
+  {
+   "key": "tbu",
+   "tab": "Tile Busters",
+   "studio": "Spyke Games",
+   "genre": "Triple tile match (layered tiles + match-3-style blockers)",
+   "stores": {
+    "ios": "https://apps.apple.com/us/app/-/id6443449716",
+    "android": "https://play.google.com/store/apps/details?id=com.spyke.tilebusters"
+   },
+   "for": "B",
+   "one": "Shows how to bolt match-3 blockers (Ice, Chain, Glue, Tile Maker, curtains) onto a tray-match core with layered/hidden tiles."
+  },
+  {
+   "key": "zm",
+   "tab": "Zen Match",
+   "studio": "Moon Active",
+   "genre": "Relaxing triple tile match (mahjong-inspired) + decorate meta",
+   "stores": {
+    "ios": "https://apps.apple.com/app/id1560124228",
+    "android": null
+   },
+   "for": "B",
+   "one": "Calm-tone tray matcher: zen-room decorating, backgrounds, collectible tile sets, daily house-plant puzzle, piggy bank."
+  },
+  {
+   "key": "ttown",
+   "tab": "Triple Town",
+   "studio": "Spry Fox",
+   "genre": "Place-and-merge-3 strategy puzzle (endless)",
+   "stores": {
+    "ios": "https://apps.apple.com/us/app/triple-town/id490532168",
+    "android": null
+   },
+   "for": "C",
+   "one": "Direct ancestor of Bloom Bed: 1-item placement, 3+ merge at the placed cell, wandering bears that die when boxed in, storehouse, crystal wildcard."
+  },
+  {
+   "key": "g2048",
+   "tab": "2048",
+   "studio": "Gabriele Cirulli (open source, MIT)",
+   "genre": "Slide-and-merge number puzzle (endless)",
+   "stores": {
+    "ios": "https://apps.apple.com/app/id868076805",
+    "android": null
+   },
+   "for": "C",
+   "one": "Readable open-source reference for spawn odds, merge-once-per-move, win-then-keep-playing and game-over detection on a square grid."
+  },
+  {
+   "key": "la2",
+   "tab": "Little Alchemy 2",
+   "studio": "Recloak (Jakub Koziol)",
+   "genre": "Combine-two discovery / crafting",
+   "stores": {
+    "ios": "https://apps.apple.com/lt/app/id1214190989?l=en-gb",
+    "android": null
+   },
+   "for": "A",
+   "one": "Reference for A's reaction twist (Water+Fire=Steam): hint system that reveals WHAT is makeable not HOW, encyclopedia, final items, paid content pack."
+  },
+  {
+   "key": "cc",
+   "tab": "Webkinz: Cash Cow",
+   "studio": "Ganz",
+   "genre": "Group-collapse (3+ same) with rising rows",
+   "stores": {
+    "ios": "https://apps.apple.com/us/app/id1456291876",
+    "android": null
+   },
+   "for": "A/B (brief)",
+   "one": "Tiny group-pop game: 3+ group clears, bigger groups pay more, rising rows as lose pressure, meter-to-advance levels."
+  }
+ ],
+ "videos": [
+  {
+   "game": "rm",
+   "url": "https://www.youtube.com/watch?v=ll5AwYWavi4",
+   "title": "Royal Match Gameplay Walkthrough Review Mobile Game (iOS, Android) Part 1",
+   "channel": "AndromalicPlay1337",
+   "duration": 821
+  },
+  {
+   "game": "rm",
+   "url": "https://www.youtube.com/watch?v=LVUOuNBBoro",
+   "title": "Royal Match Hardest Level 175 - 4th Fail",
+   "channel": "RoundLife",
+   "duration": 131
+  },
+  {
+   "game": "rk",
+   "url": "https://www.youtube.com/watch?v=BLVR4PJlaFs",
+   "title": "Royal Kingdom Gameplay Walkthrough Review Mobile Game (iOS, Android) Part 1",
+   "channel": "AndromalicPlay1337",
+   "duration": 860
+  },
+  {
+   "game": "ccs",
+   "url": "https://www.youtube.com/watch?v=QBYydx2enhQ",
+   "title": "Candy Crush Saga - Gameplay Walkthrough - Puzzle Your Way Through Candy (iOS, Android)",
+   "channel": "iGameplay1337",
+   "duration": 903
+  },
+  {
+   "game": "ccss",
+   "url": "https://www.youtube.com/watch?v=6srLzjE98s0",
+   "title": "Candy Crush Soda Saga - Gameplay Walkthrough | Part 1 (Android, iOS)",
+   "channel": "KamalGameplay",
+   "duration": 622
+  },
+  {
+   "game": "tb",
+   "url": "https://www.youtube.com/watch?v=vSU-1j2MrAE",
+   "title": "Toon Blast - Gameplay Walkthrough Part 1 - Create Powerful Combos (Android, iOS)",
+   "channel": "Rullaby Games",
+   "duration": 691
+  },
+  {
+   "game": "mm",
+   "url": "https://www.youtube.com/watch?v=ywMch5AXNhc",
+   "title": "Match Masters (by Candivore) - free online pvp match 3 puzzle game for Android and iOS - gameplay.",
+   "channel": "andro-games",
+   "duration": 231
+  },
+  {
+   "game": "bf",
+   "url": "https://www.youtube.com/watch?v=B_NXEBrqlCw",
+   "title": "Best Fiends Match 3 Game | Levels 1-20 Android Gameplay Walkthrough",
+   "channel": "Rapid Play Gaming",
+   "duration": 2103
+  },
+  {
+   "game": "gs",
+   "url": "https://www.youtube.com/watch?v=LDbYh3UU3ro",
+   "title": "Gardenscapes - Gameplay Walkthrough Part 1 (Android/iOS)",
+   "channel": "GameplayTheory",
+   "duration": 984
+  },
+  {
+   "game": "hs",
+   "url": "https://www.youtube.com/watch?v=JzHUcEafEHs",
+   "title": "Homescapes: Gameplay Walkthrough Part 1 - Day 1 Memories (iOS, Android)",
+   "channel": "Neogaming",
+   "duration": 688
+  },
+  {
+   "game": "mf",
+   "url": "https://www.youtube.com/watch?v=Ey55f64ttRA",
+   "title": "Match Factory! Levels 1-20 Gameplay",
+   "channel": "Usman's Gaming",
+   "duration": 1180
+  },
+  {
+   "game": "mmn",
+   "url": "https://www.youtube.com/watch?v=OkcahnHOGzM",
+   "title": "Merge Mansion (gameplay)",
+   "channel": "LGames",
+   "duration": 1039
+  },
+  {
+   "game": "gh",
+   "url": "https://www.youtube.com/watch?v=vc9q6n7NmGQ",
+   "title": "Gossip Harbor®: Merge & Story - Gameplay Walkthrough Part 1 - Android Gameplay",
+   "channel": "Mobile Gameplay",
+   "duration": 653
+  },
+  {
+   "game": "lp",
+   "url": "https://www.youtube.com/watch?v=XN0bbYTs5JU",
+   "title": "Love & Pies Merge gameplay",
+   "channel": "MaryVer Gamer",
+   "duration": 1180
+  },
+  {
+   "game": "tt",
+   "url": "https://www.youtube.com/watch?v=XhIYM5XOl9Y",
+   "title": "Travel Town - Merge Adventure - Android Gameplay Full Walkthrough Part 1",
+   "channel": "RawGAMES",
+   "duration": 572
+  }
+ ],
+ "items": [
+  {
+   "id": "rm-01",
+   "game": "rm",
+   "cat": "techart",
+   "steal": "Keep piece-drop, power-up and blocker anims short with just enough debris",
+   "why": "DoF: short anims and modest debris make it feel satisfying without slowing the session; also uses bigger pieces than most switchers.",
+   "forUs": {
+    "A": "Short merge pop and steam puff (<0.3s) with a few particles",
+    "B": "Brew burst: quick cork-pop and a few bubbles, no long hold",
+    "C": "Bloom pop: quick grow-squash and a few petals",
+    "D": "Keep crack, hatch and fledge animations short; let debris be minimal."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2021/3/21/royal-match-the-new-king-from-turkey",
+    "t": null,
+    "level": null,
+    "label": "Text: animations short, debris 'just enough'; pieces bigger than other switchers",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "rm-02",
+   "game": "rm",
+   "cat": "ux",
+   "steal": "Accept the next input while cascades/animations are still playing",
+   "why": "Players never wait on animations, so the pace stays fast; RM adds haptics on taps and swipes.",
+   "forUs": {
+    "A": "Allow the next spring tap while the merge anim plays; add a light haptic",
+    "B": "Allow tapping the next ingredient while the tray slides/brews",
+    "C": "Allow the next seed placement during the merge chain",
+    "D": "Let players swipe again while birds are still flying and tiles cascading."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://thisweekinliveops.substack.com/p/5-simple-ux-lessons-from-royal-match",
+    "t": null,
+    "level": null,
+    "label": "Lesson 2 'Don't slow down' and lesson 3 haptic feedback",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "rm-03",
+   "game": "rm",
+   "cat": "techart",
+   "steal": "Mascot face on HUD reacts to moves left (calm, then worried)",
+   "why": "Turns a number into emotion; low-moves tension is readable at a glance without reading the counter.",
+   "forUs": {
+    "A": "Spirit face gets anxious as energy drops",
+    "B": "Witch/cauldron face sweats when the tray has 5-6 of 7 slots full",
+    "C": "Gardener reacts as free tiles run out",
+    "D": "Mother Owl's face goes from calm to worried in the last 5 moves."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/royal-match/",
+    "t": null,
+    "level": null,
+    "label": "Text: King Robert's face reacts to moves left",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "rm-04",
+   "game": "rm",
+   "cat": "monetization",
+   "steal": "Escalating continue: +5 moves, each repeat costs more (~$2 to $4.35 to $6.65 to $8.95)",
+   "why": "First continue is cheap and impulsive; the escalation caps spending per fail and the extra boosts justify the higher tiers.",
+   "forUs": {
+    "A": "Continue = +N energy for coins, price rises each time",
+    "B": "Continue = clear 3 tray slots (+undo), price rises each time",
+    "C": "Continue = remove all snails or clear 3 tiles, price rises"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/royal-match/",
+    "t": null,
+    "level": null,
+    "label": "Extra-moves pricing ladder; caption 'Extra boosts are meant to justify the skyrocketing prices of EoR purchases.'",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "rm-05",
+   "game": "rm",
+   "cat": "popups",
+   "steal": "Out-of-moves popup adds free power-ups to the paid +5 moves",
+   "why": "A continue that includes boosts feels like a better deal than bare moves, and RM pairs it with levels designed to end in an 'almost win'.",
+   "forUs": {
+    "A": "Out-of-energy popup: +energy plus a free Steam catalyst",
+    "B": "Out-of-slots popup: +slots plus a free 'shuffle' or 'magnet'",
+    "C": "Lose popup: continue plus a free 'trowel' to remove one plant",
+    "D": "Out of moves pop-up: +5 moves bundled with a free Feather."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2021/3/21/royal-match-the-new-king-from-turkey",
+    "t": null,
+    "level": null,
+    "label": "Text: standard end-of-level moves purchase = 900 coins; relies on levels ending in 'almost win'",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "rm-06",
+   "game": "rm",
+   "cat": "meta",
+   "steal": "Butler's Gift: up to 3 consecutive wins fill a bar, then pre-place up to 3 power-ups",
+   "why": "Shown on the win screen; rewards streaks and makes the next level start with fireworks. Losing resets the bar.",
+   "forUs": {
+    "A": "Win streak spawns 1-3 high-tier elements on the board",
+    "B": "Win streak pre-fills 1-3 brew-ready trios",
+    "C": "Win streak starts with 1-3 advanced plants placed"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/royal-match/",
+    "t": null,
+    "level": null,
+    "label": "Caption 'Robert's Butler, born to serve.'; bar fills over up to 3 won levels",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "rm-07",
+   "game": "rm",
+   "cat": "levels",
+   "steal": "Tag spike levels 'Hard' / 'Super Hard' and tune them for near-misses",
+   "why": "The label prepares players for the spike and makes the win feel earned. Naavik: even Super Hard levels can be won with 15 moves left.",
+   "forUs": {
+    "A": "Mark level 3 as Hard (red frame) to sell the energy pressure",
+    "B": "Mark level 3 as Hard (frozen/corked heavy)",
+    "C": "Mark level 3 (endless milestone) as Hard"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/royal-match/",
+    "t": null,
+    "level": null,
+    "label": "Text: levels flagged Hard / Super Hard; many tuned for near-misses",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "rm-08",
+   "game": "rm",
+   "cat": "levels",
+   "steal": "Split blockers into single-hit (sand, honey, box) vs multi-hit (safe, cupboard)",
+   "why": "Two blocker families are enough for a clear difficulty ladder: add 1-hit blockers first, then multi-layer ones.",
+   "forUs": {
+    "A": "Single: ash tile; multi: 2-layer ice that needs 2 adjacent merges",
+    "B": "Single: corked jar; multi: layered jar (2-3 layers), frozen = needs adjacent brew",
+    "C": "Single: weed; multi: stone that needs 2 adjacent merges",
+    "D": "Normal eggs = 2 hits, golden eggs = 3 hits: the level-3 difficulty lever."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://pranaysarepaka.substack.com/p/royal-match-breakdown-part-3",
+    "t": null,
+    "level": null,
+    "label": "Listicle of 11 obstacles grouped as single-match vs multi-match",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "rm-09",
+   "game": "rm",
+   "cat": "meta",
+   "steal": "Lava Quest: clear 7 levels in a row or lose your progress",
+   "why": "A short, high-tension win-streak event; part of RM's 2026 layered calendar (short-, mid- and long-term events).",
+   "forUs": {
+    "A": "Optional: 'clear 3 in a row' badge on the menu",
+    "B": "Optional: 'brew 3 levels in a row' badge",
+    "C": "n/a (endless); could do a 'reach 3 milestones without continue' badge"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://sensortower.com/blog/what-royal-matchs-calendar-teaches-about-live-ops-in-2026",
+    "t": null,
+    "level": null,
+    "label": "Text (May 2026): Lava Quest = complete seven levels in a row or lose progress",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "rm-10",
+   "game": "rm",
+   "cat": "monetization",
+   "steal": "Price-tiered offer SKUs: $0.99 Tiny / $2.99 Mini / $6.99 Normal + $9.99 pass",
+   "why": "Clear price anchors: a tiny first-purchase offer, then mid tiers; the pass sits at $9.99 (per the Nov 2026 US store list).",
+   "forUs": {
+    "A": "Mock shop: 3 offer cards ($0.99/$2.99/$6.99); no real IAP needed in a jam",
+    "B": "Same 3-card shop popup",
+    "C": "Same 3-card shop popup"
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/us/app/royal-match/id1482155847",
+    "t": null,
+    "level": null,
+    "label": "In-App Purchases list: Tiny Concept Offer $0.99, Mini $2.99, Normal $6.99, Royal Pass $9.99",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "rm-11",
+   "game": "rm",
+   "cat": "ux",
+   "steal": "No loading between retries; auto-shuffle instead of forcing a power-up",
+   "why": "Instant retry keeps 'one more try' friction near zero. When no moves exist the board shuffles itself.",
+   "forUs": {
+    "A": "Retry button reloads the board in place, no scene load",
+    "B": "Instant retry; if no legal tap is useful, auto-shuffle the shelf",
+    "C": "Instant retry; auto-relocate snails if the board is locked",
+    "D": "Retry a lost level instantly with no loading screen."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2021/3/21/royal-match-the-new-king-from-turkey",
+    "t": null,
+    "level": null,
+    "label": "Text: removed loading between level retries; shuffles instead of forcing power-up use",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "rm-12",
+   "game": "rm",
+   "cat": "ux",
+   "steal": "Watch how the first 16 levels pace the tutorial before designing your 3",
+   "why": "Reference capture of the onboarding arc (levels 1-16). The title is verified; what each level teaches was not checked.",
+   "forUs": {
+    "A": "Map our 3 levels onto RM's first 3 steps",
+    "B": "Same",
+    "C": "Same"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=FYU6x5lFmuI",
+    "t": 0,
+    "level": null,
+    "label": "full Levels 1–16 (onboarding run)",
+    "verified": "title"
+   }
+  },
+  {
+   "id": "rk-01",
+   "game": "rk",
+   "cat": "levels",
+   "steal": "Every 10th level: 2 'Kingdom' boss levels where matches attack targets above the board",
+   "why": "A rhythmic difficulty and story beat; the board feeds a visible fight above it. Harder, but they pay fewer coins.",
+   "forUs": {
+    "A": "Level 3 = boss: each reaction (Steam etc.) hits a spirit above the board",
+    "B": "Level 3 = boss: each brew hits a monster above the shelf",
+    "C": "Every 10 merges a 'pest boss' takes damage above the bed"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=BLVR4PJlaFs",
+    "t": 15,
+    "level": 1,
+    "label": "00:15 · Level 1: match board below, enemy towers with HP bars above",
+    "verified": "watched"
+   },
+   "alsoRef": {
+    "type": "article",
+    "url": "https://naavik.co/digest/royal-kingdom-and-expanding-the-royal-universe/",
+    "t": null,
+    "level": null,
+    "label": "Text: two PvE Kingdom levels every ten levels; matches/boosters attack obstacles above the board",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "rk-02",
+   "game": "rk",
+   "cat": "techart",
+   "steal": "Telegraphed enemy: Golem steps 1 tile per move, then spreads ivy down its column",
+   "why": "Visible countdown-by-movement is readable and gives a 'kill it in time' moment during its final animation.",
+   "forUs": {
+    "A": "Fire imp walks toward the board, scorches tiles on arrival",
+    "B": "Frost sprite walks to the shelf and freezes an item on arrival",
+    "C": "Snails = exactly this: move 1 tile per player move, eat/spread on contact"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2024/07/01/royal-kingdom-will-it-outgrow-its-big-brothers-influence",
+    "t": null,
+    "level": null,
+    "label": "Golem section: moves one step per player move; spreads ivy when reaching the board",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "rk-03",
+   "game": "rk",
+   "cat": "levels",
+   "steal": "Freeze your first ~13 tested levels exactly; iterate on everything else",
+   "why": "Dream Games kept levels 1-13 identical down to the last item through a hard reset, so validated onboarding is treated as an asset.",
+   "forUs": {
+    "A": "Lock levels 1-2 early, tune 3",
+    "B": "Same",
+    "C": "Same",
+    "D": "Lock level 1 (Hatchery) once it tests well and stop changing it."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2024/07/01/royal-kingdom-will-it-outgrow-its-big-brothers-influence",
+    "t": null,
+    "level": 9,
+    "label": "Figure: Level 9 before vs after the v2 reset (identical)",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "rk-04",
+   "game": "rk",
+   "cat": "meta",
+   "steal": "Dark King as a common enemy: PvE narrative instead of PvP",
+   "why": "A shared villain gives every level a 'why' with no multiplayer tech. DoF: it gives up social play but strengthens the narrative.",
+   "forUs": {
+    "A": "Corrupted spirit as the villain of the 3 levels",
+    "B": "Witch rival steals recipes",
+    "C": "Snail queen as the endless antagonist"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2024/07/01/royal-kingdom-will-it-outgrow-its-big-brothers-influence",
+    "t": null,
+    "level": null,
+    "label": "Caption 'Creating a common enemy against the kingdom.'",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "rk-05",
+   "game": "rk",
+   "cat": "meta",
+   "steal": "Win levels to earn potions and spend them on district tasks (bird's-eye district view)",
+   "why": "The meta shows a whole district filling in, not single items, so progress reads instantly. Currency: potions from wins.",
+   "forUs": {
+    "A": "Win = spirit essence, restore a shrine image",
+    "B": "Win = gold, restock a shop image",
+    "C": "Score milestones unlock garden decorations"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=BLVR4PJlaFs",
+    "t": 125,
+    "level": null,
+    "label": "02:05 · Castle District: 'Wall' task costs 100 potion, Progress 1/5",
+    "verified": "watched"
+   },
+   "alsoRef": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2024/07/01/royal-kingdom-will-it-outgrow-its-big-brothers-influence",
+    "t": null,
+    "level": null,
+    "label": "Text: potions from levels restore districts; bird's-eye view focused on completing districts",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "rk-06",
+   "game": "rk",
+   "cat": "levels",
+   "steal": "Each content drop = 100 levels + 1 new item + 1 new enemy + 1 district",
+   "why": "One new mechanic plus one new threat per drop is a clean cadence. Our 3 levels could follow it: L2 adds an item, L3 adds an enemy.",
+   "forUs": {
+    "A": "L2 adds Steam reaction, L3 adds a fire imp",
+    "B": "L2 adds frozen, L3 adds a thief",
+    "C": "Milestones add a new plant, then snails"
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/us/app/royal-kingdom/id1606549505",
+    "t": null,
+    "level": null,
+    "label": "Release notes v35329: 100 new levels, Crystal item, Slime enemy, Chess Garden district",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "rk-07",
+   "game": "rk",
+   "cat": "monetization",
+   "steal": "Same $9.99 pass + $0.99–$19.99 chest ladder as RM (Kingdom Pass $9.99)",
+   "why": "A proven price lattice copied across a studio's games; named chests (Noble Pack, Superior Chest) carry fantasy flavour.",
+   "forUs": {
+    "A": "Name offers in theme: 'Ember Pouch', 'Spirit Chest'",
+    "B": "'Apprentice Kit', 'Alchemist Chest'",
+    "C": "'Seed Pouch', 'Greenhouse Chest'"
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/us/app/royal-kingdom/id1606549505",
+    "t": null,
+    "level": null,
+    "label": "IAP list: Kingdom Pass $9.99, Superior Chest $19.99, Noble Pack $5.99, Mini Offer $2.99",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "rk-08",
+   "game": "rk",
+   "cat": "ux",
+   "steal": "Open with a short story intro that flows straight into Level 1",
+   "why": "Reference for a cold open into play. Only the title is verified; intro length and content were not checked.",
+   "forUs": {
+    "A": "15s spirit intro, then L1",
+    "B": "Witch intro, then L1",
+    "C": "Seed intro, then L1"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=TeRS7gpqzoY",
+    "t": 0,
+    "level": 1,
+    "label": "full Intro + Level 1",
+    "verified": "title"
+   }
+  },
+  {
+   "id": "rk-09",
+   "game": "rk",
+   "cat": "meta",
+   "steal": "Remove the main meta currency from the top win-streak tier",
+   "why": "DoF: this cut progression outliers, so streaks speed up power-ups but not meta progress, which stays balanced.",
+   "forUs": {
+    "A": "Streak rewards = power-ups only",
+    "B": "Same",
+    "C": "Same"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2024/07/01/royal-kingdom-will-it-outgrow-its-big-brothers-influence",
+    "t": null,
+    "level": null,
+    "label": "Text: potions removed from final win-streak tier",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "ccs-01",
+   "game": "ccs",
+   "cat": "monetization",
+   "steal": "Core continue: +5 moves after a fail, about $1",
+   "why": "Naavik: '~95% of revenue in match-3 games' comes from +5 moves after failing. One clear continue beats a big shop.",
+   "forUs": {
+    "A": "+5 energy continue popup",
+    "B": "+3 tray slots continue popup",
+    "C": "Continue = clear 5 tiles",
+    "D": "The +5 moves offer on the Out of moves pop-up is the main mock sink."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/candy-crush-10-year-reign/",
+    "t": null,
+    "level": null,
+    "label": "Text: '$1 for 5 extra moves post-failure'; ~95% revenue from +5 moves",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "ccs-02",
+   "game": "ccs",
+   "cat": "monetization",
+   "steal": "Sell single boosters directly (Lollipop Hammer $1.99) next to $0.99 extra moves/lives",
+   "why": "A one-booster SKU is the simplest offer to build and explain; extra moves and lives are listed at $0.99.",
+   "forUs": {
+    "A": "'Catalyst' single-use booster",
+    "B": "'Ladle' removes one tray item",
+    "C": "'Trowel' removes one plant/snail"
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/us/app/id553834731?l=en-us",
+    "t": null,
+    "level": null,
+    "label": "IAP list: Extra Moves $0.99, Extra Lives $0.99, Lollipop Hammer $1.99, XS Gold Bars $1.99",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "ccs-03",
+   "game": "ccs",
+   "cat": "meta",
+   "steal": "Win-streak ladder capped at 5 wins, then shows the next milestone bundle",
+   "why": "A short cap keeps the streak reachable; after the cap every win gives the max reward and the next milestone stays visible.",
+   "forUs": {
+    "A": "Streak icon on level select (1-5)",
+    "B": "Same",
+    "C": "Endless: streak of milestones without continue"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2024/8/5/win-streak-the-gift-that-keeps-on-giving",
+    "t": null,
+    "level": null,
+    "label": "Text: CCS power-up ladder caps at a 5-win streak; caption compares CCS and RM win-streak events",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "ccs-04",
+   "game": "ccs",
+   "cat": "levels",
+   "steal": "Introduce a lock blocker early (liquorice lock first appears at Level 25)",
+   "why": "A lock blocks swaps on a piece until cleared. It's simple to read and a good 'third mechanic' for a short game.",
+   "forUs": {
+    "A": "Locked element can't merge until an adjacent merge",
+    "B": "Corked = exactly a lock (needs adjacent brew)",
+    "C": "Vine-locked seed until an adjacent bloom",
+    "D": "Introduce the one new element per level early, as the lock is at Level 25."
+   },
+   "ref": {
+    "type": "level",
+    "url": "https://candycrush.fandom.com/wiki/Liquorice_Lock",
+    "t": null,
+    "level": 25,
+    "label": "Level 25 · Liquorice lock first appearance",
+    "verified": "wiki"
+   }
+  },
+  {
+   "id": "ccs-05",
+   "game": "ccs",
+   "cat": "ux",
+   "steal": "Tutorial-heavy first 10 levels ('Candy Factory' episode)",
+   "why": "Reference for a guided onboarding episode. Only the title is verified; per-level content was not checked.",
+   "forUs": {
+    "A": "Steal: hand-holding L1",
+    "B": "Same",
+    "C": "Same"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=HS9iNa3JvcU",
+    "t": 0,
+    "level": null,
+    "label": "full Levels 1–10 (tutorial episode)",
+    "verified": "title"
+   }
+  },
+  {
+   "id": "ccs-06",
+   "game": "ccs",
+   "cat": "meta",
+   "steal": "Candy Royale: compete with others over 7 levels",
+   "why": "A short fixed-length competition gives a 'session goal' on top of the level map.",
+   "forUs": {
+    "A": "n/a for 3 levels",
+    "B": "n/a",
+    "C": "Endless score could show a fake 'rival' ghost score"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/candy-crush-10-year-reign/",
+    "t": null,
+    "level": null,
+    "label": "Text: Candy Royale, compete over seven levels",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "ccs-07",
+   "game": "ccs",
+   "cat": "techart",
+   "steal": "Make everything faster and snappier over time",
+   "why": "Naavik notes CCS has sped up its whole presentation versus early versions. Weak evidence: no numbers given.",
+   "forUs": {
+    "A": "Tune anim speeds down",
+    "B": "Same",
+    "C": "Same"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/candy-crush-10-year-reign/",
+    "t": null,
+    "level": null,
+    "label": "Text: 'CCS has made everything faster and snappier'",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "ccs-08",
+   "game": "ccs",
+   "cat": "monetization",
+   "steal": "Hard-currency packs (10 gold bars for $1.99) feed moves and boosters",
+   "why": "One premium currency converts into any continue or booster, so price tuning can happen without new SKUs.",
+   "forUs": {
+    "A": "Gems spent on energy/boosters",
+    "B": "Same",
+    "C": "Same"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/candy-crush-10-year-reign/",
+    "t": null,
+    "level": null,
+    "label": "Text: 10 Gold Bars cost $1 at launch, now $1.99",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "ccss-01",
+   "game": "ccss",
+   "cat": "levels",
+   "steal": "Space new blockers far apart: straws L82, flow L95, swirls L137, ice L234",
+   "why": "A long gap between new blockers lets each one be mastered first. For 3 levels, use one new thing per level.",
+   "forUs": {
+    "A": "L1 merge, L2 reaction, L3 ash blocker",
+    "B": "L1 tray, L2 layered, L3 frozen",
+    "C": "Seeds, then the snail at milestone 2",
+    "D": "One new element per level, never two at once."
+   },
+   "ref": {
+    "type": "level",
+    "url": "https://candycrushsoda.fandom.com/wiki/Honey_levels",
+    "t": null,
+    "level": 82,
+    "label": "Wiki first appearances: Straws 82, Candy Flow 95, Swirls 137, Ice Cubes 234, Jelly Cakes 285",
+    "verified": "wiki"
+   }
+  },
+  {
+   "id": "ccss-02",
+   "game": "ccss",
+   "cat": "levels",
+   "steal": "Honey (a spreading blocker) gets its official first level at Level 31",
+   "why": "A spreading blocker raises pressure without needing a timer. The wiki conflicts (intro text says 22, table says 31).",
+   "forUs": {
+    "A": "Smoke spreads if you don't merge nearby",
+    "B": "Mould spreads to an adjacent jar",
+    "C": "Weeds spread each N turns"
+   },
+   "ref": {
+    "type": "level",
+    "url": "https://candycrushsoda.fandom.com/wiki/Honey_levels",
+    "t": null,
+    "level": 31,
+    "label": "Level 31 · 'official first Honey Level' (page also says 22)",
+    "verified": "wiki"
+   }
+  },
+  {
+   "id": "ccss-03",
+   "game": "ccss",
+   "cat": "techart",
+   "steal": "Signature gravity twist: soda level rises and pieces float upward",
+   "why": "One readable physics twist gives the whole game an identity. Soda's twist is pieces floating up on soda.",
+   "forUs": {
+    "A": "Steam rises/floats up the board",
+    "B": "Bubbles float ingredients upward in the cauldron",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.pocketgamer.biz/candy-crush-soda-saga-11-years-18000-levels-and-a-turning-point-for-the-candy-crush-franchise",
+    "t": null,
+    "level": null,
+    "label": "Text (Nov 2025): sweets float upward thanks to the soda",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "ccss-04",
+   "game": "ccss",
+   "cat": "ux",
+   "steal": "'Precision Help' undoes accidental moves; greyscale background option for contrast",
+   "why": "Cheap accessibility features: forgives misplaced taps and helps low-vision players read the board.",
+   "forUs": {
+    "A": "Undo last tap (1 free per level)",
+    "B": "Undo last tray slot (classic tray-game undo)",
+    "C": "Undo last seed"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.pocketgamer.biz/candy-crush-soda-saga-11-years-18000-levels-and-a-turning-point-for-the-candy-crush-franchise",
+    "t": null,
+    "level": null,
+    "label": "Text: Precision Help and greyscale background option",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "ccss-05",
+   "game": "ccss",
+   "cat": "techart",
+   "steal": "Distinct audio identity (funk-style live score) won an audio award",
+   "why": "Sound sells the feel; Soda's 2025 overhaul won Best Audio Accomplishment. For us: one style and consistent SFX pitch steps.",
+   "forUs": {
+    "A": "Elemental chimes rise in pitch with each merge tier",
+    "B": "Bubbling + cork pops, pitch rises on combos",
+    "C": "Soft plucks rising per plant tier"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.pocketgamer.biz/candy-crush-soda-saga-11-years-18000-levels-and-a-turning-point-for-the-candy-crush-franchise",
+    "t": null,
+    "level": null,
+    "label": "Text: funk-inspired audio, 32-piece orchestra; Best Audio Accomplishment 2025",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "ccss-06",
+   "game": "ccss",
+   "cat": "meta",
+   "steal": "Win-streak shown as a badge on the level menu; tap to reveal milestones",
+   "why": "A low-noise UI: the badge carries the streak and rewards are one tap away, not a popup every time.",
+   "forUs": {
+    "A": "Streak badge on menu",
+    "B": "Same",
+    "C": "Same"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2024/8/5/win-streak-the-gift-that-keeps-on-giving",
+    "t": null,
+    "level": null,
+    "label": "Caption: Soda doesn't show the bundle but informs you if you tap the badge",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "ccss-07",
+   "game": "ccss",
+   "cat": "levels",
+   "steal": "One goal type per level type: free bears (frosting/honeycomb), pop soda bottles",
+   "why": "Each level type = one clear win condition. That maps directly onto 3 levels / 3 mechanics.",
+   "forUs": {
+    "A": "L1 deliver order, L2 clear ash, L3 beat boss",
+    "B": "L1 recipe, L2 uncork jars, L3 thaw frozen",
+    "C": "Milestones: reach plant X, clear N weeds"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=6srLzjE98s0",
+    "t": 5,
+    "level": null,
+    "label": "00:05 · Goal intro: 'Find the bears hiding behind the ice', Play!",
+    "verified": "watched"
+   },
+   "alsoRef": {
+    "type": "store",
+    "url": "https://apps.apple.com/us/app/candy-crush-soda-saga/id850417475",
+    "t": null,
+    "level": null,
+    "label": "Description: free Soda Bears from frosting or honeycomb; pop Soda Bottles",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "ccss-08",
+   "game": "ccss",
+   "cat": "monetization",
+   "steal": "Ad-free, IAP-only with flavour-named offer tiers (Dainty $1.99 … Juicy $8.99)",
+   "why": "Themed offer names make the shop part of the world; ad-free is a selling point in the store description.",
+   "forUs": {
+    "A": "'Spark/Blaze/Inferno' offer cards",
+    "B": "'Pinch/Dash/Cauldron' offer cards",
+    "C": "'Sprout/Bloom/Grove' offer cards"
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/us/app/candy-crush-soda-saga/id850417475",
+    "t": null,
+    "level": null,
+    "label": "IAP list: Dainty offer $1.99, Sweet offer $3.99–5.99, Juicy offer $8.99; 'completely ad-free'",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "ccss-09",
+   "game": "ccss",
+   "cat": "ux",
+   "steal": "Reference first-10-level onboarding pacing",
+   "why": "Capture for the onboarding arc. Only the title is verified; contents not checked.",
+   "forUs": {
+    "A": "Compare L1-3",
+    "B": "Compare L1-3",
+    "C": "Compare L1-3"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=ReZGqUfxoVk",
+    "t": 0,
+    "level": null,
+    "label": "full Levels 1–10",
+    "verified": "title"
+   }
+  },
+  {
+   "id": "tb-01",
+   "game": "tb",
+   "cat": "ux",
+   "steal": "Tap-only core input: one tap blasts a touching same-colour group, no drag",
+   "why": "Lowest skill floor in the genre; thumb-only, works one-handed in portrait and landscape with zero gesture teaching.",
+   "forUs": {
+    "A": "Tap a spring to spawn, tap two items to merge (no drag needed) so it plays one-thumbed.",
+    "B": "Already tap-only (tap ingredient → tray); keep it that way, no drag anywhere.",
+    "C": "Tap an empty cell to plant; no drag-to-place."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.gamerefinery.com/match3-meta-layers-matching-types/",
+    "t": null,
+    "level": null,
+    "label": "Figure caption: 'Players tap blocks in Toon Blast'",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "tb-02",
+   "game": "tb",
+   "cat": "levels",
+   "steal": "Level 1 = forced, unloseable tutorial that teaches only the core tap",
+   "why": "Teaches by doing inside a real level; the player wins in seconds and sees the win screen before any UI is explained.",
+   "forUs": {
+    "A": "Level 1: one spring, one chain, scripted taps until the first spirit order is delivered.",
+    "B": "Level 1: only 2 ingredient types, 3-alike brew forced, no blockers.",
+    "C": "Level 1: guided 3 seeds → first merge; snails disabled.",
+    "D": "Hatchery is a scripted, almost unloseable tutorial."
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=Np6E8kFnzz0",
+    "t": 0,
+    "level": 1,
+    "label": "full Level 1",
+    "verified": "title"
+   },
+   "notes": "Title 'Toon Blast Level 1 - NO BOOSTERS' seen in search listing; watch page fetch was rate-limited, so the tutorial-hand detail is from memory, not watched."
+  },
+  {
+   "id": "tb-03",
+   "game": "tb",
+   "cat": "levels",
+   "steal": "Make the first 10 levels short and 3-star-able; difficulty starts after the honeymoon",
+   "why": "Early wins build habit and trust before any fail/continue pressure appears.",
+   "forUs": {
+    "A": "Our 3 levels: L1 trivial, L2 adds reaction (Water+Fire), L3 first real energy pressure.",
+    "B": "L1 no blockers, L2 corked jars, L3 frozen + tight tray.",
+    "C": "L1 tutorial, L2 snails appear, L3 endless with score target."
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=neN27MrrQtw",
+    "t": 0,
+    "level": null,
+    "label": "full Levels 1-10, 3-star run",
+    "verified": "title"
+   },
+   "notes": "Title 'Toon Blast Gameplay. Levels 1-10. All 3 Star completion.' seen in search listing; not watched."
+  },
+  {
+   "id": "tb-04",
+   "game": "tb",
+   "cat": "techart",
+   "steal": "Readability first: few, saturated, chunky piece colours with distinct shapes",
+   "why": "DoF ranks Toon Blast near the top of the genre for visual clarity; readable boards make taps feel fair.",
+   "forUs": {
+    "A": "Each element chain gets its own colour + silhouette so 4 chains don't blur.",
+    "B": "Ingredients need distinct shapes, not just colours; blockers visually 'on top'.",
+    "C": "Each plant tier must read at a glance (size + colour step per tier).",
+    "D": "Five chunky, saturated tile colours with distinct shapes; eggs never look like tiles."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2024/9/2/time-blast-will-it-revive-the-blast-subgenre",
+    "t": null,
+    "level": null,
+    "label": "Toon Blast cited near top for visual clarity",
+    "verified": "article"
+   },
+   "notes": "Read via prior research notes (same project, Dec 2026); page not re-fetched this session."
+  },
+  {
+   "id": "tb-05",
+   "game": "tb",
+   "cat": "ux",
+   "steal": "Touching power-ups auto-combine into the strongest combo – no extra decision",
+   "why": "Blast games merge adjacent specials automatically, giving a free spectacle moment with no rules to learn.",
+   "forUs": {
+    "A": "Reactions trigger automatically when Water lands next to Fire – no 'react' button.",
+    "B": "n/a (tray game has no specials) – unless a 'super brew' auto-chains to adjacent slots.",
+    "C": "3 touching plants merge automatically on placement – same principle."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2024/9/2/time-blast-will-it-revive-the-blast-subgenre",
+    "t": null,
+    "level": null,
+    "label": "Blast: touching power-ups merge into one strongest combo",
+    "verified": "article"
+   },
+   "notes": "Read via prior research notes (same project); page not re-fetched this session."
+  },
+  {
+   "id": "tb-06",
+   "game": "tb",
+   "cat": "meta",
+   "steal": "Weekly between-levels minigame: each level cleared = 1 cannonball, tap to aim & fire",
+   "why": "Cannon Fest (Nov 2024, ran almost weekly) turned plain level wins into a destruction toy; 30+ studios cloned it as standalone games in 2026.",
+   "forUs": {
+    "A": "Each delivered order = 1 'spirit bolt' to fire at a reward wall after the level.",
+    "B": "Each brewed recipe = 1 potion to lob at a target after the level.",
+    "C": "Each merge tier reached = 1 seed to toss at a reward grid."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.gamerefinery.com/how-a-toon-blast-side-event-became-its-own-genre/",
+    "t": null,
+    "level": null,
+    "label": "Cannon Fest: 'earned a cannonball for each level they cleared'",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "tb-07",
+   "game": "tb",
+   "cat": "meta",
+   "steal": "Win-streak event: consecutive wins upgrade your starting power-ups",
+   "why": "The streak mechanic began in Royal Match and was copied by Toon Blast and Homescapes; it raises the cost of losing.",
+   "forUs": {
+    "A": "Win streak → start the next level with +1 energy per streak step (max 3).",
+    "B": "Win streak → start with one pre-filled helper slot in the tray.",
+    "C": "Endless: streak = score multiplier shown on HUD."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2024/9/2/time-blast-will-it-revive-the-blast-subgenre",
+    "t": null,
+    "level": null,
+    "label": "Win-streak event copied by Toon Blast and Homescapes",
+    "verified": "article"
+   },
+   "notes": "Read via prior research notes; TB's exact streak rewards not verified."
+  },
+  {
+   "id": "tb-08",
+   "game": "tb",
+   "cat": "monetization",
+   "steal": "Ad-light spin-off model: interstitial every 3–4 levels, remove-ads at $7.99/$9.99",
+   "why": "GameRefinery's breakdown of Cannon-Fest-style standalone games: thin IAP (booster, moves, life) plus a paid ad removal.",
+   "forUs": {
+    "A": "Mock a 'Remove ads' button in settings; no real IAP needed for a 2-week build.",
+    "B": "Same: fake 'Remove ads' + a 'refill tray' booster in shop popup.",
+    "C": "Same: fake 'Remove ads' + 'snail repellent' booster."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.gamerefinery.com/how-a-toon-blast-side-event-became-its-own-genre/",
+    "t": null,
+    "level": null,
+    "label": "Monetization section: interstitials every three or four levels; ad removal $7.99/$9.99",
+    "verified": "article"
+   },
+   "notes": "This describes the cannon-genre clones derived from Toon Blast's event, not Toon Blast itself."
+  },
+  {
+   "id": "tb-09",
+   "game": "tb",
+   "cat": "popups",
+   "steal": "Out-of-moves popup: 'Play on' with +5 moves for coins, board stays visible behind",
+   "why": "Keeps the near-win in view so the continue feels worth it.",
+   "forUs": {
+    "A": "Out-of-energy: '+5 energy for 900 coins' with board dimmed behind.",
+    "B": "Tray full: '+1 slot / undo 3 for coins' keeping the jammed tray visible.",
+    "C": "Endless: 'remove 3 snails to continue' once per run."
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=neN27MrrQtw",
+    "t": null,
+    "level": null,
+    "label": "Levels 1-10 run (popup not confirmed in this clip)",
+    "verified": "unverified"
+   },
+   "notes": "Belief from genre knowledge; no Toon Blast popup layout or price found in a fetched source. Verify in-game before copying."
+  },
+  {
+   "id": "mm-01",
+   "game": "mm",
+   "cat": "meta",
+   "steal": "Turn-based PvP: shared 7x7 board, 2 turns each per round, 30s timer, high score wins",
+   "why": "Turns make PvP readable and fair on phones; the timer adds pressure without real-time twitch.",
+   "forUs": {
+    "A": "Stretch: 'vs bot' mode where spirits steal deliveries on alternating turns.",
+    "B": "Stretch: 'race a rival alchemist' bot filling its own tray in a side panel.",
+    "C": "Stretch: alternating placement vs a bot on the same bed."
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=ywMch5AXNhc",
+    "t": 20,
+    "level": null,
+    "label": "00:20 · 'ROUND 1 – YOUR TURN', score 0–0, rounds 1-4",
+    "verified": "watched"
+   },
+   "alsoRef": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/match-masters-deconstruction/",
+    "t": null,
+    "level": null,
+    "label": "Each round: two turns per player on a 30-second timer",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "mm-02",
+   "game": "mm",
+   "cat": "techart",
+   "steal": "Score every cleared piece (+1) and give the 5-match a 'zap 12 random' lightning burst",
+   "why": "Clear points make outcomes legible; the random-zap special is the big spectacle beat of a turn.",
+   "forUs": {
+    "A": "Score popup per merge; a max-tier merge zaps random springs for bonus energy.",
+    "B": "+1 per ingredient brewed; a 5-chain brew zaps random blockers.",
+    "C": "+tier points per merge; top-tier bloom zaps N random snails."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/match-masters-deconstruction/",
+    "t": null,
+    "level": null,
+    "label": "Five-in-a-row Lightning removes 12 random pieces; 1 point per piece",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "mm-03",
+   "game": "mm",
+   "cat": "levels",
+   "steal": "One new board twist per trophy arena (Gem Grab 800, Beam Blast 1,100, Funky Tiles 1,400)",
+   "why": "Each new arena brings a named modifier, so mechanics arrive with an identity and a goal.",
+   "forUs": {
+    "A": "L1 base merge, L2 'Steam' reactions, L3 'Storm' modifier.",
+    "B": "L1 base tray, L2 'Corked', L3 'Frozen' – each level named after its blocker.",
+    "C": "L1 base, L2 'Snail Season', L3 'Endless Bloom'.",
+    "D": "Give each level one named idea: lifecycle, reach, chains."
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=JhvoMK_QisA",
+    "t": 0,
+    "level": null,
+    "label": "full ep: 800🏆 Gem Grab → 1,100🏆 Beam Blast",
+    "verified": "title"
+   },
+   "notes": "Title 'How to Play: Match Masters Ep:9 |800🏆Gem Grab ➤ 1,100 🏆 Beam Blast' seen in search listing. Naavik confirms Match Modifiers unlock at 100 trophies."
+  },
+  {
+   "id": "mm-04",
+   "game": "mm",
+   "cat": "levels",
+   "steal": "Give early stages a themed name tied to their twist ('Frozen Freud', Level 4)",
+   "why": "Naming the level after its mechanic tells the player what to expect before they play.",
+   "forUs": {
+    "A": "Level select shows 'Steam Springs' etc.",
+    "B": "'Frozen Cellar' for the ice-blocker level.",
+    "C": "'Snail Trail' for the snail level.",
+    "D": "Name levels after their idea: Hatchery, Meadow, Storm Ridge."
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=HUGPTPdXh7A",
+    "t": 0,
+    "level": 4,
+    "label": "full Beginners Arena Level 4 'Frozen Freud'",
+    "verified": "title"
+   },
+   "notes": "Title seen in search listing; content not watched."
+  },
+  {
+   "id": "mm-05",
+   "game": "mm",
+   "cat": "monetization",
+   "steal": "Booster is the continue: charged in-match by collecting 6–7 star pieces, lost if you lose",
+   "why": "Replaces lives/+5 moves; spending risk is built into the match instead of a fail popup.",
+   "forUs": {
+    "A": "Equip one booster pre-level; it charges by delivering 6 orders.",
+    "B": "Booster charges after 6 brews; e.g., 'clear 3 tray slots'.",
+    "C": "Booster charges after 6 merges; e.g., 'swap a snail out'."
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=ywMch5AXNhc",
+    "t": 90,
+    "level": null,
+    "label": "01:30 · Round 3: 14 vs 65, booster charge meters both sides",
+    "verified": "watched"
+   },
+   "alsoRef": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/match-masters-deconstruction/",
+    "t": null,
+    "level": null,
+    "label": "Boosters charge by collecting blue star pieces; lost on a loss",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "mm-06",
+   "game": "mm",
+   "cat": "monetization",
+   "steal": "Booster price tiers: Bronze 50 (or free after 1h), Silver 100, Gold 200, Diamond 400–1000",
+   "why": "Colour-coded rarity makes value obvious; a free-refill tier keeps non-payers in the loop.",
+   "forUs": {
+    "A": "Shop popup with 3 booster tiers, bronze one free on a timer.",
+    "B": "Same tiering for tray helpers.",
+    "C": "Same tiering for garden tools."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/match-masters-deconstruction/",
+    "t": null,
+    "level": null,
+    "label": "Booster coin costs by rarity tier",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "mm-07",
+   "game": "mm",
+   "cat": "popups",
+   "steal": "Home-screen limited offers $1.99–$9.99 with 1h–1 day countdowns",
+   "why": "Naavik calls Home Screen Offers the top IAP; the timer creates urgency without blocking play.",
+   "forUs": {
+    "A": "Menu banner 'Spirit Bundle – 00:59:12' (non-functional mock).",
+    "B": "Menu banner 'Alchemist Kit' with countdown.",
+    "C": "Menu banner 'Gardener Pack' with countdown."
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=ywMch5AXNhc",
+    "t": 5,
+    "level": null,
+    "label": "00:05 · Home: 'COINS SALE!' offer badge with countdown, PLAY",
+    "verified": "watched"
+   },
+   "alsoRef": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/match-masters-deconstruction/",
+    "t": null,
+    "level": null,
+    "label": "Home Screen Offers $1.99–$9.99, 1 hour to 1 day",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "mm-08",
+   "game": "mm",
+   "cat": "popups",
+   "steal": "Win screen pays stars+trophies+coins with a coin-doubler; a loss still pays 1 star",
+   "why": "Even a loss gives some progress, which softens the lose screen.",
+   "forUs": {
+    "A": "Lose screen still grants partial stars for orders delivered.",
+    "B": "Lose screen grants stars per recipe brewed.",
+    "C": "Game-over shows score + stars earned this run."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/match-masters-deconstruction/",
+    "t": null,
+    "level": null,
+    "label": "Win: 2–3 stars, trophies, coins; loss: 1 star; coin doubler after wins",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "mm-09",
+   "game": "mm",
+   "cat": "ux",
+   "steal": "Two free once-per-match perks (Hammer, Shuffle) as a built-in safety valve",
+   "why": "Gives a stuck player an out without a purchase; teaches booster UI for free.",
+   "forUs": {
+    "A": "Free 'Shuffle springs' once per level.",
+    "B": "Free 'Undo last tap' once per level.",
+    "C": "Free 'Shovel one snail' once per run."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/match-masters-deconstruction/",
+    "t": null,
+    "level": null,
+    "label": "All players start with a Hammer and a Shuffle",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "mm-10",
+   "game": "mm",
+   "cat": "meta",
+   "steal": "Short collection events (1–3 days) with milestone rewards: Booster Blast, Color Circus",
+   "why": "Event layers reuse the same board but give a fresh goal each few days.",
+   "forUs": {
+    "A": "n/a for 3 levels – mention as future live-ops.",
+    "B": "n/a – future 'collect 50 mushrooms' event.",
+    "C": "Endless mode milestone track (reach 500/1000/2000)."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/match-masters-deconstruction/",
+    "t": null,
+    "level": null,
+    "label": "Collection events Booster Blast, Color Circus, Cookie Crunch",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "bf-01",
+   "game": "bf",
+   "cat": "ux",
+   "steal": "Link input: drag one finger through 3+ same-colour tiles; longer link = bigger hit",
+   "why": "One continuous gesture, readable path line; length-based reward is instantly understood.",
+   "forUs": {
+    "A": "Optional: drag-chain same items to merge more than 2 at once.",
+    "B": "n/a (tap-to-tray).",
+    "C": "Drag a line of seeds to plant several at once (stretch)."
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=B_NXEBrqlCw",
+    "t": 1300,
+    "level": null,
+    "label": "21:40 · Link chain glow + 'Combo x1.2', fiend hits slug HP bar",
+    "verified": "watched"
+   },
+   "alsoRef": {
+    "type": "article",
+    "url": "https://www.gamerefinery.com/match3-meta-layers-matching-types/",
+    "t": null,
+    "level": null,
+    "label": "Figure caption: 'Players give attack power to slugs by linking pieces in Best Fiends'",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "bf-02",
+   "game": "bf",
+   "cat": "techart",
+   "steal": "Every colour belongs to a character who visibly attacks (Leaf → Frog) when you match it",
+   "why": "Turns abstract matches into character action; you see who your move empowered.",
+   "forUs": {
+    "A": "Each element = a spirit who animates when its chain merges.",
+    "B": "Each ingredient = a familiar who bubbles when its brew completes.",
+    "C": "Each plant = a critter that cheers on merge."
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=B_NXEBrqlCw",
+    "t": 90,
+    "level": 3,
+    "label": "01:30 · Tutorial: 'That's MY color so they'll do MORE damage!'",
+    "verified": "watched"
+   },
+   "alsoRef": {
+    "type": "article",
+    "url": "https://rakibjahan.substack.com/p/bite-sized-deconstruction-best-fiends",
+    "t": null,
+    "level": null,
+    "label": "Each colour is an element tied to a fiend, e.g. Leaf → Frog",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "bf-03",
+   "game": "bf",
+   "cat": "levels",
+   "steal": "~20-move levels that open up in the first couple of moves",
+   "why": "Short levels feel pleasant and an opening move gives quick progress.",
+   "forUs": {
+    "A": "Size L1–L3 at ~15–25 energy taps.",
+    "B": "Size each level to ~20 taps.",
+    "C": "First 20 placements must reveal the merge rule."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.gamerefinery.com/deconstructing-best-fiends-stars/",
+    "t": null,
+    "level": null,
+    "label": "Levels ~20 moves; 'every level opens up within the first couple of moves'",
+    "verified": "article"
+   },
+   "notes": "Source is Best Fiends Stars (Seriously's sister title)."
+  },
+  {
+   "id": "bf-04",
+   "game": "bf",
+   "cat": "meta",
+   "steal": "Character-select screen shows locked fiends as shadows to tease future unlocks",
+   "why": "Silhouettes create anticipation and a collection goal.",
+   "forUs": {
+    "A": "Show locked element chains as silhouettes on level select.",
+    "B": "Silhouetted recipe book entries.",
+    "C": "Silhouetted plant tiers in a 'herbarium'."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://rakibjahan.substack.com/p/bite-sized-deconstruction-best-fiends",
+    "t": null,
+    "level": null,
+    "label": "Character select uses shadows/hints at special characters",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "bf-05",
+   "game": "bf",
+   "cat": "meta",
+   "steal": "Collect & level characters: unlock → transform → level up",
+   "why": "A light RPG layer gives long-term goals beyond the level map.",
+   "forUs": {
+    "A": "Spirits gain levels as you deliver to them.",
+    "B": "Familiar upgrades between levels (stretch).",
+    "C": "n/a in 2 weeks."
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=vELkQk_QOn4",
+    "t": 0,
+    "level": null,
+    "label": "full 'Bo' unlock/transform/leveling",
+    "verified": "title"
+   },
+   "notes": "Title 'Best Fiends - \"Bo\" - Unlock/Transform/Leveling - Walkthrough' seen in search listing; not watched."
+  },
+  {
+   "id": "bf-06",
+   "game": "bf",
+   "cat": "monetization",
+   "steal": "Post-match keys (3) with a rewarded-video '+2 keys' and a menu RV wheel",
+   "why": "RV doubles feel optional and generous; keys feed crates that unlock fiends.",
+   "forUs": {
+    "A": "Win screen: '3 stars, watch ad for +2' mock button.",
+    "B": "Same on win popup.",
+    "C": "Same on game-over popup."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://rakibjahan.substack.com/p/bite-sized-deconstruction-best-fiends",
+    "t": null,
+    "level": null,
+    "label": "3 keys per match, +2 via rewarded video; RV wheel spin",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "bf-07",
+   "game": "bf",
+   "cat": "popups",
+   "steal": "Lose screen shows what streak rewards you'll lose if you don't buy moves",
+   "why": "Loss aversion: the continue offer is framed around losing earned progress.",
+   "forUs": {
+    "A": "Out-of-energy popup shows the streak bonus that will be lost.",
+    "B": "Tray-full popup shows streak flame going out.",
+    "C": "Game-over shows 'best score' you were about to beat."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.gamerefinery.com/deconstructing-best-fiends-stars/",
+    "t": null,
+    "level": null,
+    "label": "Howie's Magic Dash: loss screen shows what players lose without more moves",
+    "verified": "article"
+   },
+   "notes": "Best Fiends Stars feature."
+  },
+  {
+   "id": "bf-08",
+   "game": "bf",
+   "cat": "meta",
+   "steal": "Win streak grants up to 3 pre-game boosts at level start",
+   "why": "Rewards consecutive wins and makes a loss sting more.",
+   "forUs": {
+    "A": "Streak 1/2/3 → +1 free spring charge each.",
+    "B": "Streak → start with a free 'clear slot'.",
+    "C": "Streak → start with one pre-grown plant."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.gamerefinery.com/deconstructing-best-fiends-stars/",
+    "t": null,
+    "level": null,
+    "label": "Howie's Magic Dash: up to 3 pre-game boosts on level start",
+    "verified": "article"
+   },
+   "notes": "Best Fiends Stars feature."
+  },
+  {
+   "id": "bf-09",
+   "game": "bf",
+   "cat": "monetization",
+   "steal": "Starter pack framed as a saving vs list price ($5.99, 'saves $5.49')",
+   "why": "Anchors the price against a higher reference value.",
+   "forUs": {
+    "A": "Mock starter pack popup with struck-through price.",
+    "B": "Same.",
+    "C": "Same."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.pocketgamer.biz/the-iap-inspector/64286/how-does-best-fiends-forever-monetise/",
+    "t": null,
+    "level": null,
+    "label": "Starter Pack: 1,200 Diamonds + coins for $5.99, a $5.49 saving",
+    "verified": "article"
+   },
+   "notes": "Best Fiends Forever (idle spin-off, 2016)."
+  },
+  {
+   "id": "gs-01",
+   "game": "gs",
+   "cat": "levels",
+   "steal": "Max 3–4 element types per level; every level must be beatable without boosters",
+   "why": "Playrix's own level rules keep levels readable and fair.",
+   "forUs": {
+    "A": "Each of our 3 levels: ≤3 mechanics (merge, reaction, energy).",
+    "B": "Each level ≤3 blockers types.",
+    "C": "≤3 systems live at once (place, merge, snails).",
+    "D": "Max 3–4 element types per level; every level beatable without the Owl."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://gameworldobserver.com/2019/09/27/playrix-levels-elements-match-3",
+    "t": null,
+    "level": null,
+    "label": "Playrix rules: no more than 3–4 elements per level; beatable without boosters",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "gs-02",
+   "game": "gs",
+   "cat": "levels",
+   "steal": "New elements arrive fast early, slower later; avoid runs of consecutive hard levels",
+   "why": "Gardenscapes flagged runs at 92/93/95% difficulty and fixed them.",
+   "forUs": {
+    "A": "Easy → medium → hard, never two hards in a row.",
+    "B": "Same curve.",
+    "C": "Endless: alternate calm and snail-heavy waves.",
+    "D": "No two hard levels in a row: Meadow ~70%, Storm Ridge ~45% first-try wins."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://gameworldobserver.com/2019/09/27/playrix-levels-elements-match-3",
+    "t": null,
+    "level": null,
+    "label": "Introduction curve + flagged 92/93/95% difficulty runs",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "gs-03",
+   "game": "gs",
+   "cat": "levels",
+   "steal": "A/B test the early 'paywall' level (Gardenscapes Level 77, dropout 2.29%)",
+   "why": "Playrix kept the version with lower dropout even with slightly lower monetization.",
+   "forUs": {
+    "A": "Watch where testers quit on L3; ease it.",
+    "B": "Same.",
+    "C": "Same."
+   },
+   "ref": {
+    "type": "level",
+    "url": "https://gameworldobserver.com/2019/09/27/playrix-levels-elements-match-3",
+    "t": null,
+    "level": 77,
+    "label": "Level 77 early paywall A/B test",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "gs-04",
+   "game": "gs",
+   "cat": "levels",
+   "steal": "Level 1 as the scripted first-session tutorial",
+   "why": "The first level demonstrates the match and goal panel before any meta appears.",
+   "forUs": {
+    "A": "L1 scripted.",
+    "B": "L1 scripted.",
+    "C": "L1 scripted."
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=cqS_iKKShtM",
+    "t": 0,
+    "level": 1,
+    "label": "full Level 1",
+    "verified": "title"
+   },
+   "notes": "Title 'Gardenscapes Level 1' seen in search listing; content not watched."
+  },
+  {
+   "id": "gs-05",
+   "game": "gs",
+   "cat": "popups",
+   "steal": "Fail popup: +5 moves for 900 coins; 900 coins also refills all 5 lives",
+   "why": "One clear price for continue and refill; it's roughly one small coin pack.",
+   "forUs": {
+    "A": "Out-of-energy popup: '+5 energy · 900 coins'.",
+    "B": "Tray-full popup: '+1 slot · 900 coins'.",
+    "C": "Game-over popup: 'continue · 900 coins' once per run.",
+    "D": "Price +5 moves at 900 coins in the mock shop."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.talkandroid.com/460356-gardenscapes-new-acres-tips-strategies/",
+    "t": null,
+    "level": null,
+    "label": "5 extra moves for 900 coins; 900 coins restores 5 hearts",
+    "verified": "article"
+   },
+   "notes": "Read via prior research notes."
+  },
+  {
+   "id": "gs-06",
+   "game": "gs",
+   "cat": "techart",
+   "steal": "Leftover moves turn into exploding power-ups that pay bonus coins on win",
+   "why": "End-of-level 'firework' payoff rewards efficiency.",
+   "forUs": {
+    "A": "Leftover energy pops as sparks into coins.",
+    "B": "Empty tray slots pop into coins.",
+    "C": "n/a (endless).",
+    "D": "Leftover moves become birds flying off the top for bonus coins."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.talkandroid.com/460356-gardenscapes-new-acres-tips-strategies/",
+    "t": null,
+    "level": null,
+    "label": "Unused moves convert into exploding power-ups paying bonus coins",
+    "verified": "article"
+   },
+   "notes": "Read via prior research notes."
+  },
+  {
+   "id": "gs-07",
+   "game": "gs",
+   "cat": "ux",
+   "steal": "In-level tools (Shovel, Rake, Glove) cost no move; pre-level boosters drop on board",
+   "why": "Tools are safe to try; pre-level boosters show value immediately.",
+   "forUs": {
+    "A": "In-level 'Pick up' tool: remove one item without energy.",
+    "B": "'Spoon': pull one item out of tray.",
+    "C": "'Shovel': remove a snail.",
+    "D": "The Owl costs no move, like Playrix's in-level tools."
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=LDbYh3UU3ro",
+    "t": 262,
+    "level": 3,
+    "label": "04:22 · Level 3: 20 moves, goals left, Shovel/Rake/Glove tools right",
+    "verified": "watched"
+   },
+   "alsoRef": {
+    "type": "article",
+    "url": "https://playrix.helpshift.com/hc/en/5-gardenscapes/faq/16020-what-s-a-booster-what-are-they-for",
+    "t": null,
+    "level": null,
+    "label": "Official FAQ: Shovel, Rake, Glove – no move used",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "gs-08",
+   "game": "gs",
+   "cat": "monetization",
+   "steal": "Season Garden Pass from level 35: 8 lives instead of 5, extra moves, golden frame",
+   "why": "Pass value is clear and tied to normal play (1 season point per level).",
+   "forUs": {
+    "A": "n/a for 2 weeks (mock pass track on menu).",
+    "B": "n/a.",
+    "C": "n/a."
+   },
+   "ref": {
+    "type": "level",
+    "url": "https://playrix.helpshift.com/hc/en/5-gardenscapes/faq/15118-garden-pass",
+    "t": null,
+    "level": 35,
+    "label": "Garden Pass available from Level 35",
+    "verified": "wiki"
+   }
+  },
+  {
+   "id": "gs-09",
+   "game": "gs",
+   "cat": "meta",
+   "steal": "Every restoration task offers 1 of 3 decor styles",
+   "why": "Choice-of-3 gives ownership without sandbox cost.",
+   "forUs": {
+    "A": "After L3, pick 1 of 3 shrine styles.",
+    "B": "Pick 1 of 3 cauldron styles.",
+    "C": "Pick 1 of 3 bed borders."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://medium.com/game-design-fundamentals/critical-play-gardenscapes-bbddd429bf6",
+    "t": null,
+    "level": null,
+    "label": "Each customisation offers three options",
+    "verified": "article"
+   },
+   "notes": "Read via prior research notes."
+  },
+  {
+   "id": "gs-10",
+   "game": "gs",
+   "cat": "meta",
+   "steal": "Airship Race: medals from levels, first to the target wins, phased rewards",
+   "why": "Races reuse existing levels and add competition.",
+   "forUs": {
+    "A": "n/a.",
+    "B": "n/a.",
+    "C": "Endless leaderboard vs bots."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.gamerefinery.com/how-mobile-game-developers-are-driving-player-engagement-with-race-events/",
+    "t": null,
+    "level": null,
+    "label": "Caption: Airship Race uses event medals",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "hs-01",
+   "game": "hs",
+   "cat": "techart",
+   "steal": "Two specials swapped together = a new, bigger effect (Bomb+Bomb doubles radius)",
+   "why": "Official combo table: Rocket+Rocket clears row+column, Plane+Plane makes 3 planes, Rainbow+X converts the commonest piece. Combos are the spectacle beat.",
+   "forUs": {
+    "A": "Reactions as combos: Water+Fire=Steam cloud VFX that clears a 3x3; Steam+Air=Storm clears a row.",
+    "B": "Brewing two potions in a row of the same colour fires a 'double brew' splash that uncorks a neighbour.",
+    "C": "Two adjacent top-tier plants bloom together with a petal burst that scares off nearby snails.",
+    "D": "Two specials swapped together combine (Feather + Feather = cross)."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://playrix.helpshift.com/hc/a/14-homescapes/faq/16363-what-power-up-combinations-are-available-in-the-game",
+    "t": null,
+    "level": null,
+    "label": "Official FAQ: power-up combination list",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "hs-02",
+   "game": "hs",
+   "cat": "monetization",
+   "steal": "Lives: cap 5, regen 1 per 25 min, 1 life or +5 moves ≈ 900 coins; one hard currency",
+   "why": "A single currency (coins) keeps every price comparable; stars can't be bought, so progress stays earned.",
+   "forUs": {
+    "A": "Energy is our 'lives': cap + timer refill + coin refill price in one popup.",
+    "B": "Lives cap 5, lose one per failed level; refill price shown on map.",
+    "C": "n/a (endless; a run costs no life) – or 1 'seed bag' per run."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.pocketgamer.biz/the-iap-inspector/66779/how-does-homescapes-monetise/",
+    "t": null,
+    "level": null,
+    "label": "One Life costs 900 Coins; capped at five, one per 25 minutes",
+    "verified": "article"
+   },
+   "notes": "2017 article; +5 moves price implied by author, not stated."
+  },
+  {
+   "id": "hs-03",
+   "game": "hs",
+   "cat": "monetization",
+   "steal": "IAP ladder: Starter Pack A$2.99 → Starter Kit A$7.99 → Apprentice A$9.99 → Pro A$24.99",
+   "why": "A cheap first purchase converts payers, then larger bundles ladder up; 'Gold Reserve' (A$4.99) sits beside them.",
+   "forUs": {
+    "A": "Mock shop: Starter (cheap), Kit, Pro – 3 cards in a pop-up.",
+    "B": "Same 3-card shop pop-up.",
+    "C": "Same 3-card shop pop-up."
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/au/app/homescapes/id1195621598?uo=2",
+    "t": null,
+    "level": null,
+    "label": "AU App Store in-app purchase list (captured Oct 2026)",
+    "verified": "store"
+   },
+   "notes": "Captured in prior research notes (same project); not re-fetched this session."
+  },
+  {
+   "id": "hs-04",
+   "game": "hs",
+   "cat": "meta",
+   "steal": "Team help: request lives once per 4h, max 10 stored; helpers earn coins + team points",
+   "why": "Asking is cheap, helping pays, so the social loop runs itself.",
+   "forUs": {
+    "A": "n/a for 2 weeks (mention as future feature).",
+    "B": "n/a for 2 weeks.",
+    "C": "n/a for 2 weeks."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://playrix.helpshift.com/hc/en/14-homescapes/faq/2618-requesting-lives-from-team-members/",
+    "t": null,
+    "level": null,
+    "label": "Official FAQ: requesting lives from team members",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "hs-05",
+   "game": "hs",
+   "cat": "meta",
+   "steal": "Instant Showdown: 6-hour 1v1 on normal levels – whoever uses more bombs wins",
+   "why": "Turns ordinary levels into PvP with no new content; runs on weekends.",
+   "forUs": {
+    "A": "Bot duel: who delivers more orders in 3 levels.",
+    "B": "Bot duel: who brews more potions.",
+    "C": "Bot duel: higher endless score in one run."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.gamerefinery.com/event-spotlight-how-mobile-game-developers-can-boost-engagement-in-the-casual-puzzle-genre-with-competitive-1v1-events/",
+    "t": null,
+    "level": null,
+    "label": "Figure caption: 'Instant Showdown was first introduced in early 2022'",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "hs-06",
+   "game": "hs",
+   "cat": "meta",
+   "steal": "Race events grouped by progression (Knight's Race: same-level players race to a target)",
+   "why": "Fair matchmaking by progress keeps races winnable for newer players.",
+   "forUs": {
+    "A": "n/a.",
+    "B": "n/a.",
+    "C": "Endless: race 4 bots to a score target."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.gamerefinery.com/how-mobile-game-developers-are-driving-player-engagement-with-race-events/",
+    "t": null,
+    "level": null,
+    "label": "Figure caption: Knight's Race matches players into a group by progression",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "hs-07",
+   "game": "hs",
+   "cat": "ux",
+   "steal": "'Game day' task list on an in-world tablet; finishing the day pays a reward bundle",
+   "why": "Breaks the meta into short visible goals and gives each session an end point.",
+   "forUs": {
+    "A": "Menu shows 3 tasks (deliver 10 orders, make Steam, clear L3) with checkmarks.",
+    "B": "Menu tasks: brew 5 red, uncork 3, beat L3.",
+    "C": "Menu tasks: reach tier 4, scare 5 snails, score 1000."
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=JzHUcEafEHs",
+    "t": 240,
+    "level": null,
+    "label": "04:00 · Day 1 tablet: 'Clean the room' 30%, Do it ★1",
+    "verified": "watched"
+   },
+   "alsoRef": {
+    "type": "article",
+    "url": "https://playrix.helpshift.com/hc/en/14-homescapes/faq/4698-getting-in-game-rewards-1638117288/",
+    "t": null,
+    "level": null,
+    "label": "Official FAQ: game days – tasks displayed in the tablet",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "hs-08",
+   "game": "hs",
+   "cat": "levels",
+   "steal": "Interleave short story beats with the first 10 levels",
+   "why": "A narrative reason to press Play again; story and levels unlock together.",
+   "forUs": {
+    "A": "1-line spirit dialogue before each of the 3 levels.",
+    "B": "1-line witch dialogue before each level.",
+    "C": "1-line gardener dialogue on menu."
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=335Lzy54Wfc",
+    "t": 0,
+    "level": null,
+    "label": "full Levels 1-10 with story",
+    "verified": "title"
+   },
+   "notes": "Title 'HomeScapes levels 1 - 10 Gameplay Story' seen in search listing; not watched."
+  },
+  {
+   "id": "hs-09",
+   "game": "hs",
+   "cat": "popups",
+   "steal": "Unlimited-lives reward with a countdown that keeps running when you leave",
+   "why": "Time-boxed reward pulls the player back while it lasts.",
+   "forUs": {
+    "A": "Reward pop-up: 'Infinite energy 15:00' after L3 win.",
+    "B": "'Infinite lives 15:00' reward pop-up.",
+    "C": "n/a."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://playrix.helpshift.com/hc/en/14-homescapes/faq/16348-unlimited-lives-and-how-to-get-them/",
+    "t": null,
+    "level": null,
+    "label": "Official FAQ: unlimited lives timer can't be paused",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "hs-10",
+   "game": "hs",
+   "cat": "ux",
+   "steal": "Day-1 flow: first levels then first renovation task, all inside day one",
+   "why": "The first session closes a full loop (play → star → renovate) before ending.",
+   "forUs": {
+    "A": "After L1, spend the star to light the first shrine.",
+    "B": "After L1, spend the star to fix the cauldron.",
+    "C": "After first run, spend score on a bed border."
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=JzHUcEafEHs",
+    "t": 400,
+    "level": null,
+    "label": "06:40 · Day 1 50%: 'Replace the armchair'",
+    "verified": "watched"
+   },
+   "notes": "Title 'Homescapes: Gameplay Walkthrough Part 1 - Day 1 Memories' seen in search listing; page fetch failed, not watched."
+  },
+  {
+   "id": "mf-01",
+   "game": "mf",
+   "cat": "levels",
+   "steal": "Two fail axes: a level timer on top of tray space",
+   "why": "Naavik: players 'race against time' to clear objectives; store listing says levels are timed. Two clocks let you tune difficulty without new art.",
+   "forUs": {
+    "A": "n/a: energy is already A's lose state; don't add a timer",
+    "B": "L1 tray-only, L2 add a soft timer, L3 timer + blockers = 3 levels from 2 dials",
+    "C": "Optional: a 'season' timer before frost would give the endless mode an end"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=Ey55f64ttRA",
+    "t": 100,
+    "level": 4,
+    "label": "01:40 · Level 4: 3:48 timer, 3D fruit pile, 7-slot tray",
+    "verified": "watched"
+   },
+   "alsoRef": {
+    "type": "article",
+    "url": "https://naavik.co/digest/match-factory-pays-off/",
+    "t": null,
+    "level": null,
+    "label": "Naavik 'Match Factory pays off' (18 Feb 2024): 'race against time... clear all the level objectives'",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "mf-02",
+   "game": "mf",
+   "cat": "popups",
+   "steal": "Fail popup sells a continue at about $2 at the near-win moment",
+   "why": "Naavik: users 'pay $2 when out of moves to continue'. The fail screen is the highest-intent sell point; a coin price makes the economy matter.",
+   "forUs": {
+    "A": "Out-of-energy popup: '+20 energy for 50 coins' or 'Retry'",
+    "B": "Tray-full popup: 'Clear 3 slots for 100 coins / Retry / Menu'",
+    "C": "Board-full popup: 'Remove 3 snails for coins / Restart'"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/digest/match-factory-pays-off/",
+    "t": null,
+    "level": null,
+    "label": "Naavik text: continue costs about $2 when 'out of moves'",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "mf-03",
+   "game": "mf",
+   "cat": "techart",
+   "steal": "Physics pile: removing one item makes the rest settle and tumble",
+   "why": "Naavik credits a 'market leading 3D physics engine'. Settling motion makes every tap feel physical and reveals buried items for free.",
+   "forUs": {
+    "A": "Lighter version: items on the board squash and settle when a neighbour merges",
+    "B": "Core: a 2D Rigidbody pile in a bowl; tapping an ingredient lets the others slide down",
+    "C": "Seeds 'plop' with a squash-and-stretch on placement"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/digest/match-factory-pays-off/",
+    "t": null,
+    "level": null,
+    "label": "Naavik text: '3D physics engine' brings the levels to life",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "mf-04",
+   "game": "mf",
+   "cat": "ux",
+   "steal": "Map boosters to fail axes: shuffle for a stuck pile, freeze for the timer",
+   "why": "Udonis names 'reshuffling the board' and 'freezing the timer' as core boosters. One booster per way to lose is easy to read and to sell.",
+   "forUs": {
+    "A": "Booster: a free spring tap (no energy cost)",
+    "B": "Booster bar: Shuffle (pile), Freeze (timer), Undo (last tray item)",
+    "C": "Booster: Salt (removes one snail)"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.blog.udonis.co/mobile-marketing/mobile-games/match-factory",
+    "t": null,
+    "level": null,
+    "label": "Udonis Match Factory article (30 Jun 2026): booster list incl. reshuffle and freeze timer",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "mf-05",
+   "game": "mf",
+   "cat": "levels",
+   "steal": "Difficulty ramp: easy start, then layouts, obstacles, and timed goals",
+   "why": "Udonis: 'Early stages ease players in', later levels add layouts, obstacles, and timed objectives. This maps directly onto a 3-level brief.",
+   "forUs": {
+    "A": "L1 one chain, L2 add the reaction, L3 add a blocker tile",
+    "B": "L1 plain, L2 layered items, L3 corked + frozen + timer",
+    "C": "L1 one seed type, L2 add snails, L3 a smaller board"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.blog.udonis.co/mobile-marketing/mobile-games/match-factory",
+    "t": null,
+    "level": null,
+    "label": "Udonis text on early vs later levels (obstacles, timed objectives)",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "mf-06",
+   "game": "mf",
+   "cat": "meta",
+   "steal": "Event (Mine Dash) is live by the low 40s; coin events act as coin sinks",
+   "why": "A video titled 'Levels 41-50 Mine Dash' shows the event early. Udonis: Helmet Rush and Mine Dash 'act as coin sinks'.",
+   "forUs": {
+    "A": "n/a for 2 weeks; at most a 'streak' badge across the 3 levels",
+    "B": "Win-streak badge on the menu that resets on a loss (fake Helmet Rush)",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "level",
+    "url": "https://www.youtube.com/watch?v=kj3ARWK7uv4",
+    "t": 0,
+    "level": 41,
+    "label": "full Levels 41-50 + Mine Dash",
+    "verified": "title"
+   }
+  },
+  {
+   "id": "mf-07",
+   "game": "mf",
+   "cat": "monetization",
+   "steal": "Price ladder: $1.99 coins, $3.99 Flash Deal, $6.99/$9.99/$19.99 bundles, $9.99 pass",
+   "why": "The US App Store IAP list shows a small set of tiered SKUs plus a Factory Pass. Copy the ladder shape for a fake shop popup.",
+   "forUs": {
+    "A": "Shop: energy S/M/L + 'Spirit Pass' placeholder",
+    "B": "Shop: coins S/M/L + 'Brewer Bundle' (coins + 3 boosters)",
+    "C": "Shop: seed bundle S/M/L"
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/us/app/match-factory/id6449094229",
+    "t": null,
+    "level": null,
+    "label": "App Store IAP list (Dec 2026): Flash Deal $3.99, Pro $6.99, Master $9.99, Factory Pass $9.99, Mega $19.99",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "mf-08",
+   "game": "mf",
+   "cat": "meta",
+   "steal": "Fresh item art packs on a fixed cadence ('London Days', every 2 weeks)",
+   "why": "The v1.82.48 notes (early Dec 2026) promise 'New items... every 2 weeks'. Reskinning item sets is cheap content that keeps boards looking new.",
+   "forUs": {
+    "A": "Element chains reskinned per level (fire = lava rocks in L3)",
+    "B": "Each level gets its own ingredient set (herbs / crystals / mushrooms)",
+    "C": "A new plant family per board"
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/us/app/match-factory/id6449094229",
+    "t": null,
+    "level": null,
+    "label": "App Store 'What's New' v1.82.48: 'NEW PACK: London Days'",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "mf-09",
+   "game": "mf",
+   "cat": "levels",
+   "steal": "Reference capture: 20 early levels in one video to time the tutorial order",
+   "why": "A single long early-game video lets the team note in minutes which level adds each item or blocker; a cheap check of the ramp.",
+   "forUs": {
+    "A": "Watch only to compare pacing",
+    "B": "Primary pacing reference for B's L1-L3",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "level",
+    "url": "https://www.youtube.com/watch?v=N935URExhIM",
+    "t": 0,
+    "level": 1,
+    "label": "full Levels 1-20 (which level adds which blocker: watch, not text-verified)",
+    "verified": "title"
+   }
+  },
+  {
+   "id": "mmn-01",
+   "game": "mmn",
+   "cat": "popups",
+   "steal": "Out-of-energy refill: 5 gems, doubles with each buy, resets daily",
+   "why": "Fandom wiki: 'starts at 5 Gems and doubles with each purchase that day'. Cheap first hit, steep repeat; a daily reset invites return.",
+   "forUs": {
+    "A": "Out-of-energy popup: 'Refill 20 coins' -> 40 -> 80 in one session",
+    "B": "n/a (lives instead), or doubling continue price per level",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "level",
+    "url": "https://merge-mansion.fandom.com/wiki/Energy",
+    "t": null,
+    "level": null,
+    "label": "Merge Mansion Wiki 'Energy': refill price 5 gems, doubles per purchase, daily reset",
+    "verified": "wiki"
+   }
+  },
+  {
+   "id": "mmn-02",
+   "game": "mmn",
+   "cat": "monetization",
+   "steal": "Energy as a merge chain: L1-L5 items give 2/6/16/40/100 energy",
+   "why": "Wiki lists the Energy chain values. Merging energy before you spend it is a puzzle choice, and the item shows energy on the board.",
+   "forUs": {
+    "A": "Add a 'Spark' chain (2/6/16) dropped by orders; tap to refill energy",
+    "B": "n/a",
+    "C": "Rare 'Rain' drop that clears snails"
+   },
+   "ref": {
+    "type": "level",
+    "url": "https://merge-mansion.fandom.com/wiki/Energy",
+    "t": null,
+    "level": null,
+    "label": "Merge Mansion Wiki 'Energy': bubble values L1 2, L2 6, L3 16, L4 40, L5 100",
+    "verified": "wiki"
+   }
+  },
+  {
+   "id": "mmn-03",
+   "game": "mmn",
+   "cat": "ux",
+   "steal": "Energy HUD: cap 100, +1 per 2 min (3h20 full); rewards can exceed the cap",
+   "why": "Wiki numbers. Over-cap rewards never waste a gift, and a visible regen timer explains why play stopped.",
+   "forUs": {
+    "A": "HUD: energy bar 'x/30' with regen countdown; rewards can overfill",
+    "B": "Lives HUD with 'next life in mm:ss'",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "level",
+    "url": "https://merge-mansion.fandom.com/wiki/Energy",
+    "t": null,
+    "level": null,
+    "label": "Merge Mansion Wiki 'Energy': max 100 via recovery, 1 per 2 min, full in 3h20",
+    "verified": "wiki"
+   }
+  },
+  {
+   "id": "mmn-04",
+   "game": "mmn",
+   "cat": "levels",
+   "steal": "Side-board event with its own generators and fixed energy (50)",
+   "why": "AppMagic: a separate board with 'dedicated generators and limited energy (50)'. That is a self-contained level: perfect for a 3-level brief.",
+   "forUs": {
+    "A": "Each of the 3 levels = its own board, springs, and fixed energy budget",
+    "B": "n/a",
+    "C": "Each bed = its own board with a fixed seed budget"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://appmagic.rocks/blog/merge-mansion-reclaiming-top-spot",
+    "t": null,
+    "level": null,
+    "label": "AppMagic (18 Mar 2025): fishing-trip side event, separate board, 50 energy",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "mmn-05",
+   "game": "mmn",
+   "cat": "monetization",
+   "steal": "Weekly Pass at $4.99, half the Season Pass, run alongside it",
+   "why": "AppMagic: the Weekly Pass costs $4.99, half the Season Pass, and runs separately. A cheaper short pass gives a second entry price point.",
+   "forUs": {
+    "A": "Mock 'Spirit Pass' popup shown on chapter complete",
+    "B": "Mock pass popup on level 3 win",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://appmagic.rocks/blog/merge-mansion-reclaiming-top-spot",
+    "t": null,
+    "level": null,
+    "label": "AppMagic text: Weekly Pass $4.99 vs Season Pass",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "mmn-06",
+   "game": "mmn",
+   "cat": "meta",
+   "steal": "Album: earn cards of different rarity in normal play to fill collections",
+   "why": "AppMagic: 'Hidden in Plain Sight' is the first album event; cards come from normal play. Collections reward progress with no new levels.",
+   "forUs": {
+    "A": "Collection page: first time each element tier is made, a card unlocks",
+    "B": "Recipe book: each brewed potion is added to the book",
+    "C": "Herbarium: each plant tier reached is recorded"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://appmagic.rocks/blog/merge-mansion-reclaiming-top-spot",
+    "t": null,
+    "level": null,
+    "label": "AppMagic text: album event, card rarities",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "mmn-07",
+   "game": "mmn",
+   "cat": "levels",
+   "steal": "First area is a tiny front garden with a mystery hook (the statue)",
+   "why": "Walkthrough Part 2 is titled after the front-garden statue: the first area is small and hooks the story on a mystery object.",
+   "forUs": {
+    "A": "Chapter 1 = shrine courtyard; restoring it reveals a sleeping spirit",
+    "B": "n/a",
+    "C": "Bed 1 = small garden plot with a mystery sprout"
+   },
+   "ref": {
+    "type": "level",
+    "url": "https://www.youtube.com/watch?v=Bb01VLvAiXM",
+    "t": 0,
+    "level": 2,
+    "label": "full Walkthrough Part 2: 'Mysterious Statue In Front Garden'",
+    "verified": "title"
+   }
+  },
+  {
+   "id": "mmn-08",
+   "game": "mmn",
+   "cat": "popups",
+   "steal": "'New Area Unlocked' milestone screen between areas",
+   "why": "Creators title videos after it ('NEW Area Unlocked - Flower Garden'), which suggests the unlock moment is a clear, shareable beat.",
+   "forUs": {
+    "A": "Chapter-complete popup -> 'New realm unlocked: Volcano'",
+    "B": "Level-complete -> 'New shelf unlocked'",
+    "C": "'New bed unlocked'"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=9HUH6UpuKrw",
+    "t": 0,
+    "level": null,
+    "label": "t=0 · 'NEW Area Unlocked - Flower Garden' (popup look not text-verified)",
+    "verified": "title"
+   }
+  },
+  {
+   "id": "gh-01",
+   "game": "gh",
+   "cat": "popups",
+   "steal": "Session start: popup queue with engagement first, offers last; first offer about 10 min in",
+   "why": "DoF: daily sessions open with a popup sequence where offers come after engagement popups, and the first offer appears about ten minutes in.",
+   "forUs": {
+    "A": "Menu -> daily-reward popup -> (after L1) offer popup",
+    "B": "Same queue: daily reward first, starter pack only after first win",
+    "C": "Same"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2024/8/19/finding-genre-success-the-case-of-gossip-harbor",
+    "t": null,
+    "level": null,
+    "label": "DoF 'Finding genre success: Gossip Harbor' (19 Aug 2024): session-start popup sequence",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "gh-02",
+   "game": "gh",
+   "cat": "monetization",
+   "steal": "Energy refills start cheap and escalate; an energy offer can come back discounted",
+   "why": "DoF: 'initially cheap energy refills that escalate', and energy offer prices 'may be lowered the next time they appear'.",
+   "forUs": {
+    "A": "Out-of-energy popup: 1st refill 10 coins, then 30, then 90; dismiss -> next show -20%",
+    "B": "Continue price escalates per fail",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2024/8/19/finding-genre-success-the-case-of-gossip-harbor",
+    "t": null,
+    "level": null,
+    "label": "DoF text: escalating energy refills; discount on re-show",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "gh-03",
+   "game": "gh",
+   "cat": "levels",
+   "steal": "Temporary generator: N taps of top-tier items, then it is destroyed",
+   "why": "DoF: the temporary generator 'gets destroyed after a certain number of taps' and lets final items be made. It is a limited power spike.",
+   "forUs": {
+    "A": "L3 mechanic: a 'Volcano' spring with 5 charges that drops tier-3 Fire, then cracks",
+    "B": "Power-up: a 'cauldron' that auto-brews 3 times then breaks",
+    "C": "A 'compost' tile that grows tier-2 plants 3 times"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2024/8/19/finding-genre-success-the-case-of-gossip-harbor",
+    "t": null,
+    "level": null,
+    "label": "DoF text: temporary/shellfish generator",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "gh-04",
+   "game": "gh",
+   "cat": "ux",
+   "steal": "Generous FTUE: lots of energy, easy orders; player level 10 in 2 sessions",
+   "why": "DoF: generous energy and easy early orders get players to level ten within two sessions. Front-load wins before scarcity.",
+   "forUs": {
+    "A": "L1 energy 2x what's needed; orders need tier 2 only",
+    "B": "L1: 3 item types, no blockers, can't lose",
+    "C": "First board can't lose"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2024/8/19/finding-genre-success-the-case-of-gossip-harbor",
+    "t": null,
+    "level": null,
+    "label": "DoF text: 'generous with energy... easy orders in the beginning'",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "gh-05",
+   "game": "gh",
+   "cat": "monetization",
+   "steal": "Battle pass: free + paid tracks; paid tier 1 = 150 energy; extra $7.99 option",
+   "why": "DoF: a traditional free/paid season pass with a big first premium reward (150 energy), later with a second purchase option at $7.99.",
+   "forUs": {
+    "A": "Mock pass popup: free track (coins) / paid track (energy) visual only",
+    "B": "Mock pass popup with boosters",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2024/8/19/finding-genre-success-the-case-of-gossip-harbor",
+    "t": null,
+    "level": null,
+    "label": "DoF text: season battle pass, 150-energy first tier, $7.99 option",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "gh-06",
+   "game": "gh",
+   "cat": "ux",
+   "steal": "Inventory exists but extra slots are very expensive",
+   "why": "DoF: new storage space is 'extremely costly'. Board space stays the core constraint; inventory is a pressure valve sold to spenders.",
+   "forUs": {
+    "A": "2-slot 'spirit pouch' below the board; 3rd slot locked (coins)",
+    "B": "n/a (tray is the constraint)",
+    "C": "1 'seed pocket' slot"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2024/8/19/finding-genre-success-the-case-of-gossip-harbor",
+    "t": null,
+    "level": null,
+    "label": "DoF text: storage space costly",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "gh-07",
+   "game": "gh",
+   "cat": "meta",
+   "steal": "New story episode every Friday + monthly seasonal event (Nutcracker in Dec 2026)",
+   "why": "Store v4.13.0 (Nov 24, 2026) promises an episode every Friday and adds Night of the Nutcracker. A fixed story cadence drives return visits.",
+   "forUs": {
+    "A": "3 levels = 3 story beats; chapter-complete popup shows the next beat",
+    "B": "Each level unlocks one line of a witch's diary",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/us/app/id1623318294",
+    "t": null,
+    "level": null,
+    "label": "App Store What's New v4.13.0 (24 Nov 2026): weekly Friday episode, Night of the Nutcracker",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "gh-08",
+   "game": "gh",
+   "cat": "monetization",
+   "steal": "Bundles themed on one chain (Seafood Bundle, Premium Energy Bundle, $3.99)",
+   "why": "The US IAP list shows chain-themed bundles at one price, so the offer matches the item the player is stuck on.",
+   "forUs": {
+    "A": "Offer popup 'Fire Bundle' when a fire order is blocked",
+    "B": "'Frost-breaker bundle' when frozen jars block",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/us/app/id1623318294",
+    "t": null,
+    "level": null,
+    "label": "App Store IAP list: Seafood Bundle $3.99, Premium Energy Bundle $3.99",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "gh-09",
+   "game": "gh",
+   "cat": "meta",
+   "steal": "Many named events in parallel (Bloomin Season, Lucky Larks, Dough Derby, Goldrush)",
+   "why": "DoF names several events and a monthly seasonal theme. Out of scope for 2 weeks; one event-banner mock shows the frame.",
+   "forUs": {
+    "A": "Event banner button on menu (static)",
+    "B": "Same",
+    "C": "Same"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.deconstructoroffun.com/blog/2024/8/19/finding-genre-success-the-case-of-gossip-harbor",
+    "t": null,
+    "level": null,
+    "label": "DoF text: event names; 'Bloomin Season' monthly seasonal theme",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "gh-10",
+   "game": "gh",
+   "cat": "techart",
+   "steal": "Day-1 capture: order-serve and dish-fly flow in the first session",
+   "why": "Use the first session to study how a served dish leaves the board for the customer card. YouTube text could not be opened, so the visuals are unverified.",
+   "forUs": {
+    "A": "Item flies from board to spirit order bubble, then a coin burst",
+    "B": "Brewed potion flies to the recipe card",
+    "C": "Plant flies to the 'harvest' counter"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=vc9q6n7NmGQ",
+    "t": 300,
+    "level": null,
+    "label": "05:00 · Two customer orders + 'Energy Chest' info",
+    "verified": "watched"
+   },
+   "alsoRef": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=bH08fGDlAnY",
+    "t": 0,
+    "level": null,
+    "label": "t=0 · 'Gossip Harbor: Merge & Story - Day 1 - Gameplay' (visual claim unverified)",
+    "verified": "unverified"
+   }
+  },
+  {
+   "id": "lp-01",
+   "game": "lp",
+   "cat": "levels",
+   "steal": "Board pacing: 9x7 board mostly masked; tiles unlock up to all 63",
+   "why": "Naavik: the FTUE board is 9x7, 'most tiles are masked', and play slowly unlocks all 63. Space is the reward and limits early choices.",
+   "forUs": {
+    "A": "L1 4x4 open of 6x6; merging next to a fogged tile clears it",
+    "B": "L1 shows a small pile; L3 the full pile",
+    "C": "Board grows each 'season': 4x4 -> 5x5 -> 6x6"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=XN0bbYTs5JU",
+    "t": 150,
+    "level": null,
+    "label": "02:30 · Masked board; 'Open Paper Bag (Lvl 4) – double tap to spawn'",
+    "verified": "watched"
+   },
+   "alsoRef": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/deep-dive-love-and-pies-merge2/",
+    "t": null,
+    "level": null,
+    "label": "Naavik 'Love & Pies merge-2' (29 Sep 2022): 9x7 board, masked tiles, 63 total",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "lp-02",
+   "game": "lp",
+   "cat": "levels",
+   "steal": "Generators are built by merging parts from chests (6 generators -> 9 chains)",
+   "why": "Naavik: generators 'start as smaller, mergeable components'. Building a generator is itself a goal and a progression gate.",
+   "forUs": {
+    "A": "L2 unlocks the Water spring by merging 2 'spring shards'",
+    "B": "n/a",
+    "C": "Merging 3 seed pods makes a 'seed bag' generator"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/deep-dive-love-and-pies-merge2/",
+    "t": null,
+    "level": null,
+    "label": "Naavik text: generator components from chests; 6 permanent generators, 9 chains",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "lp-03",
+   "game": "lp",
+   "cat": "monetization",
+   "steal": "Energy: 200 min to refill; 5 ads/day x 15 energy; fair first refill that climbs fast",
+   "why": "Naavik gives the exact numbers. Rewarded ads as a capped daily energy source is the free path next to the steep paid refill.",
+   "forUs": {
+    "A": "Out-of-energy popup: 'Watch ad +15 (5/day)' | 'Refill 20 coins'",
+    "B": "Fail popup: 'Watch ad for +1 slot'",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/deep-dive-love-and-pies-merge2/",
+    "t": null,
+    "level": null,
+    "label": "Naavik text: 200-min regen, 5 ads x 15 energy, refill price rises",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "lp-04",
+   "game": "lp",
+   "cat": "monetization",
+   "steal": "Upsell bubble: some merges float a copy you can buy",
+   "why": "Naavik: bubbles from 'specific merges' let players get 'another instance of the same resource'. This is an in-board offer at the moment of desire.",
+   "forUs": {
+    "A": "After a tier-3+ merge, a bubbled copy appears with a 10s timer; pay gems or let it pop",
+    "B": "n/a",
+    "C": "Rare bubbled seed after a tier-3 bloom"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/deep-dive-love-and-pies-merge2/",
+    "t": null,
+    "level": null,
+    "label": "Naavik text + caption 'in-board upselling for gems or Rewarded Video ad-placements'",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "lp-05",
+   "game": "lp",
+   "cat": "monetization",
+   "steal": "Monthly pass at $5 (Picnic Pass) as the mid-term progression track",
+   "why": "Naavik: $5/month Picnic Pass is the 'recurring, mid-term progression'. A low price gives the best value per dollar.",
+   "forUs": {
+    "A": "Mock pass button on menu",
+    "B": "Same",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/deep-dive-love-and-pies-merge2/",
+    "t": null,
+    "level": null,
+    "label": "Naavik text: Picnic Pass $5/month",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "lp-06",
+   "game": "lp",
+   "cat": "meta",
+   "steal": "Warning: renovation ran out of coin sinks once decor was done",
+   "why": "Naavik: after the last decoration tasks players 'don't have a means to keep spending coins'. Plan the end state of the sink.",
+   "forUs": {
+    "A": "Coins only buy shrine restoration; L3 ends the restoration, so there's no dead currency",
+    "B": "Coins buy boosters, so the sink never runs dry",
+    "C": "Endless mode needs a repeatable coin sink (new seed packs)"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/deep-dive-love-and-pies-merge2/",
+    "t": null,
+    "level": null,
+    "label": "Naavik text: no coin sink after cake shop decoration",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "lp-07",
+   "game": "lp",
+   "cat": "ux",
+   "steal": "FTUE: the first moves open part of the board, so the tutorial is the unlock",
+   "why": "Naavik caption: 'The first moves a player makes slowly open up a part of the board.' Teach merge by making it reveal space.",
+   "forUs": {
+    "A": "Tutorial: merge 2 water -> fog lifts on a row",
+    "B": "Tutorial: first triple removes the top crate layer",
+    "C": "Tutorial: first 3-merge clears a weed tile"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/deep-dive-love-and-pies-merge2/",
+    "t": null,
+    "level": null,
+    "label": "Naavik figure caption on first moves opening the board",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "lp-08",
+   "game": "lp",
+   "cat": "popups",
+   "steal": "Renovation lets you pick or change a decor design",
+   "why": "A walkthrough titled 'Gameplay 34 to 43, Changing a Design' shows decor choice as a recurring beat. A 1-of-3 choice popup is cheap ownership.",
+   "forUs": {
+    "A": "Chapter complete: choose shrine style 1 of 3 (3 sprites)",
+    "B": "Level win: choose shelf colour",
+    "C": "Choose fence style"
+   },
+   "ref": {
+    "type": "level",
+    "url": "https://www.youtube.com/watch?v=WL_KgoEwCnE",
+    "t": 0,
+    "level": 34,
+    "label": "full 'Gameplay 34 to 43, Changing a Design'",
+    "verified": "title"
+   }
+  },
+  {
+   "id": "lp-09",
+   "game": "lp",
+   "cat": "meta",
+   "steal": "Story chapters as 'Days' with café levels inside them",
+   "why": "Video title 'Part 1: Days 1 & 2 & Cafe Levels 1-3' shows a day-based chapter frame with café levels. Story time works as the chapter unit.",
+   "forUs": {
+    "A": "Chapter = 'Day 1-3' of the spirits' festival; each level is 1 day",
+    "B": "Level select as 'Night 1/2/3' at the potion shop",
+    "C": "'Week 1' bed"
+   },
+   "ref": {
+    "type": "level",
+    "url": "https://www.youtube.com/watch?v=tD1dEmi1g3I",
+    "t": 0,
+    "level": 1,
+    "label": "full 'Part 1: Days 1 & 2 & Cafe Levels 1-3'",
+    "verified": "title"
+   }
+  },
+  {
+   "id": "lp-10",
+   "game": "lp",
+   "cat": "meta",
+   "steal": "Side events: Traveling Toyshop, Arcade Quest, biweekly bake-out leaderboard",
+   "why": "Naavik names the events; 'Arcade Quest 1-8' videos show a multi-stage quest event. This shows event framing for the menu.",
+   "forUs": {
+    "A": "n/a (scope)",
+    "B": "n/a (scope)",
+    "C": "Leaderboard of best endless score is cheap with PlayerPrefs"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/deep-dives/deep-dive-love-and-pies-merge2/",
+    "t": null,
+    "level": null,
+    "label": "Naavik text: Sven's Traveling Toyshop, Eve's Arcade Quest; caption 'biweekly bake out'",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "tt-01",
+   "game": "tt",
+   "cat": "ux",
+   "steal": "Power-boost toggle: 2x energy per tap for a chance at higher-tier drops",
+   "why": "Naavik: a toggle makes 'all generators consume twice the energy'; quadruple was tested. It lets rich players speed up with one switch.",
+   "forUs": {
+    "A": "x2 toggle on the HUD: spring costs 2 energy, drops tier 2",
+    "B": "n/a",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/digest/why-travel-town-is-dominating-mobile-merge/",
+    "t": null,
+    "level": null,
+    "label": "Naavik 'Why Travel Town dominates merge' (22 Sep 2024): power boost toggle",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "tt-02",
+   "game": "tt",
+   "cat": "levels",
+   "steal": "Tune so players return to a board with about 20-25% empty space",
+   "why": "Naavik: players come back to '20%-25% empty board space'. Enough room to act right away, not enough to be comfortable.",
+   "forUs": {
+    "A": "Design L2/L3 start boards ~75% filled with low-tier items",
+    "B": "Pile density so the tray fills in about 8 careless taps",
+    "C": "Start the bed ~25% empty"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://naavik.co/digest/why-travel-town-is-dominating-mobile-merge/",
+    "t": null,
+    "level": null,
+    "label": "Naavik text: 20%-25% empty board space on return",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "tt-03",
+   "game": "tt",
+   "cat": "meta",
+   "steal": "Light meta: building has no choices; it only unlocks new generators",
+   "why": "Naavik: the town has 'no customizations' and is 'just a means to unlock new item generators'. Cheapest meta that still drives progress.",
+   "forUs": {
+    "A": "Restore shrine piece -> unlocks next spring",
+    "B": "Shop upgrade -> unlocks next ingredient",
+    "C": "Greenhouse upgrade -> new seed type"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=XhIYM5XOl9Y",
+    "t": 30,
+    "level": null,
+    "label": "00:30 · 'Beach Level 4' upgrade popup: 20/20 coins, Upgrade",
+    "verified": "watched"
+   },
+   "alsoRef": {
+    "type": "article",
+    "url": "https://naavik.co/digest/why-travel-town-is-dominating-mobile-merge/",
+    "t": null,
+    "level": null,
+    "label": "Naavik text: town meta has no customization, unlocks generators",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "tt-04",
+   "game": "tt",
+   "cat": "levels",
+   "steal": "Feature unlocks on player level (Hook A Duck at level 63)",
+   "why": "The video title states Hook A Duck unlocks at player level 63. Gating side modes by XP level keeps the first hour focused.",
+   "forUs": {
+    "A": "Reactions (Steam) unlock in L2, not L1",
+    "B": "Frozen jars unlock in L3",
+    "C": "Snails appear after the first 10 merges"
+   },
+   "ref": {
+    "type": "level",
+    "url": "https://www.youtube.com/watch?v=7-8yJ3ohMCk",
+    "t": 0,
+    "level": 63,
+    "label": "full 'level 63 - Hook A Duck unlocked'",
+    "verified": "title"
+   }
+  },
+  {
+   "id": "tt-05",
+   "game": "tt",
+   "cat": "levels",
+   "steal": "Early wall around player level 9 (Mark's House); many 'how to get level 9' guides",
+   "why": "One playthrough episode is titled 'Mark's House and Level 9', and several guides target reaching level 9. This suggests an early friction point (inference).",
+   "forUs": {
+    "A": "Make L3 the 'wall' level: tight energy, needs reactions",
+    "B": "L3 = wall: frozen + corked + timer",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "level",
+    "url": "https://www.youtube.com/watch?v=ZqJQcKtmg_A",
+    "t": 0,
+    "level": 9,
+    "label": "full 'Mark's House and Level 9 - Gameplay Part 9'",
+    "verified": "title"
+   }
+  },
+  {
+   "id": "tt-06",
+   "game": "tt",
+   "cat": "meta",
+   "steal": "Restore-a-town fantasy: 500+ objects, 55 villagers, storm-hit seaside town",
+   "why": "Store copy sells the meta in one line: a disaster setup plus residents who give orders. Characters give orders a face.",
+   "forUs": {
+    "A": "Spirits = villagers; the storm = elemental imbalance",
+    "B": "Customers = villagers ordering potions",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/hu/app/travel-town/id1521236603",
+    "t": null,
+    "level": null,
+    "label": "App Store (HU) description: 500+ objects, 55 villagers, storm-hit town",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "tt-07",
+   "game": "tt",
+   "cat": "monetization",
+   "steal": "Many numbered dynamic offer SKUs ('Mega amazing offer') instead of a fixed shop",
+   "why": "The IAP list is a series of numbered 'Offer' SKUs (HUF 499-3,490), a sign of server-picked personalised offers. For a prototype, rotate 2 offers.",
+   "forUs": {
+    "A": "Offer popup picks 1 of 2 random packs after L1",
+    "B": "Same",
+    "C": "Same"
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/hu/app/travel-town/id1521236603",
+    "t": null,
+    "level": null,
+    "label": "App Store (HU) IAP list: 'Offer 41', 'Offer 1001'... HUF 499-3,490",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "tt-08",
+   "game": "tt",
+   "cat": "techart",
+   "steal": "Capture an early-game run to copy the generator tap bounce and the merge pop",
+   "why": "Reference capture only: I could not open YouTube text to check what the video shows.",
+   "forUs": {
+    "A": "Spring squash-scale on tap + item arc out",
+    "B": "Ingredient squash on tap",
+    "C": "Seed plop"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=YHKe63AqKI4",
+    "t": 0,
+    "level": null,
+    "label": "t=0 · 'Travel Town Gameplay Walkthrough All Levels' (visual claim unverified)",
+    "verified": "unverified"
+   }
+  },
+  {
+   "id": "t3d-01",
+   "game": "t3d",
+   "cat": "ux",
+   "steal": "7-slot collection bar; level fails the moment it fills without a triple",
+   "why": "Exactly B's tray size; reviewer calls 7 'stingy', so it already creates tension without extra rules.",
+   "forUs": {
+    "A": "n/a",
+    "B": "Keep 7 slots; flash slots 6-7 red as danger state.",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.gamezebo.com/reviews/triple-match-3d-mobile-review-a-subtly-different-take-on-the-match-3-puzzler/",
+    "t": null,
+    "level": null,
+    "label": "Gamezebo review (13 May 2025): 'a bar made up of seven blank spaces'",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "t3d-02",
+   "game": "t3d",
+   "cat": "levels",
+   "steal": "Level = short list of target items to clear + time limit (~3 min)",
+   "why": "Target list makes each level a goal, not just 'clear board'; maps 1:1 to recipe orders.",
+   "forUs": {
+    "A": "Spirit orders = target list.",
+    "B": "Recipe order card = target items; optional timer only on L3.",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://en.wikipedia.org/wiki/Triple_Match_3D",
+    "t": null,
+    "level": null,
+    "label": "Wikipedia: target items within time limit; Gamezebo: 3-minute limit",
+    "verified": "wiki"
+   }
+  },
+  {
+   "id": "t3d-03",
+   "game": "t3d",
+   "cat": "levels",
+   "steal": "Some items hidden under the pile until others are removed",
+   "why": "Free 'layering' with no new rule; teaches dig-to-reveal before any named blocker.",
+   "forUs": {
+    "A": "n/a",
+    "B": "L1 flat; L2 layered stacks reveal lower ingredient on tap.",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://en.wikipedia.org/wiki/Triple_Match_3D",
+    "t": null,
+    "level": null,
+    "label": "Wikipedia: items hidden under the pile until others are removed",
+    "verified": "wiki"
+   }
+  },
+  {
+   "id": "t3d-04",
+   "game": "t3d",
+   "cat": "monetization",
+   "steal": "Split boosters: pre-game (Lightning, Extra Time) vs in-level (Magnet, Undo, Fan, Freeze)",
+   "why": "Pre-game boosters sell before failure; in-level ones rescue mid-run. Two clear shop shelves.",
+   "forUs": {
+    "A": "Undo-one-tap booster for merges.",
+    "B": "Ship 1 in-level booster (Undo = return last tray item).",
+    "C": "Undo last placement as the one booster."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://en.wikipedia.org/wiki/Triple_Match_3D",
+    "t": null,
+    "level": null,
+    "label": "Wikipedia: pre-game and in-level booster lists",
+    "verified": "wiki"
+   }
+  },
+  {
+   "id": "t3d-05",
+   "game": "t3d",
+   "cat": "popups",
+   "steal": "Game Over screen offers a paid continue (coins) to extend the run",
+   "why": "Continue offer at the moment of loss is the highest-intent pop-up; easy to fake with soft currency in a jam build.",
+   "forUs": {
+    "A": "Out of energy -> '+10 energy for 50 coins / quit'.",
+    "B": "Tray full -> 'clear 3 slots for coins / retry'.",
+    "C": "Bed full -> 'water 3 plants for coins / end'."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.gamezebo.com/reviews/triple-match-3d-mobile-review-a-subtly-different-take-on-the-match-3-puzzler/",
+    "t": null,
+    "level": null,
+    "label": "Gamezebo review: run ends with Game Over; can extend with coins",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "t3d-06",
+   "game": "t3d",
+   "cat": "meta",
+   "steal": "Star Chest + Level Chest + Daily Gift reward drip",
+   "why": "Three cheap reward pop-ups give the menu something to show between 3 levels.",
+   "forUs": {
+    "A": "Level Chest after L3.",
+    "B": "Level Chest after L3 (one pop-up).",
+    "C": "Daily Gift = free watering can."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.gamezebo.com/reviews/triple-match-3d-mobile-review-a-subtly-different-take-on-the-match-3-puzzler/",
+    "t": null,
+    "level": null,
+    "label": "Gamezebo review: Star Chest, Level Chest, Daily Gift",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "t3d-07",
+   "game": "t3d",
+   "cat": "levels",
+   "steal": "Watch levels 1-13 back-to-back to copy the intro ramp (item count, timer)",
+   "why": "Real first-session ramp; count items/types per level to size our 3 levels.",
+   "forUs": {
+    "A": "n/a",
+    "B": "Benchmark item-type counts for our L1-L3.",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=B6bwPTgqaEo",
+    "t": 0,
+    "level": 1,
+    "label": "Triple Match 3D - Gameplay Walkthrough Part 1 All Levels 1-13 (Android & iOS)",
+    "verified": "title"
+   }
+  },
+  {
+   "id": "tbu-01",
+   "game": "tbu",
+   "cat": "levels",
+   "steal": "Named blockers on a tray-match core: Ice, Chain, Glue, Tile Maker",
+   "why": "Proven blocker set for tray games; B's frozen herbs and corked jars are Ice and Chain reskins.",
+   "forUs": {
+    "A": "n/a",
+    "B": "Frozen herb = Ice; corked jar = Chain (opens after N brews); Tile Maker = later.",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/us/app/-/id6443449716",
+    "t": null,
+    "level": null,
+    "label": "App Store description: blockers Ice, Chain, Glue, Tile Maker",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "tbu-02",
+   "game": "tbu",
+   "cat": "levels",
+   "steal": "Layering: tiles blocked by tiles on top; 'hidden layers' raise difficulty",
+   "why": "Difficulty comes from stack depth, not new rules - cheapest lever for a 2-week build.",
+   "forUs": {
+    "A": "n/a",
+    "B": "Difficulty knob per level = stack depth (L1:1, L2:2, L3:3 + hidden).",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.gamigion.com/game-analysis-spyke-games-tile-busters/",
+    "t": null,
+    "level": null,
+    "label": "Gamigion analysis (16 Dec 2024): layering + hidden layers",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "tbu-03",
+   "game": "tbu",
+   "cat": "meta",
+   "steal": "Earn hammers per level to add background assets; finished scene swaps setting",
+   "why": "Visible build-up meta with zero extra gameplay; only art + a counter.",
+   "forUs": {
+    "A": "Spirit shrine restored piece per level.",
+    "B": "Apothecary shelf fills one item per level win.",
+    "C": "Garden backdrop gains a fence/lamp per win."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.gamigion.com/game-analysis-spyke-games-tile-busters/",
+    "t": null,
+    "level": null,
+    "label": "Gamigion: hammers after each level add background assets",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "tbu-04",
+   "game": "tbu",
+   "cat": "monetization",
+   "steal": "No interstitials early; ads every other level only from ~L100",
+   "why": "Protects onboarding; for a 3-level jam game implies show no forced ads at all.",
+   "forUs": {
+    "A": "No interstitials; rewarded only.",
+    "B": "No interstitials; rewarded continue only.",
+    "C": "No interstitials; rewarded continue only."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.gamigion.com/game-analysis-spyke-games-tile-busters/",
+    "t": null,
+    "level": 100,
+    "label": "Gamigion: interstitials after every other level after reaching level 100",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "tbu-05",
+   "game": "tbu",
+   "cat": "levels",
+   "steal": "Match-3 obstacles imported wholesale (frog, curtains, bombs, sticky gel)",
+   "why": "Curtain = hidden-until-adjacent-cleared; frog = moving blocker. Shows which match-3 ideas transfer.",
+   "forUs": {
+    "A": "Frog-like wandering blocker = n/a.",
+    "B": "Curtain = covered jar showing '?' until neighbour taken.",
+    "C": "Frog ~ snail (moves, blocks a cell)."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.gamigion.com/game-analysis-spyke-games-tile-busters/",
+    "t": null,
+    "level": null,
+    "label": "Gamigion: obstacles list incl. curtains, frogs, bombs; Frog vs HP Puzzles & Spells caption",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "tbu-06",
+   "game": "tbu",
+   "cat": "meta",
+   "steal": "Tournaments, leagues, car races, time challenges, 5 boosters, themed towns",
+   "why": "Shows full live-ops stack; we copy only the menu slots as 'coming soon' placeholders.",
+   "forUs": {
+    "A": "Menu: 'Events (soon)'.",
+    "B": "Menu: 'Events (soon)'; 1 booster.",
+    "C": "Menu: 'Leaderboard' for endless score."
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/us/app/-/id6443449716",
+    "t": null,
+    "level": null,
+    "label": "App Store feature list",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "tbu-07",
+   "game": "tbu",
+   "cat": "monetization",
+   "steal": "Cheap tiered 'Super Deal' offers $1.99-$4.99 + coin packs",
+   "why": "Many low-price deals rather than one big pack; mock one $1.99 offer pop-up.",
+   "forUs": {
+    "A": "One $1.99 energy deal pop-up (mock).",
+    "B": "One $1.99 'booster bundle' mock.",
+    "C": "One $1.99 'watering can x3' mock."
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/us/app/-/id6443449716",
+    "t": null,
+    "level": null,
+    "label": "App Store IAP list: Super Deal $1.99-$4.99, Mini Coin Pack $1.99",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "tbu-08",
+   "game": "tbu",
+   "cat": "levels",
+   "steal": "Reference an early named level (L20) for blocker density at ~1 hour of play",
+   "why": "Title-verified level video; use to count blockers per board at L20.",
+   "forUs": {
+    "A": "n/a",
+    "B": "Compare our L3 density vs Tile Busters L20.",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=IIMMvaiEkFA",
+    "t": 0,
+    "level": 20,
+    "label": "Tile Busters Level 20 (Kelime Hunkari, 20 Aug 2023)",
+    "verified": "title"
+   }
+  },
+  {
+   "id": "zm-01",
+   "game": "zm",
+   "cat": "meta",
+   "steal": "Decorate a 'zen room' with level rewards; swap background sceneries",
+   "why": "Calm cosmetic meta fits a cozy theme and needs only art swaps.",
+   "forUs": {
+    "A": "Spirit grove decor.",
+    "B": "Witch's shop decor unlocked per level.",
+    "C": "Garden scenery swap per bed."
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/app/id1560124228",
+    "t": null,
+    "level": null,
+    "label": "App Store description: decorate your own zen room; changing background sceneries",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "zm-02",
+   "game": "zm",
+   "cat": "meta",
+   "steal": "Daily puzzle that lets you care for a house plant",
+   "why": "Plant-care retention hook - thematically identical to C's garden.",
+   "forUs": {
+    "A": "n/a",
+    "B": "n/a",
+    "C": "Daily seed: one fixed-queue daily bed; finishing waters a pot plant on menu."
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/app/id1560124228",
+    "t": null,
+    "level": null,
+    "label": "App Store description: daily puzzles care for a house plant",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "zm-03",
+   "game": "zm",
+   "cat": "monetization",
+   "steal": "Piggy Bank ($2.99) + Starter Bundle ($1.99)",
+   "why": "Piggy bank fills from play and is bought to unlock; low-dev offer pop-up.",
+   "forUs": {
+    "A": "Piggy fills with merges.",
+    "B": "Piggy fills with brews.",
+    "C": "Piggy fills with blooms."
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/app/id1560124228",
+    "t": null,
+    "level": null,
+    "label": "App Store IAPs: Starter Bundle $1.99, Piggy Bank $2.99",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "zm-04",
+   "game": "zm",
+   "cat": "techart",
+   "steal": "Collectible tile sets (re-skins) as rewards",
+   "why": "Cosmetic tile skins reuse the same prefab; cheap reward content.",
+   "forUs": {
+    "A": "Element skin set.",
+    "B": "Ingredient skin set (e.g. 'moon' herbs).",
+    "C": "Flower skin set."
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/app/id1560124228",
+    "t": null,
+    "level": null,
+    "label": "App Store: collect rooms, backgrounds and tiles",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "zm-05",
+   "game": "zm",
+   "cat": "levels",
+   "steal": "Copy the first 6-level ramp of a calm tile matcher",
+   "why": "Title-verified intro levels; compare with T3D's to choose B's calmer, untimed pacing.",
+   "forUs": {
+    "A": "n/a",
+    "B": "Benchmark L1-L3 tile counts; no timer.",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=hcaeq1rQNMA",
+    "t": 0,
+    "level": 1,
+    "label": "Zen Match - Levels 1-6 gameplay match 3 tile puzzle design decor casual mobile game walkthrough",
+    "verified": "title"
+   }
+  },
+  {
+   "id": "ttn-01",
+   "game": "ttown",
+   "cat": "levels",
+   "steal": "Place one given object on an empty cell; 3+ adjacent alike merge AT the last-placed cell",
+   "why": "The exact Bloom Bed rule; placed-cell merge lets players steer where the upgrade lands.",
+   "forUs": {
+    "A": "n/a",
+    "B": "n/a",
+    "C": "Core rule; animate the 2 neighbours sliding into the placed cell."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://en.wikipedia.org/wiki/Triple_Town",
+    "t": null,
+    "level": null,
+    "label": "Wikipedia: merge 'at the position of the last tile placed'; Spry Fox help: 3 Bushes become a Tree",
+    "verified": "wiki"
+   }
+  },
+  {
+   "id": "ttn-02",
+   "game": "ttown",
+   "cat": "levels",
+   "steal": "Merging 4+ in one go pays a bonus (coins or an inventory tile)",
+   "why": "Rewards planning bigger clusters; gives C a 'big bloom' moment.",
+   "forUs": {
+    "A": "n/a",
+    "B": "n/a",
+    "C": "4+ merge -> bonus coins + sparkle."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://en.wikipedia.org/wiki/Triple_Town",
+    "t": null,
+    "level": null,
+    "label": "Wikipedia: merging four or more earns coins or a tile for the inventory",
+    "verified": "wiki"
+   }
+  },
+  {
+   "id": "ttn-03",
+   "game": "ttown",
+   "cat": "levels",
+   "steal": "Bears move 1 cell/turn; boxed-in bear -> Tombstone; 3 tombstones -> Church -> Cathedral",
+   "why": "Enemy becomes a resource when trapped; snail->stone should also be mergeable.",
+   "forUs": {
+    "A": "n/a",
+    "B": "n/a",
+    "C": "Trapped snail -> stone; 3 stones -> shrine (bonus)."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://support.spryfox.com/hc/en-us/articles/219104828-How-to-play-Triple-Town",
+    "t": null,
+    "level": null,
+    "label": "Spry Fox Help 'How to play Triple Town': Bears, Tombstones, Churches",
+    "verified": "wiki"
+   }
+  },
+  {
+   "id": "ttn-04",
+   "game": "ttown",
+   "cat": "levels",
+   "steal": "Ninja Bear jumps to ANY empty cell; dies only when no empty cell exists",
+   "why": "Ready-made difficulty tier for bed 3 without new art beyond a variant.",
+   "forUs": {
+    "A": "n/a",
+    "B": "n/a",
+    "C": "Bed 3: 'flying beetle' jumps anywhere."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://support.spryfox.com/hc/en-us/articles/219104828-How-to-play-Triple-Town",
+    "t": null,
+    "level": null,
+    "label": "Spry Fox Help: Ninja Bear moves by jumping to any empty square",
+    "verified": "wiki"
+   }
+  },
+  {
+   "id": "ttn-05",
+   "game": "ttown",
+   "cat": "ux",
+   "steal": "Storehouse: tap to stash/swap current piece; stored piece never matches",
+   "why": "Store slot rules spelled out; prevents ambiguous merges with the store cell.",
+   "forUs": {
+    "A": "n/a",
+    "B": "n/a",
+    "C": "Store slot outside bed; swap on tap; never merges."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://support.spryfox.com/hc/en-us/articles/219104828-How-to-play-Triple-Town",
+    "t": null,
+    "level": null,
+    "label": "Spry Fox Help: Storehouse",
+    "verified": "wiki"
+   }
+  },
+  {
+   "id": "ttn-06",
+   "game": "ttown",
+   "cat": "ux",
+   "steal": "Crystal wildcard becomes whatever completes a match, else turns into a Rock",
+   "why": "Defines the dud case for a wildcard; watering can needs the same fallback.",
+   "forUs": {
+    "A": "Wild element: becomes best reaction, else ash.",
+    "B": "n/a",
+    "C": "Watering can: completes best match, else becomes weed (blocker)."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://support.spryfox.com/hc/en-us/articles/219104828-How-to-play-Triple-Town",
+    "t": null,
+    "level": null,
+    "label": "Spry Fox Help: Crystal is a wildcard ... or a Rock",
+    "verified": "wiki"
+   }
+  },
+  {
+   "id": "ttn-07",
+   "game": "ttown",
+   "cat": "monetization",
+   "steal": "Limited turns recharge when low; one-time 'Unlimited Turns' $3.99",
+   "why": "Energy gate with a single premium unlock - mirrors A's energy lose state.",
+   "forUs": {
+    "A": "Energy refills over time; one-time 'Unlimited springs' mock.",
+    "B": "n/a",
+    "C": "n/a (endless; no turn gate)."
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/us/app/triple-town/id490532168",
+    "t": null,
+    "level": null,
+    "label": "App Store IAP: Unlimited Turns for TripleTown $3.99; Spry Fox help: turns recharge",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "ttn-08",
+   "game": "ttown",
+   "cat": "levels",
+   "steal": "Players corral bears in a 3x3 corner pen; last bear placed sets church position",
+   "why": "Shows emergent strategy; a tooltip 'box snails in a corner' teaches it in L2.",
+   "forUs": {
+    "A": "n/a",
+    "B": "n/a",
+    "C": "Bed 2 tip: build a pen; stones form where last snail was trapped."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.pocketgamer.com/walkthroughs/tips-and-tricks-for-beating-the-bears-in-triple-town",
+    "t": null,
+    "level": null,
+    "label": "Pocket Gamer tips (26 Jan 2012): 3x3 bear keep",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "ttn-09",
+   "game": "ttown",
+   "cat": "popups",
+   "steal": "End-of-game coins scale with turns lasted + points; shop sells Bots/Crystals/Undo",
+   "why": "Game-over pop-up = score + coin payout, then shop; C's endless loss screen template.",
+   "forUs": {
+    "A": "n/a",
+    "B": "n/a",
+    "C": "Game over: score, best, coins earned, 'buy watering can'."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://support.spryfox.com/hc/en-us/articles/219104828-How-to-play-Triple-Town",
+    "t": null,
+    "level": null,
+    "label": "Spry Fox Help: Coins from finished games; In-Game Store items",
+    "verified": "wiki"
+   }
+  },
+  {
+   "id": "g48-01",
+   "game": "g2048",
+   "cat": "levels",
+   "steal": "Spawn odds: 90% low tier, 10% next tier (Math.random() < 0.9 ? 2 : 4)",
+   "why": "Simple tunable spawn table; use for C's seed queue weights.",
+   "forUs": {
+    "A": "Spring output 90% tier1 / 10% tier2.",
+    "B": "n/a",
+    "C": "Queue: 90% seed, 10% sprout."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://github.com/gabrielecirulli/2048/blob/master/js/game_manager.js",
+    "t": null,
+    "level": null,
+    "label": "game_manager.js addRandomTile",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "g48-02",
+   "game": "g2048",
+   "cat": "techart",
+   "steal": "A merged tile can't merge again in the same move (mergedFrom flag)",
+   "why": "Prevents runaway cascades in one frame; for C resolve chain merges step by step with a beat each.",
+   "forUs": {
+    "A": "Resolve one reaction per tap.",
+    "B": "n/a",
+    "C": "Chain merge: one tier per 0.25s beat."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://github.com/gabrielecirulli/2048/blob/master/js/game_manager.js",
+    "t": null,
+    "level": null,
+    "label": "game_manager.js: if (next && next.value === tile.value && !next.mergedFrom)",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "g48-03",
+   "game": "g2048",
+   "cat": "popups",
+   "steal": "Win pop-up at 2048 with Keep Playing (keepPlaying flag)",
+   "why": "Endless game still gets a 'win' moment; satisfies brief's win state in endless C.",
+   "forUs": {
+    "A": "n/a",
+    "B": "n/a",
+    "C": "Reach Golden Lotus = 'You win! Keep growing?'"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://github.com/gabrielecirulli/2048/blob/master/js/game_manager.js",
+    "t": null,
+    "level": null,
+    "label": "game_manager.js: won / keepPlaying logic",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "g48-04",
+   "game": "g2048",
+   "cat": "ux",
+   "steal": "Game over only when no empty cell AND no adjacent equal pair",
+   "why": "Clear, testable lose check for a square grid.",
+   "forUs": {
+    "A": "n/a",
+    "B": "n/a",
+    "C": "Lose when bed full and no merge possible with queue/store."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://github.com/gabrielecirulli/2048/blob/master/js/game_manager.js",
+    "t": null,
+    "level": null,
+    "label": "game_manager.js movesAvailable(): cellsAvailable() || tileMatchesAvailable()",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "g48-05",
+   "game": "g2048",
+   "cat": "ux",
+   "steal": "Score += value of each newly merged tile",
+   "why": "Score maps to progress tier; easy to read.",
+   "forUs": {
+    "A": "Score = tier value of reaction.",
+    "B": "n/a",
+    "C": "Score = plant tier value per bloom."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://en.wikipedia.org/wiki/2048_(video_game)",
+    "t": null,
+    "level": null,
+    "label": "Wikipedia: score rises by value of each newly merged tile",
+    "verified": "wiki"
+   }
+  },
+  {
+   "id": "g48-06",
+   "game": "g2048",
+   "cat": "meta",
+   "steal": "MIT-licensed source: read it as a reference implementation",
+   "why": "Legal to study; clone ethics: Cirulli ok with clones that add 'new, creative modifications'.",
+   "forUs": {
+    "A": "Reference grid code.",
+    "B": "Reference grid code.",
+    "C": "Reference grid/merge code."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://github.com/gabrielecirulli/2048",
+    "t": null,
+    "level": null,
+    "label": "GitHub repo (MIT license per Wikipedia)",
+    "verified": "wiki"
+   }
+  },
+  {
+   "id": "la2-01",
+   "game": "la2",
+   "cat": "ux",
+   "steal": "Hint reveals an item you CAN make from what you own, not how",
+   "why": "Keeps discovery joy; tells player a reaction exists.",
+   "forUs": {
+    "A": "Hint: 'Something new can be made from Water' + silhouette.",
+    "B": "n/a",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://help.littlealchemy2.com/hints/using-hints",
+    "t": null,
+    "level": null,
+    "label": "LA2 Help Center: Using Hints",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "la2-02",
+   "game": "la2",
+   "cat": "monetization",
+   "steal": "Hints cost 1 Research Point; packs of 2/8/16 at EUR 0.99/2.99/5.99",
+   "why": "Hint currency is a clean small IAP for a discovery game.",
+   "forUs": {
+    "A": "Hint costs 1 'scroll'; mock 3-pack.",
+    "B": "n/a",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/lt/app/id1214190989?l=en-gb",
+    "t": null,
+    "level": null,
+    "label": "App Store IAPs: Bundle of 2/8/16 Research Points",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "la2-03",
+   "game": "la2",
+   "cat": "monetization",
+   "steal": "Ad-watched hints with regenerating charges",
+   "why": "Rewarded ad for hints; Gamezebo (2017) cites 3 hints then 5h wait - may be outdated.",
+   "forUs": {
+    "A": "Rewarded ad = free hint, 3/day.",
+    "B": "n/a",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://help.littlealchemy2.com/hints/using-hints",
+    "t": null,
+    "level": null,
+    "label": "LA2 Help Center: watch a video, charge regenerates",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "la2-04",
+   "game": "la2",
+   "cat": "ux",
+   "steal": "Encyclopedia with item descriptions + a 'hints' category listing open hints",
+   "why": "Codex screen doubles as progress tracker and reaction log.",
+   "forUs": {
+    "A": "Codex of found reactions (Steam, Mud...) with blurbs.",
+    "B": "n/a",
+    "C": "Plant almanac for tiers."
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/lt/app/id1214190989?l=en-gb",
+    "t": null,
+    "level": null,
+    "label": "App Store: in-game encyclopedia with item descriptions; Help: hints category",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "la2-05",
+   "game": "la2",
+   "cat": "levels",
+   "steal": "'Final' items vanish from the workspace when created",
+   "why": "Signals a dead end; A can show a terminal element with a seal icon.",
+   "forUs": {
+    "A": "Terminal elements (e.g. Steam max) get a seal and auto-deliver.",
+    "B": "n/a",
+    "C": "Top plant auto-harvests for points."
+   },
+   "ref": {
+    "type": "article",
+    "url": "https://www.gamezebo.com/walkthroughs/little-alchemy-2-tips-cheats-and-strategies-spoiler-free/",
+    "t": null,
+    "level": null,
+    "label": "Gamezebo tips (15 Sep 2017): final items disappear",
+    "verified": "article"
+   }
+  },
+  {
+   "id": "la2-06",
+   "game": "la2",
+   "cat": "monetization",
+   "steal": "Paid content pack 'Myths and Monsters' (EUR 2.99)",
+   "why": "New recipes as DLC; A could gate a 5th element chain.",
+   "forUs": {
+    "A": "Mock 'Storm pack' with extra reactions.",
+    "B": "n/a",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/lt/app/id1214190989?l=en-gb",
+    "t": null,
+    "level": null,
+    "label": "App Store IAP: Myths and Monsters",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "la2-07",
+   "game": "la2",
+   "cat": "ux",
+   "steal": "'Official hints' step-by-step chain for one target item",
+   "why": "Shows a recipe path tutorial; model for A's first reaction tutorial.",
+   "forUs": {
+    "A": "Tutorial: guided path to first reaction (Water+Fire).",
+    "B": "n/a",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=De-hzD5FMUo",
+    "t": 0,
+    "level": null,
+    "label": "How to make LIFE in Little Alchemy 2 - Official Hints - step by step walkthrough guide",
+    "verified": "title"
+   }
+  },
+  {
+   "id": "cc-01",
+   "game": "cc",
+   "cat": "levels",
+   "steal": "Tap groups of 3+ matching bottles; bigger groups earn more money",
+   "why": "Group size reward is a cheap depth layer.",
+   "forUs": {
+    "A": "Bigger merge chains = more spirit points.",
+    "B": "4-in-tray bonus brew.",
+    "C": "4+ bloom bonus."
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/us/app/id1456291876",
+    "t": null,
+    "level": null,
+    "label": "App Store: select groups of 3 or more; larger groups earn more",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "cc-02",
+   "game": "cc",
+   "cat": "levels",
+   "steal": "Rows creep upward; game ends if any touch the top; ADD ROW button",
+   "why": "Pressure clock without timer; player-triggered row = risk/reward.",
+   "forUs": {
+    "A": "n/a",
+    "B": "n/a",
+    "C": "Optional: weeds creep in each N turns."
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/us/app/id1456291876",
+    "t": null,
+    "level": null,
+    "label": "App Store: milk bottles move toward the top; ADD ROW",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "cc-03",
+   "game": "cc",
+   "cat": "meta",
+   "steal": "Fill a money meter to advance to the next level",
+   "why": "Single progress bar = win condition; very readable.",
+   "forUs": {
+    "A": "Spirit satisfaction meter.",
+    "B": "Order meter = recipe progress.",
+    "C": "Bed meter to unlock bed 2/3."
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/us/app/id1456291876",
+    "t": null,
+    "level": null,
+    "label": "App Store: fill up the money meter to continue",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "cc-04",
+   "game": "cc",
+   "cat": "meta",
+   "steal": "Earnings convert to KinzCash in the parent world",
+   "why": "Mini-game feeding a hub economy - n/a for jam scope.",
+   "forUs": {
+    "A": "n/a",
+    "B": "n/a",
+    "C": "n/a"
+   },
+   "ref": {
+    "type": "store",
+    "url": "https://apps.apple.com/us/app/id1456291876",
+    "t": null,
+    "level": null,
+    "label": "App Store: earn KinzCash, send to Webkinz World",
+    "verified": "store"
+   }
+  },
+  {
+   "id": "rm-v01",
+   "game": "rm",
+   "cat": "techart",
+   "steal": "Big logo-banner win moment (trumpets, pennants, fireworks) over the dimmed board",
+   "why": "Seen in RM: the win beat is a branded full-screen celebration, not a small popup; cheap to build, strong payoff.",
+   "forUs": {
+    "A": "Elemental burst + 'Elementals!' banner on order done",
+    "B": "Cauldron-pop banner when the recipe completes",
+    "C": "Garden bloom banner with petals on level clear"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=ll5AwYWavi4",
+    "t": 60,
+    "level": null,
+    "label": "01:00 · 'ROYAL MATCH!' win banner with trumpets & fireworks",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "rm-v02",
+   "game": "rm",
+   "cat": "meta",
+   "steal": "Area task popup: progress bar (3/6) + one task with a star cost 'Build' button",
+   "why": "RM shows one task at a time with a fixed star price; the player always knows the next spend.",
+   "forUs": {
+    "A": "One spirit-order task card with cost",
+    "B": "One shop-upgrade task per area",
+    "C": "One garden-bed task with a star cost"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=ll5AwYWavi4",
+    "t": 420,
+    "level": null,
+    "label": "07:00 · 'Castle' task popup: Area Progress 3/6, 'Plant the bushes'",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "rm-v03",
+   "game": "rm",
+   "cat": "popups",
+   "steal": "Full-width 'Out of Moves!' ribbon before the continue offer",
+   "why": "A clear fail beat before the offer gives the player a second to register the near-miss (L175).",
+   "forUs": {
+    "A": "'Out of energy' ribbon before refill",
+    "B": "'Tray full!' ribbon before +slot offer",
+    "C": "'Out of moves!' ribbon before +moves offer"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=LVUOuNBBoro",
+    "t": 129,
+    "level": 175,
+    "label": "02:09 · Full-width 'Out of Moves!' banner across the board",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "rm-v04",
+   "game": "rm",
+   "cat": "ux",
+   "steal": "Booster slots shown padlocked from L1, unlocked one by one with a gift badge",
+   "why": "Locked slots tease future tools; each unlock is a small reward moment instead of a menu.",
+   "forUs": {
+    "A": "Lock reaction tools until intro level",
+    "B": "Show 3 locked tray boosters early",
+    "C": "Lock garden tools, unlock with a badge"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=ll5AwYWavi4",
+    "t": 700,
+    "level": null,
+    "label": "11:40 · New booster unlocked (gift badge), Moves 31, box column",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "rk-v01",
+   "game": "rk",
+   "cat": "ux",
+   "steal": "Post-win reward screen also teases the next feature ('Magic Pots – Unlocks at Level 32')",
+   "why": "RK uses the reward beat to show a locked feature and its level, setting a goal for the next session.",
+   "forUs": {
+    "A": "Tease next element at level N",
+    "B": "Tease next recipe book page",
+    "C": "Tease next garden zone"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=BLVR4PJlaFs",
+    "t": 560,
+    "level": null,
+    "label": "09:20 · 'Perfect!' +100 potion; 'Magic Pots – Unlocks at Level 32!'",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "rk-v02",
+   "game": "rk",
+   "cat": "levels",
+   "steal": "Big area blocker (hedge) covering half the board as the level goal",
+   "why": "One readable goal (clear the hedge) changes the board shape and pacing without new rules.",
+   "forUs": {
+    "A": "Fog cover cleared by reactions",
+    "B": "Crate wall over the shelf",
+    "C": "Weed patch covering beds"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=BLVR4PJlaFs",
+    "t": 700,
+    "level": null,
+    "label": "11:40 · Hedge blocker covering top of board; Goals bushes 15",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "ccs-v01",
+   "game": "ccs",
+   "cat": "popups",
+   "steal": "Pre-level popup: one-line goal + 'Select boosters' with owned counts + locked slot",
+   "why": "Goal text and booster pick on one card before Play (L38); boosters shown with counts, a locked one teases more.",
+   "forUs": {
+    "A": "Order card + pick 1 start boost",
+    "B": "Recipe card + pick tray booster",
+    "C": "Bed goal + pick 1 garden tool"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=QBYydx2enhQ",
+    "t": 503,
+    "level": 38,
+    "label": "08:23 · L38 goal intro + 'Select boosters' (2 owned, 1 locked), Play!",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "ccs-v02",
+   "game": "ccs",
+   "cat": "popups",
+   "steal": "'You passed on your first try!' praise screen",
+   "why": "CCS rewards first-try wins with an extra praise beat; costs nothing, adds feel-good.",
+   "forUs": {
+    "A": "First-try spirit praise",
+    "B": "First-try brew praise",
+    "C": "First-try bloom praise"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=QBYydx2enhQ",
+    "t": 258,
+    "level": null,
+    "label": "04:18 · 'Awesome! Wow... you passed on your first try!' crown",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "ccss-v01",
+   "game": "ccss",
+   "cat": "meta",
+   "steal": "'1st Attempt' banner: win on first try for a golden pin",
+   "why": "Gives a reason to care about each attempt, not only the win; shown at level start in Soda.",
+   "forUs": {
+    "A": "First-try spirit badge",
+    "B": "Golden cork for first-try recipe",
+    "C": "Golden flower pin for first try"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=6srLzjE98s0",
+    "t": 110,
+    "level": null,
+    "label": "01:50 · Banner '1st Attempt! Win on your first try to get a golden pin'",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "tb-v01",
+   "game": "tb",
+   "cat": "techart",
+   "steal": "Rocket specials fire as long light beams across the whole board",
+   "why": "TB shows power as long screen-crossing beams; very readable even on a small phone.",
+   "forUs": {
+    "A": "Element beams across board",
+    "B": "Potion streak across shelf",
+    "C": "Vine whip across garden rows"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=vSU-1j2MrAE",
+    "t": 80,
+    "level": null,
+    "label": "01:20 · Rocket light beams sweep board; goal ticked, 9 moves",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "tb-v02",
+   "game": "tb",
+   "cat": "ux",
+   "steal": "Home screen = one big 'Level N' button + lives timer + coins",
+   "why": "TB home has one obvious action; lives timer shows when you can play again.",
+   "forUs": {
+    "A": "One 'Play' + energy timer",
+    "B": "One 'Brew' + lives timer",
+    "C": "One 'Plant' + lives timer"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=vSU-1j2MrAE",
+    "t": 600,
+    "level": 6,
+    "label": "10:00 · Home: 'Level 6' button, lives timer 17:41, coins 210",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "bf-v01",
+   "game": "bf",
+   "cat": "meta",
+   "steal": "Map with a single 'Play Level 5!' CTA and energy 10/10 in top bar",
+   "why": "BF ties level play to a visible energy bar on the map; one button to continue.",
+   "forUs": {
+    "A": "Energy 10/10 on map",
+    "B": "Lives on recipe map",
+    "C": "Energy on garden map"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=B_NXEBrqlCw",
+    "t": 200,
+    "level": 5,
+    "label": "03:20 · Map: 'Play Level 5!', energy 10/10",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "gs-v01",
+   "game": "gs",
+   "cat": "ux",
+   "steal": "Pin-pull mini-puzzle as onboarding/ad-hook content (coins flow into pot)",
+   "why": "GS mixes a pin-pull puzzle with the match-3 FTUE, matching its ads.",
+   "forUs": {
+    "A": "Pin-pull to route an element",
+    "B": "Pin-pull to pour potion",
+    "C": "Pin-pull to water a bed"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=LDbYh3UU3ro",
+    "t": 30,
+    "level": null,
+    "label": "00:30 · Pin-pull mini-puzzle in loading/intro (+10 coins)",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "hs-v01",
+   "game": "hs",
+   "cat": "ux",
+   "steal": "Loading screen teaches a special recipe (4 in a line -> special)",
+   "why": "Uses dead loading time to teach one rule visually, no text needed.",
+   "forUs": {
+    "A": "Show a merge rule on load",
+    "B": "Show a recipe on load",
+    "C": "Show a merge-3 rule on load"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=JzHUcEafEHs",
+    "t": 248,
+    "level": null,
+    "label": "04:08 · Loading screen tip: 4-in-a-line makes a special",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "hs-v02",
+   "game": "hs",
+   "cat": "levels",
+   "steal": "Tutorial bubble on first special: 'Now double-tap it to activate it!'",
+   "why": "HS L4 teaches activation with the mascot pointing at the piece itself.",
+   "forUs": {
+    "A": "Mascot points at first reaction",
+    "B": "Mascot points at first special",
+    "C": "Mascot points at first bloom"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=JzHUcEafEHs",
+    "t": 560,
+    "level": 4,
+    "label": "09:20 · Level 4 tutorial: 'Now double-tap it to activate it!'",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "mf-v01",
+   "game": "mf",
+   "cat": "levels",
+   "steal": "First booster taught in L3 with one-line tooltip + hand",
+   "why": "MF teaches Vacuum in L3 with one sentence and a hand, then the level continues.",
+   "forUs": {
+    "A": "Teach first tool in level 3",
+    "B": "Teach first booster in level 3",
+    "C": "Teach first garden tool in level 3"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=Ey55f64ttRA",
+    "t": 40,
+    "level": 3,
+    "label": "00:40 · Level 3 tutorial: 'Vacuum collects up to 3 goal items'",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "mmn-v01",
+   "game": "mmn",
+   "cat": "monetization",
+   "steal": "Shop with timed 'Daily Deals' + 'Flash Sale' items priced in coins or gems, 5 left",
+   "why": "Two refresh timers and stock limits make the shop worth checking every session.",
+   "forUs": {
+    "A": "Daily element deals",
+    "B": "Daily ingredient flash sale",
+    "C": "Daily seed/tool deals"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=OkcahnHOGzM",
+    "t": 920,
+    "level": null,
+    "label": "15:20 · Shop: Daily Deals + Flash Sale (gem & coin prices)",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "mmn-v02",
+   "game": "mmn",
+   "cat": "ux",
+   "steal": "Bottom-sheet item info: name + level + 'WAIT or MERGE' next step",
+   "why": "Every tapped item explains its next step in one line; reduces confusion in merge chains.",
+   "forUs": {
+    "A": "Info bar for each element",
+    "B": "Info bar for each ingredient",
+    "C": "Info bar for each plant stage"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=OkcahnHOGzM",
+    "t": 150,
+    "level": null,
+    "label": "02:30 · Info bar 'Tool Barrel Level 4 – WAIT or MERGE', energy 90",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "gh-v01",
+   "game": "gh",
+   "cat": "monetization",
+   "steal": "Event icon with day timer + 'Starter Bundle' icon on the meta screen",
+   "why": "Offer and event icons sit on the main scene with timers; always visible, not popups.",
+   "forUs": {
+    "A": "Event + starter icon on hub",
+    "B": "Event + starter icon in shop",
+    "C": "Event + starter icon in garden"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=vc9q6n7NmGQ",
+    "t": 640,
+    "level": null,
+    "label": "10:40 · Café meta: event timer 9d 7h, 'Starter Bundle' icon",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "lp-v01",
+   "game": "lp",
+   "cat": "meta",
+   "steal": "Story opens with a mystery (mom missing, cafe wrecked) in chat bubbles",
+   "why": "LP hooks the meta with a mystery in under 10 lines of dialogue before the first merge.",
+   "forUs": {
+    "A": "Missing spirit mystery",
+    "B": "Missing grandma's recipe book",
+    "C": "Mystery seeds in the old garden"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=XN0bbYTs5JU",
+    "t": 30,
+    "level": null,
+    "label": "00:30 · Story open: 'Mom's missing, and the family cafe is wrecked'",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "tt-v01",
+   "game": "tt",
+   "cat": "meta",
+   "steal": "Fogged map areas labelled 'Area unlocks at level 3/7'",
+   "why": "Shows future areas with exact player level; a clear long-term goal from minute one.",
+   "forUs": {
+    "A": "Fog areas by player level",
+    "B": "Locked shop rooms by level",
+    "C": "Locked garden plots by level"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=XhIYM5XOl9Y",
+    "t": 5,
+    "level": null,
+    "label": "00:05 · Fogged map: 'Area unlocks at level 3 / level 7'",
+    "verified": "watched"
+   }
+  },
+  {
+   "id": "tt-v02",
+   "game": "tt",
+   "cat": "popups",
+   "steal": "'Having fun? Rate the game' prompt after early progress (lvl 11)",
+   "why": "TT asks for a rating after a run of successes, when mood is high.",
+   "forUs": {
+    "A": "Ask rating after 3 orders",
+    "B": "Ask rating after 3 recipes",
+    "C": "Ask rating after 3 beds"
+   },
+   "ref": {
+    "type": "video",
+    "url": "https://www.youtube.com/watch?v=XhIYM5XOl9Y",
+    "t": 550,
+    "level": null,
+    "label": "09:10 · 'Rate the game!' 1–5 star prompt",
+    "verified": "watched"
+   }
+  }
+ ]
 }

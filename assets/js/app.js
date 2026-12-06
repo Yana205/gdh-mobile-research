@@ -47,18 +47,21 @@ function vidLinks(list) {
 }
 function mediaBlock(g) {
   const gl = g.glance || {};
-  if (gl.gif && safeUrl(gl.gif)) return h('figure', { class: 'media', style: 'margin:0' }, h('img', { src: gl.gif, alt: `${g.tab} gameplay loop`, loading: 'lazy', decoding: 'async' }));
+  if (gl.gif && safeUrl(gl.gif)) return h('figure', { class: 'media', style: 'margin:0' }, h('img', { src: gl.gif, alt: `${g.tab} gameplay loop`, loading: 'lazy', decoding: 'async', onerror: e => { const f = e.target.closest('.media'); f.classList.add('ph'); f.replaceChildren('gameplay clip unavailable'); } }));
   const v = vidList(g).find(x => ytId(x.u));
   if (v) { const id = ytId(v.u); return h('a', { class: 'media', href: v.u, target: '_blank', rel: 'noopener', 'aria-label': `Watch ${g.tab}: ${v.t} on YouTube` },
-    h('img', { src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: '', loading: 'lazy', decoding: 'async' }), h('span', { class: 'play' }, h('span', null, '▶')), h('span', { class: 'lab' }, v.t)); }
+    h('img', { src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: '', loading: 'lazy', decoding: 'async', onerror: e => { e.target.remove(); } }), h('span', { class: 'play' }, h('span', null, '▶')), h('span', { class: 'lab' }, v.t)); }
   return h('div', { class: 'media ph' }, 'gameplay clip coming soon');
 }
 function shotStrip(g) {
   const shots = (g.glance?.shots || []).map(safeUrl).filter(Boolean);
   const strip = h('div', { class: 'shots', role: 'list', 'aria-label': `${g.tab} screenshots` });
-  if (!shots.length) for (let i = 0; i < 3; i++) strip.append(h('div', { class: 'shot ph', role: 'listitem' }, 'screenshot coming soon'));
-  else shots.forEach((s, i) => strip.append(h('button', { class: 'shot', type: 'button', role: 'listitem', 'aria-label': `Enlarge screenshot ${i + 1} of ${g.tab}`, onclick: () => showShot(s, `${g.tab} screenshot ${i + 1}`) },
-    h('img', { src: s, alt: `${g.tab} screenshot ${i + 1}`, loading: 'lazy', decoding: 'async' }))));
+  const placeholders = () => { for (let i = 0; i < 3; i++) strip.append(h('div', { class: 'shot ph', role: 'listitem' }, 'screenshot coming soon')); };
+  if (!shots.length) placeholders();
+  // a broken screenshot URL hides its frame; if every one fails, the placeholders come back
+  const broken = btn => { btn.remove(); if (!strip.querySelector('.shot')) placeholders(); };
+  shots.forEach((s, i) => { const btn = h('button', { class: 'shot', type: 'button', role: 'listitem', 'aria-label': `Enlarge screenshot ${i + 1} of ${g.tab}`, onclick: () => showShot(s, `${g.tab} screenshot ${i + 1}`) });
+    btn.append(h('img', { src: s, alt: `${g.tab} screenshot ${i + 1}`, loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer', onerror: () => broken(btn) })); strip.append(btn); });
   return strip;
 }
 function storeButtons(g) {
@@ -84,8 +87,8 @@ function glanceView(g, grp) {
     box.append(shotStrip(g));
   }
   box.append(mediaBlock(g));
-  const vids = vidList(g); if (vids.length) box.append(h('div', null, h('p', { class: 'subh' }, g.concept ? 'Inspired by' : 'Watch it played'), vidLinks(vids)));
-  box.append(h('button', { class: 'xbtn', type: 'button', 'aria-expanded': 'false', onclick: () => go(g.key) }, 'Open X-ray ▸'));
+  const vids = vidList(g); if (vids.length) box.append(h('div', null, h('p', { class: 'subh' }, g.vidsLabel || (g.concept ? 'Inspired by' : 'Watch it played')), vidLinks(vids)));
+  box.append(h('button', { class: 'xbtn', type: 'button', 'aria-expanded': 'false', onclick: () => go(g.key) }, g.playable ? 'Play + X-ray ▸' : 'Open X-ray ▸'));
   return box;
 }
 function card(g, grp) {
@@ -94,9 +97,11 @@ function card(g, grp) {
     h('div', { class: 'ghead' },
       h('div', { class: 'tt' },
         h('h3', { id: 't-' + g.key, tabindex: '-1' }, g.tab),
-        h('div', { class: 'meta' }, g.concept ? 'GameDevelopHer concept' : meta),
+        h('div', { class: 'meta' }, g.concept ? (g.key === 'ours' ? 'GameDevelopHer · our 2-week game' : 'GameDevelopHer concept') : meta),
         h('span', { class: 'genre' }, genreOf(g, grp)),
-        g.concept ? h('span', { class: 'badge-concept' }, 'Original idea · not a market game') : null)),
+        g.new ? h('span', { class: 'badge-new' }, 'New') : null,
+        g.playable ? h('span', { class: 'badge-play' }, 'Playable prototype') : null,
+        g.concept ? h('span', { class: 'badge-concept' }, g.key === 'ours' ? 'Our own game · not a market game' : 'Original idea · not a market game') : null)),
     glanceView(g, grp));
   return c;
 }
@@ -108,13 +113,13 @@ function tabBody(id, g) {
   const d = g.details || {};
   if (id === 'flow') {
     if (d.flow?.length) return h('ol', { class: 'flow' }, d.flow.map(s => h('li', null, s)));
-    const tour = (g.tour || []).map(t => t[2]).filter(Boolean);
+    const tour = (g._tour || g.tour || []).map(t => t[2]).filter(Boolean);
     return h('div', null, todo('Core loop write-up coming soon. Meanwhile, these are the walk-through steps of the X-ray above:'), tour.length ? h('ol', { class: 'flow' }, tour.map(s => h('li', null, s))) : null);
   }
   if (id === 'rules') {
     if (d.rules?.length) return h('ul', null, d.rules.map(s => h('li', null, s)));
     return h('div', null, todo('Rules write-up coming soon. What the X-ray models, input by input:'),
-      h('ul', null, (g.rows || []).map(r => h('li', null, h('b', null, r.input + (r.ctx ? ` (${r.ctx})` : '') + ': '), r.branches.map(b => b.action).join(' · ')))));
+      h('ul', null, (g._rows || g.rows || []).map(r => h('li', null, h('b', null, r.input + (r.ctx ? ` (${r.ctx})` : '') + ': '), r.branches.map(b => b.action).join(' · ')))));
   }
   if (id === 'screens') return d.screens?.length ? h('div', { class: 'screens' }, d.screens.map(s => h('div', null, h('b', null, s.name), s.desc))) : todo();
   if (id === 'money') {
@@ -140,12 +145,16 @@ function detailView(g) {
   const d = h('div', { class: 'detail' });
   if (g.intro) d.append(h('p', { class: 'lead', html: g.intro }));
   const host = h('div', { class: 'player' }); d.append(host);
+  return { el: d, host };
+}
+const FUN = [['Hook', 'hook'], ['Decision', 'decision'], ['Wow', 'wow'], ['Edge', 'edge'], ['Risk', 'risk']];
+function detailRest(g, d) {
   const why = g.glance?.why || [];
+  if (g.fun) { const dl = h('dl', { class: 'pitchbox' }); FUN.forEach(([l, k]) => { if (g.fun[k]) dl.append(h('dt', null, l), h('dd', { html: g.fun[k] })); }); d.append(h('div', { class: 'funbox' }, h('p', { class: 'subh' }, "Why it's fun"), dl)); }
   if (g.concept && g.pitch) d.append(h('div', { class: 'funbox' }, h('p', { class: 'subh' }, 'Variant pitch · original idea'), pitchList(g.pitch)));
   else if (why.length) d.append(h('div', { class: 'funbox' }, h('p', { class: 'subh' }, "Why it's fun"), h('ul', { class: 'why' }, why.map(w => h('li', null, w)))));
   if (g.takes?.length) d.append(h('div', { class: 'takes' }, h('span', { class: 'subh', style: 'margin:0' }, 'We take →'), g.takes.map(t => h('span', { class: 'chip' }, t))));
   d.append(tabsView(g));
-  return { el: d, host };
 }
 
 /* ---------- open / close ---------- */
@@ -171,7 +180,8 @@ function openGame(key) {
   const { el: detail, host } = detailView(g); el.append(detail);
   el.querySelector('.xbtn')?.setAttribute('aria-expanded', 'true');
   let player;
-  try { player = XR.mount(host, g, { autoplay: !reduced }); } catch (e) { console.error(e); host.append(h('p', { class: 'todo' }, 'This X-ray could not start.')); player = { destroy() {} }; }
+  try { player = XR.mount(host, g, { autoplay: !reduced }); g._rows = player.demo.rows; g._tour = player.demo.tour; } catch (e) { console.error(e); host.append(h('p', { class: 'todo' }, 'This X-ray could not start.')); player = { destroy() {} }; }
+  detailRest(g, detail);
   open = { key, el, player, detail, closeBtn };
   window.__player = player;
   requestAnimationFrame(() => { el.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' }); el.querySelector('h3')?.focus({ preventScroll: true }); });

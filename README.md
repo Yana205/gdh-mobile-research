@@ -2,7 +2,7 @@
 
 **Live site: https://yana205.github.io/gdh-mobile-research/**
 
-A public research site by [GameDevelopHer](https://github.com/Yana205/gdh-mobile-research) that X-rays the mechanics of hit mobile match and merge games (Royal Match, Candy Crush Saga, Match Masters, Toon Blast, Best Fiends, Cash Cow, Merge Mansion, Gossip Harbor, Love & Pies) plus our own original concept ideas.
+A public research site by [GameDevelopHer](https://github.com/Yana205/gdh-mobile-research) that X-rays the mechanics of hit mobile match and merge games (Royal Match, Royal Kingdom, Candy Crush Saga, Candy Crush Soda, Match Masters, Gardenscapes, Homescapes, Toon Blast, Best Fiends, Cash Cow, Merge Mansion, Gossip Harbor, Love & Pies, Travel Town, Match Factory!) plus our own game (Elementals) and original concept ideas, four of them as playable prototypes.
 
 Each game card works in two steps:
 
@@ -17,11 +17,12 @@ Deep link to any game with its key, e.g. `#rm` (Royal Match) or `#mm` (Match Mas
 | path | what |
 |---|---|
 | `index.html` | Game cards + X-ray detail |
-| `gdd.html` | Renders `data/gdd.md` (GDD template) |
-| `sources.html` | All sources from `games.json`, plus `data/sources-extra.md` |
+| `report.html` | Renders `data/report.md` (full research report: top match games deep dive) |
+| `gdd.html` | Renders `data/gdd.md` (GDD template and design guide) |
+| `sources.html` | All sources from `games.json`, every link cited in the report and GDD, plus `data/sources-extra.md` |
 | `data/games.json` | **All game content.** See `data/SCHEMA.md` |
 | `data/SCHEMA.md` | Every field, the allowed `scene` values and `fx` values per scene |
-| `assets/js/xray.js` | X-ray engine, board scenes (grid, merge, tray) and the Match Masters demo |
+| `assets/js/xray.js` | X-ray engine, board scenes (grid, merge, tray, playable grid) and the hand-coded demos (Match Masters, Travel Town, Elementals, 4 playable bird variants) |
 | `assets/js/app.js` | Page shell: filters, cards, detail view, deep links, lightbox |
 | `assets/css/site.css` | Styles (light/dark) |
 
@@ -29,7 +30,7 @@ No build step: plain HTML, CSS and JS. Fonts come from Google Fonts and Markdown
 
 ## Add or edit a game
 
-1. Open `data/games.json` and find the right group (`swap`, `blast`, `chain`, `rising`, `merge2`, `tray`, `concepts`).
+1. Open `data/games.json` and find the right group (`swap`, `reno`, `blast`, `chain`, `rising`, `merge2`, `tray`, `ours`, `concepts`).
 2. Copy an existing game of the same scene type and change it. Read `data/SCHEMA.md` first: `scene`, `rows`, `fx`, `delta`, `needs` and `tour` drive the animation, so use only the listed fx names.
 3. Fill `glance`, `details` and `sources` as you research. Anything left `null` / `[]` shows a placeholder.
 4. Check the JSON is valid: `python3 -m json.tool data/games.json > /dev/null`

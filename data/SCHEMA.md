@@ -13,7 +13,7 @@ Validate before committing: `python3 -m json.tool data/games.json > /dev/null`.
 
 | field | type | notes |
 |---|---|---|
-| `id` | string | Stable id, used by the filter chips. Current ids: `swap`, `blast`, `chain`, `rising`, `merge2`, `tray`, `concepts`. |
+| `id` | string | Stable id, used by the filter chips. Current ids: `swap`, `reno`, `blast`, `chain`, `rising`, `merge2`, `tray`, `ours`, `concepts`. |
 | `label` | string | Chip + section heading. |
 | `blurb` | string | One-line description under the heading. |
 | `games` | Game[] | Order = card order. An empty array shows a "research in progress" placeholder. |
@@ -29,10 +29,16 @@ Fields marked **engine** drive the X-ray demo; change them carefully.
 | `tab` | string | Game name shown on the card. |
 | `studio` | string | `"Studio · genre"`. The part before `·` is the studio, the part after is the genre chip. |
 | `scene` | string | **engine.** Board stand-in, see [Scenes](#scenes-and-fx). |
-| `custom` | string, optional | **engine.** Use a hand-coded demo instead of the data-driven one. Only value today: `"matchMasters"`. With `custom`, the JS defines the input logic; `rows`/`tour` in JSON still provide labels and the walk-through. |
+| `custom` | string, optional | **engine.** Use a hand-coded demo in `assets/js/xray.js` instead of the data-driven one. Values: `"matchMasters"` (JS holds the input logic; `rows`/`tour` in JSON give labels and the walk-through), `"travelTown"` and `"elementals"` (rows, tour and logic all in JS), `"birdVariant"` (playable PlayGrid prototype, see `variant`). For the last three, JSON `rows`/`tour` are ignored. |
+| `variant` | `"v1"`–`"v4"` | **engine.** With `custom: "birdVariant"`: which playable bird prototype (Updraft, Egg Watch, Hungry Beaks, Rising Flock). Its `skin`, `pitch` and `vids` come from this JSON entry. |
+| `playable` | bool, optional | Card shows a "Playable prototype" badge; the Walk-through button becomes "Bot plays" and you can play on the board. |
+| `new` | bool, optional | Card shows a "New" badge. |
+| `fun` | `{hook, decision, wow, edge, risk}`, optional | "Why it's fun" box in the detail view (HTML `<b>` allowed). |
+| `vidsLabel` | string, optional | Heading above the video links (default "Watch it played", or "Inspired by" for concepts). |
+| `traySlots` | number, optional | **engine.** `tray` scene: number of tray slots (4–9, default 7). `traySlotsNote` is free text. |
 | `title` | string | Heading of the X-ray diagram. |
 | `intro` | string (HTML allowed: `<b>`) | Lead paragraph in the detail view and the first narration line. |
-| `counters` | `[{k, label, v}]` | **engine.** HUD numbers. `k` is the state key used by `delta`/`needs`, `v` the start value. |
+| `counters` | `[{k, label, v}]` | **engine.** HUD numbers. `k` is the state key used by `delta`/`needs`, `v` the start value. Every key used in a `delta` or `needs` must be declared here. |
 | `meter` | `{k, label, max}`, optional | **engine.** Shows counter `k` as a progress bar instead of a pill. |
 | `skin` | `{r,b,g,y,p}` emoji map, optional | **engine.** Grid scenes: draw these emoji on the five tile colours. |
 | `items` | string[], optional | **engine.** `tray` scene: emoji used for the item pile (default 7 items). Needs at least 4 for `trayfull`. |
@@ -60,11 +66,11 @@ Fields marked **engine** drive the X-ray demo; change them carefully.
 | `key` | Unique within the row. Referenced by `tour`. |
 | `action` | Action node text. |
 | `mech`, `recv`, `sys[0]`, `sys[1]` | Mechanic → receivers → systems nodes (yellow). Omit any you don't need. |
-| `blocked` | `true` = the lookup refuses (pink node). Blocked branches get no button unless `button: true`. A row's first non-button blocked branch is what plays when another branch's `needs` are not met. |
+| `blocked` | `true` = the lookup refuses (pink node). Blocked branches get no button unless `button: true`. A row's first non-button blocked branch is what plays when another branch's `needs` are not met. A `tour` step that names a button-less blocked branch falls back to the row's first button (so it shows the block only if that button's `needs` fail at that moment); give the branch `button: true` to show it directly. |
 | `button` | Show a button for a blocked branch (e.g. "No match: swap back"). |
 | `fx` | Board animation to play, see below. Unknown names are ignored safely (the X-ray still runs). |
 | `delta` | `{counterKey: number | "=N"}` applied after the fx. Numbers add, `"=N"` sets. Values never go below 0. |
-| `needs` | `{counterKey: min}`; if not met, the row's blocked branch plays instead. `null` = always allowed. |
+| `needs` | `{counterKey: condition}`; if not met, the row's blocked branch plays instead (if the row has none, the branch plays anyway). A number means *at least N*. Strings allow `">=N"`, `">N"`, `"<=N"`, `"<N"`, and `"=N"` or `"N"` for *exactly N*. `null` = always allowed. |
 | `say` | Narration (HTML `<b>` allowed). |
 | `from` | Small purple tag above the action node, e.g. `"from Royal Match"`. |
 

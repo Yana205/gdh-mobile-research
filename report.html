@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Full report — Match &amp; Merge X-ray</title>
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header class="site-head wrap">
+  <div class="eyebrow">GameDevelopHer · mobile research</div>
+  <nav class="toplinks" aria-label="Site"><a href="./">← All games</a><a href="gdd.html">📄 GDD template</a><a href="sources.html">🔗 Sources</a></nav>
+</header>
+<main class="wrap"><article class="article" id="doc"><p class="muted">Loading report…</p></article></main>
+<footer class="site-foot wrap">Rendered from <code>data/report.md</code>. Edit that file to update this page.</footer>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+(async () => {
+  const doc = document.getElementById('doc');
+  try {
+    const md = await (await fetch('data/report.md', { cache: 'no-cache' })).text();
+    doc.innerHTML = marked.parse(md);
+    const h1 = doc.querySelector('h1'); if (h1) document.title = h1.textContent + ' — Match & Merge X-ray';
+  } catch (e) { console.error(e); doc.textContent = 'Could not load data/report.md.'; }
+})();
+</script>
+</body>
+</html>

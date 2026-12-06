@@ -319,31 +319,146 @@
      ],
      "glance": {
       "stores": {
-       "ios": null,
-       "android": null
+       "ios": "https://apps.apple.com/us/app/royal-match/id1482155847",
+       "android": "https://play.google.com/store/apps/details?id=com.dreamgames.royalmatch"
       },
-      "studio": null,
-      "launched": null,
-      "why": [],
-      "stats": [],
-      "shots": [],
+      "studio": "Dream Games (Istanbul, Turkey)",
+      "launched": "2021 (global; App Store release date 25 Feb 2021)",
+      "why": [
+       "~$1.9B gross player spending in 2025 (Jan 1-Dec 21), tied #5 among all mobile games worldwide (AppMagic via PocketGamer.biz, Dec 2025)",
+       "~$5.8B lifetime revenue by Nov 2025 and the highest player spending in its genre in H1 2025; top markets US, Japan, Germany (AppMagic via PocketGamer.biz)",
+       "Polished, fast match-3 levels tied to a light castle-renovation meta (King Robert), plus heavy live-ops (team/event competitions) and huge UA spend; 4.69 stars from ~3.9M US App Store ratings"
+      ],
+      "stats": [
+       {
+        "label": "2025 revenue",
+        "value": "~$1.9B (AppMagic, Jan-Dec 21 2025)"
+       },
+       {
+        "label": "Lifetime revenue",
+        "value": "~$5.8B (Nov 2025)"
+       },
+       {
+        "label": "US App Store rating",
+        "value": "4.69 from ~3.9M ratings (Dec 2026)"
+       }
+      ],
+      "shots": [
+       "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/87/18/10/8718109c-4eeb-a3b0-be97-62706c895025/edede7e9-6c2e-401d-804d-32d96e7b4641_iphone-8.jpg/392x696bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/06/8b/2a/068b2a83-9836-32fd-582c-be7b71e92c42/8a9faf28-7d4a-4fda-b041-58bb23805549_dining_room.jpg/392x696bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e1/3a/77/e13a77a8-7f4b-e90d-1462-2fb97781227f/7e33d9b3-9323-40f8-a631-60d44884338f_bird.jpg/392x696bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e0/79/0d/e0790d64-8463-d474-d695-ddb2dc252526/5d092e2d-bf50-423b-bb69-29df18b23542_garden.jpg/392x696bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3b/19/93/3b1993b7-92ce-5353-6269-15f942217586/f8ac570a-bb40-467b-8586-7846389a1901_1242x2208_07.png/392x696bb.png"
+      ],
       "gif": null,
-      "video": null
+      "video": {
+       "t": "Royal Match Gameplay Walkthrough Review Mobile Game (iOS, Android) Part 1",
+       "u": "https://www.youtube.com/watch?v=ll5AwYWavi4"
+      }
      },
      "details": {
-      "rules": [],
-      "screens": [],
+      "rules": [
+       "Swap two adjacent items to make a line of 3+ identical items",
+       "Each level has a limited number of moves",
+       "Clear the level's goals (e.g. collect N items, break boxes/obstacles) before moves run out",
+       "Match 4 in a line = Rocket; 2x2 square = Propeller; 5 in L/T = TNT; 5 in a line = Light Ball",
+       "Combining two special items creates a bigger combo effect",
+       "Failing a level costs a life; lives regenerate over time",
+       "Completing levels earns stars used to complete castle-area renovation tasks"
+      ],
+      "screens": [
+       {
+        "name": "Home / castle area",
+        "desc": "Current renovation area with King Robert, star-spend tasks, Play button showing next level number"
+       },
+       {
+        "name": "Level board",
+        "desc": "Match-3 grid, move counter, goal panel at top, pre-level and in-level boosters"
+       },
+       {
+        "name": "Pre-level popup",
+        "desc": "Level number, goals, selectable pre-level boosters"
+       },
+       {
+        "name": "Out of moves",
+        "desc": "Offer to buy +5 moves for coins"
+       },
+       {
+        "name": "Shop",
+        "desc": "Coin packs and bundles (coins + boosters + unlimited lives)"
+       },
+       {
+        "name": "Team / events",
+        "desc": "Team chat, life requests, team competitions and limited-time events"
+       }
+      ],
       "monetization": {
-       "currencies": [],
-       "iap": [],
-       "ads": null,
-       "sinks": [],
-       "liveops": [],
-       "social": []
+       "currencies": [
+        "Coins (single hard currency)",
+        "Stars (soft, earned per level, spent on renovation)",
+        "Lives"
+       ],
+       "iap": [
+        "Coin packs",
+        "Booster bundles",
+        "Unlimited-lives timers in bundles",
+        "Season / event passes"
+       ],
+       "ads": "No forced or rewarded ads in core loop (IAP-only model) - verify in current build",
+       "sinks": [
+        "Extra moves after fail",
+        "Pre-level and in-level boosters",
+        "Refilling lives"
+       ],
+       "liveops": [
+        "Rotating limited-time events and competitions",
+        "Seasonal passes",
+        "Team tournaments"
+       ],
+       "social": [
+        "Teams with chat and life sharing",
+        "Team competitions / leaderboards"
+       ]
       },
-      "flow": []
+      "flow": [
+       "Tap Play on home screen",
+       "Pick optional boosters and start level",
+       "Match to clear goals within move limit",
+       "Win: earn stars and coins / Fail: lose a life or pay coins for +moves",
+       "Spend stars on castle renovation tasks",
+       "Unlock next area; repeat, with events layered on top"
+      ]
      },
-     "sources": []
+     "sources": [
+      {
+       "t": "App Store - Royal Match",
+       "u": "https://apps.apple.com/us/app/royal-match/id1482155847"
+      },
+      {
+       "t": "iTunes Lookup API - Royal Match",
+       "u": "https://itunes.apple.com/lookup?id=1482155847&country=us"
+      },
+      {
+       "t": "PocketGamer.biz - Royal Kingdom surpasses $300m in first year (25 Nov 2025)",
+       "u": "https://www.pocketgamer.biz/royal-kingdom-surpasses-300m-in-first-year-beating-royal-match"
+      },
+      {
+       "t": "PocketGamer.biz - Top grossing mobile games of 2025 (22 Dec 2025)",
+       "u": "https://www.pocketgamer.biz/the-top-grossing-mobile-games-of-2025/"
+      },
+      {
+       "t": "Appfigures - Royal Match crosses $3B (Sep 2024)",
+       "u": "https://appfigures.com/resources/insights/20240906/amp?f=4"
+      },
+      {
+       "t": "Let's Play Index - Royal Match gameplay video",
+       "u": "https://www.letsplayindex.com/video/royal-match-gameplay-walkthrough-review-mobile-game-ios-ll5AwYWavi4"
+      },
+      {
+       "t": "Wikipedia - Royal Match",
+       "u": "https://www.Wikipedia.org/wiki/Royal_Match"
+      }
+     ]
     },
     {
      "key": "ccs",
@@ -653,31 +768,144 @@
      ],
      "glance": {
       "stores": {
-       "ios": null,
-       "android": null
+       "ios": "https://apps.apple.com/us/app/candy-crush-saga/id553834731",
+       "android": "https://play.google.com/store/apps/details?id=com.king.candycrushsaga"
       },
-      "studio": null,
-      "launched": null,
-      "why": [],
-      "stats": [],
-      "shots": [],
-      "gif": null,
-      "video": null
+      "studio": "King (Activision Blizzard, part of Microsoft)",
+      "launched": "2012 (App Store release 14 Nov 2012; Facebook earlier in 2012)",
+      "why": [
+       "Passed $20B in lifetime revenue (King, 2023) - the defining match-3 and a top-grossing mobile game for over a decade",
+       "Still ~$876.5M in 2025 revenue and ~190M installs in 2025, ~81.5M MAU (Business of Apps estimates via TechSpot); revenue topped $1B a year in each of the prior six years",
+       "Massive content (23,000+ levels), saga map, strong brand and deep live-ops; 4.70 stars from ~4.1M US App Store ratings"
+      ],
+      "stats": [
+       {
+        "label": "Lifetime revenue",
+        "value": "$20B+ (King, 2023)"
+       },
+       {
+        "label": "2025 revenue",
+        "value": "~$876.5M (Business of Apps est.)"
+       },
+       {
+        "label": "Levels",
+        "value": "23,000+"
+       }
+      ],
+      "shots": [
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ed/54/54/ed5454a8-609c-2299-3f70-71266afcd62c/e6a5aa2d-db24-4004-b409-d0ca33f961f0_v4-candies_478284_423160_CCS_Creative_Results_First_Screenshots_Nov_23_sta_ios-6.7_1290x2796_4.jpg/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1b/42/bd/1b42bd4f-d144-246a-3a4b-91e3316c51c0/26184b20-fd91-4296-8a58-d32d7134e1b4_563552_CCS_Taglines_Banner_Route_4_Resize_Screenshots_June_24_sta_ios-6.7_1290x2796_1.jpg/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c2/7d/fe/c27dfe08-476f-d179-b763-3e82e9c174ae/97738c29-af03-4b0e-8790-db5b9fbdc62b_563552_CCS_Taglines_Banner_Route_4_Resize_Screenshots_June_24_sta_ios-6.7_1290x2796_2.jpg/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/90/9c/60/909c60c4-5c51-c7c7-f8b9-404ef0458d93/113c4621-26f9-4a3f-b46c-1af889bc5dce_563552_CCS_Taglines_Banner_Route_4_Resize_Screenshots_June_24_sta_ios-6.7_1290x2796_4.jpg/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a1/92/a4/a192a4cd-9619-8745-7b20-4d600dac32d7/09ced3e6-d696-417a-b598-99536cbccc6f_563552_CCS_Taglines_Banner_Route_4_Resize_Screenshots_June_24_sta_ios-6.7_1290x2796_3.jpg/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e5/c8/25/e5c8257e-10bb-9345-081b-bb98f6374ec0/8a8c72de-0a95-4858-a977-e6a5d42b4dba_Copy_of__sta_ios-6.7_1290x2796_6_EN.jpg/320x480bb.jpg"
+      ],
+      "gif": "https://media.giphy.com/media/26BRPcLA0h5WLFo64/giphy.gif",
+      "video": {
+       "t": "Gameplay · puzzle through candy",
+       "u": "https://www.youtube.com/watch?v=QBYydx2enhQ"
+      }
      },
      "details": {
-      "rules": [],
-      "screens": [],
+      "rules": [
+       "Swap two adjacent candies to make a line of 3+ same-colour candies",
+       "Match 4 in a line = Striped candy (clears row/column)",
+       "Match 5 in L/T shape = Wrapped candy (explodes area)",
+       "Match 5 in a line = Colour Bomb (clears all of one colour)",
+       "Combine special candies for bigger effects",
+       "Levels have a move (or time) limit and a goal: score, clear jelly, bring down ingredients, collect orders, etc.",
+       "Fail = lose a life (5 max, regenerating)"
+      ],
+      "screens": [
+       {
+        "name": "Saga map",
+        "desc": "Winding level path through episodes, friend avatars, event entry points"
+       },
+       {
+        "name": "Level board",
+        "desc": "Candy grid, move counter, goal/score panel, booster bar"
+       },
+       {
+        "name": "Pre-level",
+        "desc": "Goal description and pre-game boosters"
+       },
+       {
+        "name": "Out of moves",
+        "desc": "Offer +5 moves for Gold Bars"
+       },
+       {
+        "name": "Shop",
+        "desc": "Gold Bar packs and bundles"
+       },
+       {
+        "name": "Events",
+        "desc": "Limited-time events, Candy Royale/Pass-style progression"
+       }
+      ],
       "monetization": {
-       "currencies": [],
-       "iap": [],
-       "ads": null,
-       "sinks": [],
-       "liveops": [],
-       "social": []
+       "currencies": [
+        "Gold Bars (hard)",
+        "Lives"
+       ],
+       "iap": [
+        "Gold Bar packs",
+        "Booster bundles",
+        "Unlimited lives",
+        "Season pass (Candy Pass style)"
+       ],
+       "ads": "Rewarded/opt-in ads present in some placements (verify current build)",
+       "sinks": [
+        "+5 moves",
+        "Boosters (lollipop hammer etc.)",
+        "Lives refill",
+        "Unlocking episodes"
+       ],
+       "liveops": [
+        "Daily booster wheel",
+        "Limited-time events and challenges",
+        "Seasonal passes"
+       ],
+       "social": [
+        "Friends on map (Facebook connect)",
+        "Lives/help from friends",
+        "Leaderboards"
+       ]
       },
-      "flow": []
+      "flow": [
+       "Pick next level on saga map",
+       "Match candies to meet goal within moves",
+       "Create special candies and use boosters",
+       "Win: stars, progress / Fail: lose life or buy moves with Gold Bars",
+       "Advance episodes; join events",
+       "Repeat"
+      ]
      },
-     "sources": []
+     "sources": [
+      {
+       "t": "App Store - Candy Crush Saga",
+       "u": "https://apps.apple.com/us/app/candy-crush-saga/id553834731"
+      },
+      {
+       "t": "iTunes Lookup API - Candy Crush Saga",
+       "u": "https://itunes.apple.com/lookup?id=553834731&country=us"
+      },
+      {
+       "t": "AOL/Reuters - Candy Crush Saga hits $20B milestone",
+       "u": "https://www.aol.com/news/candy-crush-saga-hits-20-230548186.html"
+      },
+      {
+       "t": "TechSpot - Candy Crush generates nearly $1B annually",
+       "u": "https://techspot.com/news/113475-candy-crush-generates-nearly-1-billion-annually-14.html"
+      },
+      {
+       "t": "Mobilegamer.biz - CCS passed $15bn lifetime IAP",
+       "u": "https://mobilegamer.biz/candy-crush-saga-has-passed-15bn-in-lifetime-iap-revenue-says-sensor-tower/"
+      },
+      {
+       "t": "GIPHY - Candy Crush channel explore",
+       "u": "https://giphy.com/explore/candycrush-candycrushsoda"
+      }
+     ]
     },
     {
      "key": "mm",
@@ -871,31 +1099,2830 @@
      ],
      "glance": {
       "stores": {
-       "ios": null,
-       "android": null
+       "ios": "https://apps.apple.com/us/app/match-masters/id1138264921",
+       "android": "https://play.google.com/store/apps/details?id=com.funtomic.matchmasters"
       },
-      "studio": null,
-      "launched": null,
-      "why": [],
-      "stats": [],
-      "shots": [],
+      "studio": "Candivore (Tel Aviv, Israel)",
+      "launched": "2017 (App Store release 23 Jul 2017)",
+      "why": [
+       "Real-time 1v1 PvP match-3 on a shared board - a rare competitive twist in a single-player genre, inspired by 8 Ball Pool, Golf Clash and Clash Royale",
+       "Passed $200M lifetime IAP revenue and 50M installs by July 2023, regularly $7-8M IAP per month (AppMagic via Mobilegamer.biz)",
+       "Backed by a $100M investment (Haveli Investments, minority stake) to scale UA; 4.66 stars from ~190K US App Store ratings"
+      ],
+      "stats": [
+       {
+        "label": "Lifetime IAP revenue",
+        "value": "$200M+ (Jul 2023)"
+       },
+       {
+        "label": "Installs",
+        "value": "50M+ (Jul 2023)"
+       },
+       {
+        "label": "Monthly IAP",
+        "value": "$7-8M (2023)"
+       }
+      ],
+      "shots": [
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/8a/8f/e9/8a8fe91b-5c5b-c2b3-f287-6b4e49e03112/store-screen-evergreen-match-1242x2208.png/392x696bb.png",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/4c/1f/55/4c1f5504-6c69-dd3e-d27e-137814e7a052/store-screen-evergreen-rumbles-1242x2208.png/392x696bb.png",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/53/39/01/5339016a-f43a-7b90-a2e7-2e9592ffbd21/store-screen-evergreen-strategy-1242x2208.png/392x696bb.png",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/45/64/98/4564980c-9773-2130-e2aa-752228a878c3/store-screen-evergreen-all-boosters-1242x2208.png/392x696bb.png",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b4/63/2f/b4632fcb-05c5-d5db-2901-308e84f5e9ee/store-screen-evergreen-outlast-1242x2208.png/392x696bb.png",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d6/50/45/d650458b-b607-82e9-438e-c655987c6d69/store-screen-evergreen-ranks-1242x2208.png/392x696bb.png"
+      ],
+      "gif": null,
+      "video": {
+       "t": "Gameplay · PvP board",
+       "u": "https://www.youtube.com/watch?v=ywMch5AXNhc"
+      }
+     },
+     "details": {
+      "rules": [
+       "Two players share one board and take turns",
+       "Each turn: make a match by swapping two adjacent tiles (extra moves for creating special pieces)",
+       "Score points from matches; highest score after the set number of turns wins",
+       "Each player brings selected boosters charged by matching their colour",
+       "Special pieces from 4/5-matches and combos",
+       "Win to gain trophies/rank; lose and lose trophies"
+      ],
+      "screens": [
+       {
+        "name": "Home / lobby",
+        "desc": "Play button, current arena/league, chests, event tabs"
+       },
+       {
+        "name": "Booster loadout",
+        "desc": "Choose main and secondary boosters before match"
+       },
+       {
+        "name": "PvP board",
+        "desc": "Shared grid, both players' scores, turn timer, booster charge meters"
+       },
+       {
+        "name": "Results",
+        "desc": "Win/loss, trophies, rewards"
+       },
+       {
+        "name": "Shop",
+        "desc": "Coin packs, booster packs, passes"
+       },
+       {
+        "name": "Rumbles / events",
+        "desc": "Tournament-style events and ranks"
+       }
+      ],
+      "monetization": {
+       "currencies": [
+        "Coins",
+        "Booster collectibles/stickers (unverified)"
+       ],
+       "iap": [
+        "Coin packs",
+        "Booster unlocks/upgrades",
+        "Event and season passes"
+       ],
+       "ads": "Not confirmed - verify in current build",
+       "sinks": [
+        "Entry fees to matches/arenas (coins)",
+        "Booster unlocks/upgrades",
+        "Extra moves/continues"
+       ],
+       "liveops": [
+        "Rumbles tournaments",
+        "Ranked seasons",
+        "Limited-time events"
+       ],
+       "social": [
+        "Real-time PvP vs players",
+        "Ranks / leagues",
+        "Clubs/teams (verify)"
+       ]
+      },
+      "flow": [
+       "Select boosters and enter a match (coin entry)",
+       "Alternate turns on a shared board",
+       "Charge and fire boosters to swing score",
+       "Win trophies/coins or lose entry",
+       "Upgrade boosters / climb ranks",
+       "Repeat"
+      ]
+     },
+     "sources": [
+      {
+       "t": "App Store - Match Masters",
+       "u": "https://apps.apple.com/us/app/match-masters/id1138264921"
+      },
+      {
+       "t": "iTunes Lookup API - Match Masters",
+       "u": "https://itunes.apple.com/lookup?id=1138264921&country=us"
+      },
+      {
+       "t": "Mobilegamer.biz - Match Masters passes $200m, 50m installs (27 Jul 2023)",
+       "u": "https://mobilegamer.biz/candivores-match-masters-passes-200m-50m-installs-as-it-sets-sights-on-us-market/"
+      },
+      {
+       "t": "Mobilegamer.biz - Candivore lands $100m investment",
+       "u": "https://mobilegamer.biz/match-masters-maker-candivore-lands-100m-investment/"
+      },
+      {
+       "t": "PocketGamer.biz - Haveli acquires minority share in Candivore",
+       "u": "https://www.pocketgamer.biz/haveli-investments-acquires-minority-share-in-match-masters-developer-candivore"
+      },
+      {
+       "t": "Exodus Privacy - com.funtomic.matchmasters",
+       "u": "https://reports.exodus-privacy.eu.org/en/reports/266731"
+      }
+     ]
+    },
+    {
+     "key": "rk",
+     "tab": "Royal Kingdom",
+     "studio": "Dream Games · match-3",
+     "scene": "swap",
+     "title": "Match tiles, topple Dark King",
+     "intro": "Swap tiles to make lines of three or more and clear each level's goals before your moves run out. Every few levels the Dark King's monsters and buildings fill the top of the board, and your matches become attacks that tear them down.",
+     "counters": [
+      {
+       "k": "moves",
+       "label": "moves left",
+       "v": 20
+      },
+      {
+       "k": "goal",
+       "label": "enemies & goal items",
+       "v": 0
+      },
+      {
+       "k": "power",
+       "label": "power-ups ready",
+       "v": 0
+      }
+     ],
+     "rows": [
+      {
+       "id": "swipe",
+       "input": "Swipe tile",
+       "ctx": "match shape?",
+       "branches": [
+        {
+         "key": "m3",
+         "action": "3 in a line → clear",
+         "mech": "Basic match",
+         "recv": "Board · Goals",
+         "sys": [
+          "3 tiles cleared",
+          "Tiles fall, refill"
+         ],
+         "fx": "match3",
+         "delta": {
+          "moves": -1,
+          "goal": 1
+         },
+         "needs": null,
+         "say": "Three of a colour clear and the column drops new tiles in from the top.",
+         "from": null
+        },
+        {
+         "key": "m4",
+         "action": "4 in a line → Rocket",
+         "mech": "Spawn power-up",
+         "recv": "Board · Power-ups",
+         "sys": [
+          "Rocket on moved tile",
+          "Goal +2"
+         ],
+         "fx": "match4",
+         "delta": {
+          "moves": -1,
+          "goal": 2,
+          "power": 1
+         },
+         "needs": null,
+         "say": "Four in a row leave a Rocket that will clear a whole row or column.",
+         "from": null
+        },
+        {
+         "key": "sq",
+         "action": "2x2 square → Spinner",
+         "mech": "Spawn power-up",
+         "recv": "Board · Power-ups",
+         "sys": [
+          "Spinner created",
+          "Seeks a random target"
+         ],
+         "fx": "match4",
+         "delta": {
+          "moves": -1,
+          "goal": 2,
+          "power": 1
+         },
+         "needs": null,
+         "say": "A square of four makes a Spinner, which flies to a random object and hits its neighbours.",
+         "from": null
+        },
+        {
+         "key": "lt",
+         "action": "L or T → Dynamite",
+         "mech": "Spawn power-up",
+         "recv": "Board · Power-ups",
+         "sys": [
+          "Dynamite created",
+          "2-tile blast radius"
+         ],
+         "fx": "matchL",
+         "delta": {
+          "moves": -1,
+          "goal": 3,
+          "power": 1
+         },
+         "needs": null,
+         "say": "An L or T shape builds Dynamite that blasts everything within two tiles.",
+         "from": null
+        },
+        {
+         "key": "m5",
+         "action": "5 in a line → Electro",
+         "mech": "Spawn power-up",
+         "recv": "Board · Power-ups",
+         "sys": [
+          "Electro Ball created",
+          "Targets one colour"
+         ],
+         "fx": "match5",
+         "delta": {
+          "moves": -1,
+          "goal": 3,
+          "power": 1
+         },
+         "needs": null,
+         "say": "Five in a line forge an Electro Ball, the strongest piece: it wipes one colour off the board.",
+         "from": null
+        },
+        {
+         "key": "none",
+         "action": "No match: swap back",
+         "blocked": true,
+         "button": true,
+         "fx": "swapback",
+         "say": "No line forms, so the tiles slide back. No move is spent."
+        }
+       ]
+      },
+      {
+       "id": "power",
+       "input": "Fire power-up",
+       "ctx": "which piece?",
+       "branches": [
+        {
+         "key": "rocket",
+         "action": "Rocket clears a line",
+         "mech": "Line clear",
+         "recv": "Board · Goals",
+         "sys": [
+          "Row or column cleared",
+          "Hits enemies in path"
+         ],
+         "fx": "rowclear",
+         "delta": {
+          "moves": -1,
+          "goal": 4,
+          "power": -1
+         },
+         "needs": {
+          "power": 1
+         },
+         "say": "The Rocket streaks across its row or column and damages everything in its path.",
+         "from": null
+        },
+        {
+         "key": "dyn",
+         "action": "Dynamite blasts area",
+         "mech": "Area blast",
+         "recv": "Board · Goals",
+         "sys": [
+          "2-tile radius cleared",
+          "Layers removed"
+         ],
+         "fx": "bomb",
+         "delta": {
+          "moves": -1,
+          "goal": 5,
+          "power": -1
+         },
+         "needs": {
+          "power": 1
+         },
+         "say": "Dynamite explodes in a two-tile radius, peeling layers off obstacles around it.",
+         "from": null
+        },
+        {
+         "key": "electro",
+         "action": "Electro wipes a colour",
+         "mech": "Colour clear",
+         "recv": "Board · Goals",
+         "sys": [
+          "All of one colour cleared",
+          "Big refill cascade"
+         ],
+         "fx": "colorclear",
+         "delta": {
+          "moves": -1,
+          "goal": 6,
+          "power": -1
+         },
+         "needs": {
+          "power": 1
+         },
+         "say": "The Electro Ball zaps every tile of one colour, often setting off a cascade.",
+         "from": null
+        },
+        {
+         "key": "nopow",
+         "action": "No power-up on board",
+         "blocked": true,
+         "fx": "nope",
+         "say": "There is nothing to fire yet. Build one with a 4-, 5-, square or L/T match first."
+        }
+       ]
+      },
+      {
+       "id": "darkking",
+       "input": "Kingdom Level move",
+       "ctx": "Dark King's army in reach?",
+       "branches": [
+        {
+         "key": "hit",
+         "action": "Match under a monster",
+         "mech": "PvE damage",
+         "recv": "Dark King · Goals",
+         "sys": [
+          "Monster or building hit",
+          "Goal counter drops"
+         ],
+         "fx": "smash",
+         "delta": {
+          "moves": -1,
+          "goal": 2
+         },
+         "needs": null,
+         "say": "On Kingdom Levels the top of the board holds the Dark King's army. Matches and power-ups that reach them knock down monsters and buildings.",
+         "from": null
+        },
+        {
+         "key": "golem",
+         "action": "Golem marches a step",
+         "mech": "Enemy turn",
+         "recv": "Board · Obstacles",
+         "sys": [
+          "Golem moves 1 per move",
+          "Ivy spreads down column"
+         ],
+         "fx": "nope",
+         "delta": {
+          "moves": -1
+         },
+         "needs": null,
+         "say": "Enemies act every move. A Golem steps down and, once it lands, spreads ivy down its column unless you kill it first.",
+         "from": null
+        },
+        {
+         "key": "clear",
+         "action": "Army destroyed",
+         "mech": "Boss defeated",
+         "recv": "Kingdom · Potions",
+         "sys": [
+          "Level won",
+          "Bonus potions"
+         ],
+         "fx": "win",
+         "delta": {
+          "goal": 0
+         },
+         "needs": null,
+         "say": "Clear every enemy and building and the Dark King retreats, paying out extra potions for your kingdom.",
+         "from": null
+        }
+       ]
+      },
+      {
+       "id": "booster",
+       "input": "Tap booster bar",
+       "ctx": "coins or stock?",
+       "branches": [
+        {
+         "key": "hammer",
+         "action": "Hammer one tile",
+         "mech": "Free targeted hit",
+         "recv": "Board · Coins",
+         "sys": [
+          "One layer or tile removed",
+          "No move spent"
+         ],
+         "fx": "smash",
+         "delta": {
+          "goal": 1
+         },
+         "needs": null,
+         "say": "The Hammer cracks one tile or obstacle layer and costs no move.",
+         "from": null
+        },
+        {
+         "key": "ram",
+         "action": "Battle Ram a row",
+         "mech": "Free line clear",
+         "recv": "Board · Coins",
+         "sys": [
+          "Row cleared",
+          "No move spent"
+         ],
+         "fx": "rowclear",
+         "delta": {
+          "goal": 4
+         },
+         "needs": null,
+         "say": "The Battle Ram smashes the chosen tile's whole row; the Drill does the same for a column.",
+         "from": null
+        },
+        {
+         "key": "hat",
+         "action": "Wizard Hat recolour",
+         "mech": "Board manipulation",
+         "recv": "Board · Power-ups",
+         "sys": [
+          "Tiles recoloured",
+          "Power-ups created"
+         ],
+         "fx": "shuffle",
+         "delta": {
+          "power": 2
+         },
+         "needs": null,
+         "say": "The Wizard Hat recolours tiles so they form power-ups on the spot.",
+         "from": null
+        },
+        {
+         "key": "broke",
+         "action": "No booster, no coins",
+         "blocked": true,
+         "button": true,
+         "fx": "nope",
+         "say": "Boosters are bought with coins. With none left, the button opens the shop."
+        }
+       ]
+      },
+      {
+       "id": "end",
+       "input": "Last move played",
+       "ctx": "goals met?",
+       "branches": [
+        {
+         "key": "win",
+         "action": "Goals met → victory",
+         "mech": "Level complete",
+         "recv": "Kingdom · Streak",
+         "sys": [
+          "Potions + coins for spare moves",
+          "Magic Pots streak +1"
+         ],
+         "fx": "win",
+         "delta": {},
+         "needs": null,
+         "say": "Win and leftover moves turn into coins, you earn potions to build districts, and your Magic Pots streak grows.",
+         "from": null
+        },
+        {
+         "key": "cont",
+         "action": "Out of moves → buy more",
+         "mech": "Continue offer",
+         "recv": "Shop · Coins",
+         "sys": [
+          "Coins for extra moves",
+          "Level resumes"
+         ],
+         "fx": "nope",
+         "delta": {
+          "moves": 5
+         },
+         "needs": null,
+         "say": "Run out of moves and the game offers extra moves for coins, the main moment players spend.",
+         "from": null
+        },
+        {
+         "key": "lose",
+         "action": "Decline → lose a life",
+         "blocked": true,
+         "fx": "nope",
+         "say": "Give up and you lose one of five lives (one refills every 30 minutes) and your win streak resets."
+        }
+       ]
+      }
+     ],
+     "tour": [
+      [
+       "swipe",
+       "m3",
+       "Swap to match three",
+       1200
+      ],
+      [
+       "swipe",
+       "m4",
+       "Four in a row make a Rocket"
+      ],
+      [
+       "swipe",
+       "lt",
+       "L or T shapes make Dynamite"
+      ],
+      [
+       "power",
+       "rocket",
+       "Fire the Rocket across a row"
+      ],
+      [
+       "darkking",
+       "hit",
+       "Matches strike the Dark King's army",
+       1500
+      ],
+      [
+       "darkking",
+       "golem",
+       "Golems advance every move"
+      ],
+      [
+       "booster",
+       "hammer",
+       "Hammer a tile without a move"
+      ],
+      [
+       "end",
+       "cont",
+       "Out of moves? Coins buy more",
+       1500
+      ],
+      [
+       "end",
+       "win",
+       "Win: potions build your kingdom"
+      ]
+     ],
+     "takes": [
+      "Reuse a proven core, change the frame: RK copies Royal Match's engine and opening levels, but the Dark King turns obstacles into an enemy army that fights back each move.",
+      "Long soft launch with pivots pays off: 19 months (PvP→PvE, multi-kingdom meta, streak tuning) took it from ~$35k/day to a $301M first year.",
+      "Streaks drive retention and spend: Magic Pots hand out free power-ups and one loss wipes them out, which makes buying a continue more tempting."
+     ],
+     "vids": [
+      {
+       "t": "Royal Kingdom: Will it outgrow its big brother's influence?",
+       "s": "Deconstructor of Fun",
+       "u": "https://www.deconstructoroffun.com/blog/2024/07/01/royal-kingdom-will-it-outgrow-its-big-brothers-influence",
+       "doc": true
+      },
+      {
+       "t": "Royal Kingdom surpasses $300M in first year, beating Royal Match",
+       "s": "PocketGamer.biz",
+       "u": "https://www.pocketgamer.biz/royal-kingdom-surpasses-300m-in-first-year-beating-royal-match",
+       "doc": true
+      },
+      {
+       "t": "Royal Kingdom hits $750M milestone",
+       "s": "Outlook Respawn",
+       "u": "https://respawn.outlookindia.com/gaming/gaming-news/royal-kingdom-hits-750m-milestone-dream-games-mobile-hit-soars",
+       "doc": true
+      }
+     ],
+     "glance": {
+      "stores": {
+       "ios": "https://apps.apple.com/us/app/royal-kingdom/id1606549505",
+       "android": "https://play.google.com/store/apps/details?id=com.dreamgames.royalkingdom"
+      },
+      "studio": "Dream Games (Istanbul)",
+      "launched": "21 Nov 2024 global (soft launch from Apr 2023)",
+      "why": [
+       "$301.1M in year one, ahead of Royal Match's $296.4M (AppMagic, Nov 2025)",
+       "$58.9M in Jan 2026, its best month (+421% YoY)",
+       "$766.1M lifetime by Jul 2026; 61% from the US"
+      ],
+      "stats": [
+       {
+        "label": "Lifetime revenue",
+        "value": "$766M (Jul 2026, AppMagic)"
+       },
+       {
+        "label": "Year-one revenue",
+        "value": "$301.1M"
+       },
+       {
+        "label": "Best month",
+        "value": "$58.9M (Jan 2026)"
+       },
+       {
+        "label": "App Store rating",
+        "value": "4.7 from 1.18M ratings (US)"
+       },
+       {
+        "label": "Spend split",
+        "value": "iOS 63% / Android 37%"
+       }
+      ],
+      "shots": [
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3d/0a/42/3d0a4281-5d73-a30c-7906-74e55fe7836c/STK_SS_6-5_EN_01.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/39/e4/63/39e4631f-ae63-d2bc-8dee-d0dcd0b8e227/STK_SS_6-5_EN_02.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3b/3f/44/3b3f448a-5f42-96cf-f488-f1cfaf2a3cef/STK_SS_6-5_EN_03.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/29/68/49/29684931-e208-5280-a4bf-93021bd519d6/STK_SS_6-5_EN_04.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e9/50/63/e9506341-9d64-225c-3075-3f5d9450e841/STK_SS_6-5_EN_05.png/320x480bb.jpg"
+      ],
       "gif": null,
       "video": null
      },
      "details": {
-      "rules": [],
-      "screens": [],
+      "rules": [
+       "Each level has a move limit and goals shown at the top; meet the goals before moves run out or fail.",
+       "Match 3+ same-colour tiles; 4 in a line = Rocket, 2x2 square = Spinner, L/T = Dynamite, 5 in a line = Electro Ball.",
+       "Kingdom Levels and Dark Kingdom Levels: destroy all of the Dark King's monsters and buildings; enemies such as Golems act every move.",
+       "5 lives max; a failed level costs 1; 1 refills every 30 minutes; teammates can send lives.",
+       "Coins buy extra moves on fail, in-level boosters (Hammer, Battle Ram, Drill, Wizard Hat, Bomber Plane) and lives; boosters don't use a move.",
+       "Pre-level: power-ups can be taken in as starting boosters.",
+       "Magic Pots win streak (from level 32): consecutive wins add free starting power-ups and x2 event multipliers; one loss resets it.",
+       "Unused moves convert to coins on a win; wins give potions for kingdom building."
+      ],
+      "screens": [
+       {
+        "name": "Kingdom / home map",
+        "desc": "District view of the current kingdom, potion tasks, Play button, lives and coins bar, event icons."
+       },
+       {
+        "name": "World map",
+        "desc": "Themed kingdoms (e.g. Ice, Jungle) unlocked as you progress."
+       },
+       {
+        "name": "Level start popup",
+        "desc": "Level goals, pre-level power-up boosters, Magic Pots streak status."
+       },
+       {
+        "name": "Board / HUD",
+        "desc": "Goals top-middle, moves counter, booster bar; on Kingdom Levels the Dark King's army fills the top of the board."
+       },
+       {
+        "name": "Win screen",
+        "desc": "Potions, coins from unused moves, streak and event tokens."
+       },
+       {
+        "name": "Out of moves / continue",
+        "desc": "Offer to buy extra moves with coins; declining fails the level."
+       },
+       {
+        "name": "Lose screen",
+        "desc": "Life lost, streak reset, retry."
+       },
+       {
+        "name": "Shop",
+        "desc": "Coin packs and bundles."
+       },
+       {
+        "name": "Events",
+        "desc": "Grand Tournament, Diamond Rush, Champions Arena, Electro Blitz, Lava Quest, level races."
+       },
+       {
+        "name": "Kingdom Pass",
+        "desc": "Pass track with tiered rewards."
+       },
+       {
+        "name": "Team & friends",
+        "desc": "Team chat, life requests, team events, friend partners."
+       },
+       {
+        "name": "Leaderboards",
+        "desc": "Player and team rankings."
+       }
+      ],
       "monetization": {
-       "currencies": [],
-       "iap": [],
-       "ads": null,
-       "sinks": [],
-       "liveops": [],
-       "social": []
+       "currencies": [
+        "Coins (soft, purchasable)",
+        "Potions (meta building)",
+        "Lives (5 max)",
+        "Event tokens: diamonds, helmets, compass stars, cups"
+       ],
+       "iap": [
+        "Coin packs and bundles in the shop (price points not verified)",
+        "Kingdom Pass"
+       ],
+       "ads": "No ad monetization found in sources; IAP-driven like Royal Match (not independently verified).",
+       "sinks": [
+        "Extra moves on fail",
+        "In-level boosters",
+        "Lives refill",
+        "Pre-level boosters"
+       ],
+       "liveops": [
+        "Grand Tournament",
+        "Diamond Rush",
+        "Champions Arena",
+        "Electro Blitz",
+        "Lava Quest",
+        "Episode/Level Race",
+        "Kingdom Pass"
+       ],
+       "social": [
+        "Teams with team events",
+        "Life requests from teammates",
+        "Friends as event partners",
+        "Leaderboards"
+       ]
       },
-      "flow": []
+      "flow": [
+       "Spend potions/tap Play on the kingdom map",
+       "Level start popup: pick pre-level boosters, streak bonuses apply",
+       "Swap tiles to match 3+",
+       "Build power-ups from 4/square/L-T/5 shapes",
+       "Fire power-ups and boosters at goals or the Dark King's army",
+       "Enemies act each move (Golems advance, ivy spreads)",
+       "Goals met: win, coins for spare moves, potions, streak +1",
+       "Out of moves: buy extra moves with coins or lose a life and the streak",
+       "Spend potions on district tasks, open District Chests, unlock kingdoms",
+       "Use coins on boosters, lives and continues; buy coins in the shop"
+      ]
      },
-     "sources": []
+     "sources": [
+      {
+       "t": "Deconstructor of Fun – Royal Kingdom: Will it outgrow its big brother's influence? (Jul 2024)",
+       "u": "https://www.deconstructoroffun.com/blog/2024/07/01/royal-kingdom-will-it-outgrow-its-big-brothers-influence"
+      },
+      {
+       "t": "Deconstructor of Fun – Royal Kingdom: Will it usurp the throne? (May 2023)",
+       "u": "https://www.deconstructoroffun.com/blog/2023/05/09/royal-kingdom-will-it-usurp-the-throne"
+      },
+      {
+       "t": "PocketGamer.biz – surpasses $300M in first year (Nov 2025)",
+       "u": "https://www.pocketgamer.biz/royal-kingdom-surpasses-300m-in-first-year-beating-royal-match"
+      },
+      {
+       "t": "PocketGamer.biz – surpasses $100M after record month",
+       "u": "https://www.pocketgamer.biz/royal-kingdom-surpasses-100m-after-record-month"
+      },
+      {
+       "t": "PocketGamer.biz – worldwide launch",
+       "u": "https://www.pocketgamer.biz/dream-games-launches-royal-kingdom-worldwide-as-royal-match-nears-4-billion"
+      },
+      {
+       "t": "Outlook Respawn – hits $750M (Jul 2026, AppMagic)",
+       "u": "https://respawn.outlookindia.com/gaming/gaming-news/royal-kingdom-hits-750m-milestone-dream-games-mobile-hit-soars"
+      },
+      {
+       "t": "Dream Games Help Center – Royal Kingdom Basics",
+       "u": "https://dreamgames.helpshift.com/hc/en/6-royal-kingdom-1676903479/faq/305-royal-kingdom-basics/"
+      },
+      {
+       "t": "GamingOnPhone – Royal Kingdom beginner's guide",
+       "u": "https://gamingonphone.com/guides/royal-kingdom-beginners-guide-and-tips"
+      },
+      {
+       "t": "iTunes lookup API (App Store data, screenshots)",
+       "u": "https://itunes.apple.com/lookup?id=1606549505&country=us"
+      },
+      {
+       "t": "App Store listing",
+       "u": "https://apps.apple.com/us/app/royal-kingdom/id1606549505"
+      },
+      {
+       "t": "Dream Games – Royal Kingdom",
+       "u": "https://dreamgames.com/royal-kingdom"
+      },
+      {
+       "t": "Mobilegamer.biz – top grossing mobile games of 2025",
+       "u": "https://mobilegamer.biz/the-top-grossing-mobile-games-of-2025/"
+      }
+     ],
+     "new": true
+    },
+    {
+     "key": "ccss",
+     "tab": "Candy Crush Soda",
+     "studio": "King · match-3",
+     "scene": "swap",
+     "title": "Candy Crush, but gravity flips",
+     "intro": "Candy Crush Soda Saga keeps Candy Crush's swap-3 rules but adds rising soda: popping bottles lifts the soda line, and candies inside it float up instead of falling. A 2x2 square makes a goal-seeking Swedish Fish, and a 6–7 T-shape makes a Coloring candy.",
+     "counters": [
+      {
+       "k": "moves",
+       "label": "moves left",
+       "v": 20
+      },
+      {
+       "k": "bottles",
+       "label": "bottles popped",
+       "v": 0
+      },
+      {
+       "k": "soda",
+       "label": "soda level",
+       "v": 0
+      },
+      {
+       "k": "bears",
+       "label": "bears freed",
+       "v": 0
+      },
+      {
+       "k": "lives",
+       "label": "lives",
+       "v": 5
+      },
+      {
+       "k": "gold",
+       "label": "gold bars",
+       "v": 0
+      },
+      {
+       "k": "special",
+       "label": "specials made",
+       "v": 0
+      },
+      {
+       "k": "hammer",
+       "label": "hammers",
+       "v": 3
+      }
+     ],
+     "rows": [
+      {
+       "id": "swipe",
+       "input": "Swipe candy",
+       "ctx": "match shape?",
+       "branches": [
+        {
+         "key": "m3",
+         "action": "3 in a line → clear",
+         "mech": "Basic match",
+         "recv": "Board · Bottles",
+         "sys": [
+          "Adjacent bottles crack",
+          "Refill drops in"
+         ],
+         "fx": "match3",
+         "delta": {
+          "moves": -1,
+          "bottles": 1
+         },
+         "needs": null,
+         "say": "A plain 3-match clears candies and pops any soda bottle it touches.",
+         "from": null
+        },
+        {
+         "key": "m4",
+         "action": "4 in a line → Striped",
+         "mech": "Spawn special candy",
+         "recv": "Board · Specials",
+         "sys": [
+          "Stripe follows swipe axis",
+          "Clears full row/col"
+         ],
+         "fx": "match4",
+         "delta": {
+          "moves": -1,
+          "bottles": 1,
+          "special": 1
+         },
+         "needs": null,
+         "say": "Four in a line leave a Striped candy that clears a whole row or column.",
+         "from": null
+        },
+        {
+         "key": "sq",
+         "action": "2x2 square → Fish",
+         "mech": "Spawn Swedish Fish",
+         "recv": "Board · Goal tiles",
+         "sys": [
+          "Fish seeks a goal tile",
+          "Bottles targeted first"
+         ],
+         "fx": "match4",
+         "delta": {
+          "moves": -1,
+          "special": 1
+         },
+         "needs": null,
+         "say": "The Soda signature: a 2x2 square makes a Fish that swims to a goal tile, hitting bottles first.",
+         "from": null
+        },
+        {
+         "key": "lt",
+         "action": "5 in L/T → Wrapped",
+         "mech": "Spawn special candy",
+         "recv": "Board · Specials",
+         "sys": [
+          "3x3 blast",
+          "Goes off twice"
+         ],
+         "fx": "matchL",
+         "delta": {
+          "moves": -1,
+          "bottles": 1,
+          "special": 1
+         },
+         "needs": null,
+         "say": "Five in an L or T make a Wrapped candy that explodes twice.",
+         "from": null
+        },
+        {
+         "key": "none",
+         "action": "No match: swap back",
+         "blocked": true,
+         "fx": "swapback",
+         "say": "No line or square forms, so the candies swap back and no move is spent.",
+         "button": true
+        }
+       ]
+      },
+      {
+       "id": "special",
+       "input": "Swap specials",
+       "ctx": "which special?",
+       "branches": [
+        {
+         "key": "m5",
+         "action": "5 in a row → Color Bomb",
+         "mech": "Spawn Color Bomb",
+         "recv": "Board · Color",
+         "sys": [
+          "Swap: clears 1 colour",
+          "Bottles of that colour pop"
+         ],
+         "fx": "match5",
+         "delta": {
+          "moves": -1,
+          "special": 1
+         },
+         "needs": null,
+         "say": "Five in a straight line make a Color Bomb that wipes every candy and bottle of one colour.",
+         "from": null
+        },
+        {
+         "key": "t7",
+         "action": "6–7 in T → Coloring",
+         "mech": "Spawn Coloring candy",
+         "recv": "Board · Color",
+         "sys": [
+          "Recolours swapped colour",
+          "Sets up mass matches"
+         ],
+         "fx": "colorclear",
+         "delta": {
+          "moves": -1,
+          "special": 1
+         },
+         "needs": null,
+         "say": "Six or seven candies in a T make the Coloring candy, a Soda exclusive that recolours one colour into its own.",
+         "from": null
+        },
+        {
+         "key": "fishstripe",
+         "action": "Fish + Striped",
+         "mech": "Combo: striped fish",
+         "recv": "Fish · Goal tiles",
+         "sys": [
+          "Fish carries the stripe",
+          "Line clear at target"
+         ],
+         "fx": "rowclear",
+         "delta": {
+          "moves": -1,
+          "bottles": 2
+         },
+         "needs": null,
+         "say": "A Fish swapped with a Striped candy flies to a goal tile and clears a line there.",
+         "from": null
+        },
+        {
+         "key": "lone",
+         "action": "Tap special alone",
+         "blocked": true,
+         "fx": "nope",
+         "say": "Specials need a swap or a match to fire; a tap does nothing.",
+         "button": true
+        }
+       ]
+      },
+      {
+       "id": "soda",
+       "input": "Pop bottles",
+       "ctx": "above or in soda?",
+       "branches": [
+        {
+         "key": "rise",
+         "action": "Pop bottle → soda rises",
+         "mech": "Fluid level up",
+         "recv": "Board · Soda line",
+         "sys": [
+          "Soda fills from bottom",
+          "Board zone flips gravity"
+         ],
+         "fx": "match3",
+         "delta": {
+          "moves": -1,
+          "bottles": 1,
+          "soda": 1
+         },
+         "needs": null,
+         "say": "Each popped bottle raises the soda level toward the target line.",
+         "from": null
+        },
+        {
+         "key": "float",
+         "action": "Clear in soda → float up",
+         "mech": "Reverse refill",
+         "recv": "Board · Gravity",
+         "sys": [
+          "New candies rise from bottom",
+          "Cascades run upward"
+         ],
+         "fx": "match3",
+         "delta": {
+          "moves": -1
+         },
+         "needs": null,
+         "say": "Below the soda line, cleared candies are replaced from the bottom, so they float up instead of falling.",
+         "from": null
+        },
+        {
+         "key": "above",
+         "action": "Clear above soda → fall",
+         "mech": "Normal gravity",
+         "recv": "Board · Gravity",
+         "sys": [
+          "Refill from top",
+          "CCS-style cascade"
+         ],
+         "fx": "match3",
+         "delta": {
+          "moves": -1
+         },
+         "needs": null,
+         "say": "Above the soda line it plays like Candy Crush Saga, with candies dropping from the top.",
+         "from": null
+        },
+        {
+         "key": "bear",
+         "action": "Free bubble bear",
+         "mech": "Goal creature floats",
+         "recv": "Bear · Candy string",
+         "sys": [
+          "Clear around bear",
+          "Bear floats above string"
+         ],
+         "fx": "match3",
+         "delta": {
+          "moves": -1,
+          "bears": 1
+         },
+         "needs": null,
+         "say": "In Bubble levels, clearing the candies around a bear lets it float up past the candy necklace.",
+         "from": null
+        }
+       ]
+      },
+      {
+       "id": "booster",
+       "input": "Use booster",
+       "ctx": "owned or buy?",
+       "branches": [
+        {
+         "key": "hammer",
+         "action": "Lollipop hammer → smash",
+         "mech": "Remove one tile",
+         "recv": "Board · Blocker",
+         "sys": [
+          "No move spent",
+          "Hits frosting/bottle"
+         ],
+         "fx": "smash",
+         "delta": {
+          "hammer": -1
+         },
+         "needs": null,
+         "say": "The hammer removes any single candy or blocker without costing a move.",
+         "from": null
+        },
+        {
+         "key": "buy",
+         "action": "Buy with gold bars",
+         "mech": "Hard-currency sink",
+         "recv": "Shop · Gold bars",
+         "sys": [
+          "Gold bars spent",
+          "Booster granted"
+         ],
+         "fx": "smash",
+         "delta": {
+          "gold": -1
+         },
+         "needs": {
+          "gold": 1
+         },
+         "say": "With no hammer in stock, the shop sells boosters for gold bars.",
+         "from": null
+        },
+        {
+         "key": "nogold",
+         "action": "No gold: open shop",
+         "blocked": true,
+         "fx": "nope",
+         "say": "Without gold bars the booster is locked and the game routes you to the IAP shop.",
+         "button": true
+        }
+       ]
+      },
+      {
+       "id": "end",
+       "input": "Last move made",
+       "ctx": "goal met?",
+       "branches": [
+        {
+         "key": "win",
+         "action": "Goal met → Win",
+         "mech": "Sugar crush payout",
+         "recv": "Map · Stars",
+         "sys": [
+          "Leftover moves → specials",
+          "Stars + pass progress"
+         ],
+         "fx": "win",
+         "delta": {
+          "moves": 0
+         },
+         "needs": null,
+         "say": "Meeting the goal triggers the end-of-level bonus, turns leftover moves into specials, and awards stars.",
+         "from": null
+        },
+        {
+         "key": "cont",
+         "action": "Out of moves → +moves",
+         "mech": "Continue offer",
+         "recv": "Shop · Gold bars",
+         "sys": [
+          "Gold bars for extra moves",
+          "Level state kept"
+         ],
+         "fx": "shuffle",
+         "delta": {
+          "moves": 5,
+          "gold": -1
+         },
+         "needs": {
+          "gold": 1
+         },
+         "say": "Out of moves, the lose popup offers extra moves for gold bars, the core monetization moment.",
+         "from": null
+        },
+        {
+         "key": "lose",
+         "action": "Decline → lose a life",
+         "mech": "Life drain",
+         "recv": "Lives · Timer",
+         "sys": [
+          "1 of 5 lives lost",
+          "~15 min regen"
+         ],
+         "fx": "nope",
+         "delta": {
+          "lives": -1
+         },
+         "needs": null,
+         "say": "Declining costs one of five lives; each life refills in roughly 15 minutes.",
+         "from": null
+        },
+        {
+         "key": "nolives",
+         "action": "0 lives: wait or pay",
+         "blocked": true,
+         "fx": "nope",
+         "say": "With no lives left you wait, ask friends, or buy a refill.",
+         "button": true
+        }
+       ]
+      }
+     ],
+     "tour": [
+      [
+       "swipe",
+       "m3",
+       "3-match pops a soda bottle"
+      ],
+      [
+       "soda",
+       "rise",
+       "Bottles raise the soda line",
+       1500
+      ],
+      [
+       "soda",
+       "float",
+       "In soda, candies float upward",
+       1800
+      ],
+      [
+       "swipe",
+       "sq",
+       "2x2 square spawns a Swedish Fish"
+      ],
+      [
+       "special",
+       "fishstripe",
+       "Fish + Striped: line clear at goal"
+      ],
+      [
+       "special",
+       "t7",
+       "6–7 in T: Coloring candy",
+       1500
+      ],
+      [
+       "booster",
+       "hammer",
+       "Hammer smashes a blocker"
+      ],
+      [
+       "end",
+       "cont",
+       "Out of moves: buy +moves",
+       1800
+      ],
+      [
+       "end",
+       "win",
+       "Goal met: Sugar Crush + stars"
+      ]
+     ],
+     "takes": [
+      "Changing one physics rule (refill direction below the soda line) refreshed a known ruleset; Sensor Tower put CCSS at $2B+ lifetime by Q3 2019.",
+      "A cheap 2x2 Fish that seeks the goal lets small matches make guided progress, which lowers frustration and keeps the special-candy ladder (4/2x2/5L/5I/7T) readable.",
+      "The economy copies CCS (5 lives, ~15 min regen, gold-bar continues), with live-ops layered on top: a Free/Deluxe Reward Pass, the Soda Cup tournament, and anniversary gifting."
+     ],
+     "vids": [
+      {
+       "t": "Candy Crush Soda Saga – Gameplay Walkthrough",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=6srLzjE98s0"
+      },
+      {
+       "t": "Candy Crush Soda Saga Android Gameplay #31",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=5QXYYokofx4"
+      },
+      {
+       "t": "Candy Crush Soda Saga Android Gameplay – Old Version #1",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=zU7P2Z3bKRM"
+      },
+      {
+       "t": "Candy Crush Soda Saga review (2014)",
+       "s": "TouchArcade",
+       "u": "https://toucharcade.com/2014/11/12/candy-crush-soda-saga-review/",
+       "doc": true
+      },
+      {
+       "t": "Candy Crush Soda Saga passes $2B lifetime revenue",
+       "s": "Sensor Tower",
+       "u": "https://sensortower.com/blog/candy-crush-soda-saga-two-billion-revenue",
+       "doc": true
+      }
+     ],
+     "glance": {
+      "stores": {
+       "ios": "https://apps.apple.com/us/app/candy-crush-soda-saga/id850417475",
+       "android": "https://play.google.com/store/apps/details?id=com.king.candycrushsodasaga"
+      },
+      "studio": "King (Activision Blizzard / Microsoft)",
+      "launched": "2014 (Android soft launch mid-2014; iOS 2014-11-11)",
+      "why": [
+       "$2B+ lifetime revenue and 410M installs by Q3 2019 (Sensor Tower)",
+       "19% of King's Q3 2019 revenue ($85M of $450M), King's #2 title after CCS",
+       "4.72★ from 776K US iOS ratings; still updated in 2026 (v1.328.3, Sept 2026)"
+      ],
+      "stats": [
+       {
+        "label": "Lifetime revenue",
+        "value": "$2B+ (Sensor Tower, Q3 2019)"
+       },
+       {
+        "label": "Installs",
+        "value": "410M (Q3 2019)"
+       },
+       {
+        "label": "US share of revenue",
+        "value": "55% ($1.1B)"
+       },
+       {
+        "label": "iOS US rating",
+        "value": "4.72 / 776,282 ratings (Oct 2026)"
+       },
+       {
+        "label": "Latest iOS version",
+        "value": "1.328.3 (2026-09-29)"
+       },
+       {
+        "label": "Level types",
+        "value": "7 core: Soda, Frosting, Bubble, Honey, Chocolate, Bubble Gum, Jam"
+       }
+      ],
+      "shots": [
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b7/63/21/b7632152-66ae-5ec7-a2fc-dff4dc94d6db/834008_ccss_lt_shaking-candies-aso-bau-nov25-despod-despod_sta_ios-6.9_1290x2796_1_en__U00281_U0029.jpg/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/42/64/67/426467f6-de05-8bba-c56b-c518e0bbf8e5/834008_ccss_lt_shaking-candies-aso-bau-nov25-despod-despod_sta_ios-6.9_1290x2796_2_en__U00281_U0029.jpg/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/56/16/a9/5616a916-04b8-35e5-98b8-5b1823a9157c/834008_ccss_lt_shaking-candies-aso-bau-nov25-despod-despod_sta_ios-6.9_1290x2796_3_en__U00281_U0029.jpg/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f7/ef/bf/f7efbfbc-398e-00a7-bdc5-95f2db58ce1b/465405_CCSS_Special-FX-Screenshots-Resize_sta_ios-6.7_1290x2796_4_en.jpg/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2d/71/2c/2d712c84-f7ae-efd2-e98b-914f4744d0de/465405_CCSS_Special-FX-Screenshots-Resize_sta_ios-6.7_1290x2796_1_en.jpg/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/07/7d/12/077d12d9-514c-e359-e826-762c29f32164/465405_CCSS_Special-FX-Screenshots-Resize_sta_ios-6.7_1290x2796_2_en.jpg/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/dd/50/e5/dd50e5f1-8d5f-5ca2-9afb-0cf27243f13b/465405_CCSS_Special-FX-Screenshots-Resize_sta_ios-6.7_1290x2796_3_en.jpg/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f9/c3/b2/f9c3b2ef-b098-8d89-bb85-c38d37a29f17/465405_CCSS_Special-FX-Screenshots-Resize_sta_ios-6.7_1290x2796_5_en.jpg/320x480bb.jpg"
+      ],
+      "gif": null,
+      "video": {
+       "t": "Candy Crush Soda Saga – Gameplay Walkthrough",
+       "u": "https://www.youtube.com/watch?v=6srLzjE98s0"
+      }
+     },
+     "details": {
+      "rules": [
+       "Swap adjacent candies to make 3+ of a colour in a line, or a 2x2 square; an invalid swap reverts.",
+       "Each level has a fixed move count and a goal set by its type.",
+       "Specials: 4 in a line = Striped; 2x2 = Swedish/Candy Fish; 5 in L/T = Wrapped (fires twice); 5 in a line = Color Bomb; 6–7 in T = Coloring candy.",
+       "Soda levels: popping bottles raises soda. Below the soda line, refills float up from the bottom; above it, candies fall as normal.",
+       "Level types: Soda (pop bottles/fill), Frosting (break ice to free bears), Bubble (float bears above candy string), Honey (clear honey to find bears), Chocolate (eat all), Bubble Gum (chew all), Jam (spread jam).",
+       "5 lives; failing costs 1; a life regenerates in ~15 min; lives can be bought or requested from friends.",
+       "Out of moves: extra moves can be bought; boosters (e.g. the Lollipop hammer) remove tiles."
+      ],
+      "screens": [
+       {
+        "name": "Saga map",
+        "desc": "A scrolling path of numbered levels grouped by episode, with stars, event entry points, and a Reward Pass icon."
+       },
+       {
+        "name": "Level popup",
+        "desc": "Shows the level type and goal, the move count, and pre-level booster picks; Play spends a life on failure."
+       },
+       {
+        "name": "Board / HUD",
+        "desc": "The match grid with the soda line, plus the moves counter, goal tracker (bottles, bears, etc.), score/star bar, and in-game boosters."
+       },
+       {
+        "name": "Win",
+        "desc": "A Sugar Crush-style payout turns leftover moves into specials, followed by stars and score with pass and event progress."
+       },
+       {
+        "name": "Out of moves / continue",
+        "desc": "Offers extra moves for gold bars; declining costs a life."
+       },
+       {
+        "name": "Shop",
+        "desc": "Gold bar packs and booster bundles bought with IAP (pricing not verified)."
+       },
+       {
+        "name": "Reward Pass",
+        "desc": "Quests earn Soda Caps across Free and Deluxe tracks in Small, Medium or Big sizes; it is time-limited."
+       },
+       {
+        "name": "Events / tournaments",
+        "desc": "For example the Soda Cup, a month-long leaderboard for collecting a featured candy (Nov 2024: 500 gold bars to ~50k winners)."
+       }
+      ],
+      "monetization": {
+       "currencies": [
+        "Gold bars (hard currency)",
+        "Soda Caps (Reward Pass progress)"
+       ],
+       "iap": [
+        "Gold bar packs (prices not verified this session)",
+        "Reward Pass Deluxe track",
+        "Lives, extra moves, boosters"
+       ],
+       "ads": "No reliable source found on ads in CCSS; the economy is IAP-led.",
+       "sinks": [
+        "Extra moves on fail",
+        "Life refills",
+        "Boosters (hammer etc.)",
+        "Deluxe pass"
+       ],
+       "liveops": [
+        "Reward Pass (rotating, quest-driven)",
+        "Soda Cup monthly tournament",
+        "11 Days of Gifting (10th anniversary, Nov 19–29 2024)",
+        "Seasonal events; Nov 2024 audio refresh"
+       ],
+       "social": [
+        "Facebook-linked progress sync",
+        "Ask friends for lives",
+        "Leaderboards in tournaments"
+       ]
+      },
+      "flow": [
+       "Open saga map and pick next level",
+       "Popup: read goal and moves, select boosters",
+       "Swap candies to match and pop bottles",
+       "Raise soda; candies in soda float up",
+       "Build specials (Fish, Striped, Wrapped, Bomb, Coloring) and combo them",
+       "Meet goal → Sugar Crush, stars, pass progress",
+       "Or run out → buy moves with gold or lose a life",
+       "Lives regen or refill → next attempt"
+      ]
+     },
+     "sources": [
+      {
+       "t": "iTunes Lookup API (id 850417475)",
+       "u": "https://itunes.apple.com/lookup?id=850417475&country=us"
+      },
+      {
+       "t": "Candy Crush Soda Wiki – Candies",
+       "u": "https://candycrushsoda.fandom.com/wiki/Candies"
+      },
+      {
+       "t": "Candy Crush Soda Wiki – Level types",
+       "u": "https://candycrushsoda.fandom.com/wiki/Level_types"
+      },
+      {
+       "t": "AppGamer – How to solve the puzzles",
+       "u": "https://www.appgamer.com/candycrushsodasaga/strategy-guide/how-to-solve-the-puzzles"
+      },
+      {
+       "t": "TouchArcade review (2014-11-12)",
+       "u": "https://toucharcade.com/2014/11/12/candy-crush-soda-saga-review/"
+      },
+      {
+       "t": "King Community – Reward Pass",
+       "u": "https://community.king.com/en/candy-crush-soda-saga/kb/articles/1388-reward-pass"
+      },
+      {
+       "t": "Bleeding Cool – 10th anniversary (2024-11-08)",
+       "u": "https://bleedingcool.com/games/candy-crush-soda-saga-celebrates-its-10th-anniversary"
+      },
+      {
+       "t": "Sensor Tower – CCSS $2B lifetime",
+       "u": "https://sensortower.com/blog/candy-crush-soda-saga-two-billion-revenue"
+      },
+      {
+       "t": "PocketGamer.biz – CCSS $2B",
+       "u": "https://www.pocketgamer.biz/candy-crush-soda-saga-2-billion-dollars"
+      },
+      {
+       "t": "Mobilegamer.biz – CCS $15B lifetime",
+       "u": "https://mobilegamer.biz/candy-crush-saga-has-passed-15bn-in-lifetime-iap-revenue-says-sensor-tower/"
+      },
+      {
+       "t": "PocketGamer – soft launch on Android",
+       "u": "https://www.pocketgamer.com/candy-crush-soda-saga/king-soft-launches-candy-crush-saga-spin-off-candy-crush-soda-saga-on-android/"
+      }
+     ],
+     "new": true
+    }
+   ]
+  },
+  {
+   "id": "reno",
+   "label": "Match-3 + renovation",
+   "blurb": "Playrix-style swap match-3 where every win pays a star that renovates a home or garden, with decor choices and a story.",
+   "games": [
+    {
+     "key": "gs",
+     "tab": "Gardenscapes",
+     "studio": "Playrix · match-3 + renovation",
+     "scene": "swap",
+     "title": "Match pieces, restore Austin's garden",
+     "intro": "Swap fruit-and-flower pieces to hit level goals within a move limit; each win pays one star. Stars buy garden restoration tasks with Austin the butler, often with a choice of three decor styles.",
+     "counters": [
+      {
+       "k": "moves",
+       "label": "moves left",
+       "v": 20
+      },
+      {
+       "k": "goal",
+       "label": "gnomes / goal",
+       "v": 0
+      },
+      {
+       "k": "stars",
+       "label": "stars",
+       "v": 0
+      },
+      {
+       "k": "power",
+       "label": "explosives",
+       "v": 0
+      },
+      {
+       "k": "rainbow",
+       "label": "rainbow bar %",
+       "v": 0
+      },
+      {
+       "k": "lives",
+       "label": "lives",
+       "v": 5
+      },
+      {
+       "k": "coins",
+       "label": "coins",
+       "v": 900
+      }
+     ],
+     "rows": [
+      {
+       "id": "swipe",
+       "input": "Swipe piece",
+       "ctx": "how many pieces matched?",
+       "branches": [
+        {
+         "key": "m3",
+         "action": "3 in a row clears",
+         "mech": "Basic match",
+         "recv": "Board · Goals",
+         "sys": [
+          "3 pieces removed",
+          "Gravity refills"
+         ],
+         "fx": "match3",
+         "delta": {
+          "moves": -1,
+          "goal": 1
+         },
+         "needs": null,
+         "say": "Three pieces clear, new ones fall in, one move spent.",
+         "from": null
+        },
+        {
+         "key": "m4",
+         "action": "Match 4 → Firecracker",
+         "mech": "Spawn explosive",
+         "recv": "Board · Explosives",
+         "sys": [
+          "Firecracker on moved tile",
+          "Cross-shaped blast"
+         ],
+         "fx": "match4",
+         "delta": {
+          "moves": -1,
+          "goal": 2,
+          "power": 1
+         },
+         "needs": null,
+         "say": "Four matched pieces leave a Firecracker with a cross-shaped blast.",
+         "from": null
+        },
+        {
+         "key": "mL",
+         "action": "5 or T/L → Bomb",
+         "mech": "Spawn explosive",
+         "recv": "Board · Explosives",
+         "sys": [
+          "Bomb: 2-tile radius",
+          "6 = Dynamite, 7 = TNT"
+         ],
+         "fx": "matchL",
+         "delta": {
+          "moves": -1,
+          "goal": 3,
+          "power": 1
+         },
+         "needs": null,
+         "say": "Bigger matches climb the ladder: Bomb, then Dynamite, then a TNT barrel.",
+         "from": null
+        },
+        {
+         "key": "none",
+         "action": "No match: swap back",
+         "blocked": true,
+         "button": true,
+         "fx": "swapback",
+         "say": "No line forms, so the pieces slide back and no move is spent."
+        }
+       ]
+      },
+      {
+       "id": "power",
+       "input": "Double-tap explosive",
+       "ctx": "what's next to it?",
+       "branches": [
+        {
+         "key": "blast",
+         "action": "Detonate Bomb",
+         "mech": "Area clear",
+         "recv": "Board · Rainbow Bar",
+         "sys": [
+          "Clears 2-tile radius",
+          "Charges Rainbow Bar"
+         ],
+         "fx": "bomb",
+         "delta": {
+          "moves": -1,
+          "goal": 4,
+          "rainbow": 40,
+          "power": -1
+         },
+         "needs": null,
+         "say": "The bomb clears a radius and pours charge into the Rainbow Bar.",
+         "from": null
+        },
+        {
+         "key": "chain",
+         "action": "Chain into TNT",
+         "mech": "Chain reaction",
+         "recv": "Board · Explosives",
+         "sys": [
+          "Adjacent explosives fire",
+          "Big Rainbow charge"
+         ],
+         "fx": "smash",
+         "delta": {
+          "moves": -1,
+          "goal": 8,
+          "rainbow": 60,
+          "power": -2
+         },
+         "needs": {
+          "power": 2
+         },
+         "say": "An explosive next to another sets it off too, so chains are the big payoff.",
+         "from": null
+        },
+        {
+         "key": "rain",
+         "action": "Rainbow Blast spawns",
+         "mech": "Meter payoff",
+         "recv": "Board · Colors",
+         "sys": [
+          "Bar full → random spawn",
+          "Use on a piece: color gone"
+         ],
+         "fx": "colorclear",
+         "delta": {
+          "moves": -1,
+          "goal": 6,
+          "rainbow": -100
+         },
+         "needs": {
+          "rainbow": 100
+         },
+         "say": "A full bar drops a Rainbow Blast; aim it at a piece to wipe that color.",
+         "from": null
+        }
+       ]
+      },
+      {
+       "id": "boost",
+       "input": "Use booster",
+       "ctx": "pre-level or in-level?",
+       "branches": [
+        {
+         "key": "pre",
+         "action": "Pre-level: 2 Bombs",
+         "mech": "Start bonus",
+         "recv": "Level popup · Board",
+         "sys": [
+          "2 Bombs placed at start",
+          "Booster stock -1"
+         ],
+         "fx": "bomb",
+         "delta": {
+          "power": 2
+         },
+         "needs": null,
+         "say": "Toggled on in the level popup, two Bombs land on the board before move one.",
+         "from": null
+        },
+        {
+         "key": "shovel",
+         "action": "Shovel one tile",
+         "mech": "Free removal",
+         "recv": "HUD · Board",
+         "sys": [
+          "Removes 1 piece/layer",
+          "Costs no move"
+         ],
+         "fx": "smash",
+         "delta": {
+          "goal": 1
+         },
+         "needs": null,
+         "say": "The Shovel digs out one piece or obstacle layer without spending a move.",
+         "from": null
+        },
+        {
+         "key": "rake",
+         "action": "Rake row + column",
+         "mech": "Free line clear",
+         "recv": "HUD · Board",
+         "sys": [
+          "Clears 1 row + 1 column",
+          "Costs no move"
+         ],
+         "fx": "rowclear",
+         "delta": {
+          "goal": 4
+         },
+         "needs": null,
+         "say": "The Rake sweeps a full row and column; the move counter doesn't budge.",
+         "from": null
+        },
+        {
+         "key": "glove",
+         "action": "Glove on locked piece",
+         "blocked": true,
+         "button": true,
+         "fx": "nope",
+         "say": "The Gardening Glove can't swap locked elements."
+        }
+       ]
+      },
+      {
+       "id": "end",
+       "input": "Moves hit zero",
+       "ctx": "goals complete?",
+       "branches": [
+        {
+         "key": "win",
+         "action": "Level complete",
+         "mech": "Win + bonus",
+         "recv": "Win screen · Wallet",
+         "sys": [
+          "Leftover moves explode",
+          "+1 star, +coins"
+         ],
+         "fx": "win",
+         "delta": {
+          "stars": 1,
+          "coins": 50
+         },
+         "needs": null,
+         "say": "Goals met: leftover moves turn into explosives for bonus coins, plus a star.",
+         "from": null
+        },
+        {
+         "key": "cont",
+         "action": "Buy +5 moves",
+         "mech": "Continue offer",
+         "recv": "Lose popup · Wallet",
+         "sys": [
+          "900 coins spent",
+          "Moves +5"
+         ],
+         "fx": "shuffle",
+         "delta": {
+          "moves": 5,
+          "coins": -900
+         },
+         "needs": {
+          "coins": 900
+         },
+         "say": "Out of moves short of the goal, 900 coins buys five more.",
+         "from": null
+        },
+        {
+         "key": "fail",
+         "action": "Give up: lose life",
+         "mech": "Fail state",
+         "recv": "Lives · Map",
+         "sys": [
+          "Life -1 (cap 5)",
+          "900 coins refills all"
+         ],
+         "fx": "nope",
+         "delta": {
+          "lives": -1
+         },
+         "needs": null,
+         "say": "Declining the offer costs a life; lives refill over time or with coins.",
+         "from": null
+        }
+       ]
+      },
+      {
+       "id": "meta",
+       "input": "Spend star on task",
+       "ctx": "which garden task?",
+       "branches": [
+        {
+         "key": "task",
+         "action": "Restore fountain",
+         "mech": "Renovation task",
+         "recv": "Garden scene · Story",
+         "sys": [
+          "Star -1",
+          "Austin story beat"
+         ],
+         "fx": "win",
+         "delta": {
+          "stars": -1
+         },
+         "needs": {
+          "stars": 1
+         },
+         "say": "One star completes a task; Austin reacts and the story moves on.",
+         "from": null
+        },
+        {
+         "key": "decor",
+         "action": "Pick 1 of 3 styles",
+         "mech": "Decor choice",
+         "recv": "Garden scene · Decor",
+         "sys": [
+          "3 style options",
+          "Swap later"
+         ],
+         "fx": "match5",
+         "delta": {},
+         "needs": null,
+         "say": "Some tasks open a picker with three decor styles to choose from.",
+         "from": null
+        },
+        {
+         "key": "broke",
+         "action": "No stars: play level",
+         "blocked": true,
+         "button": true,
+         "fx": "nope",
+         "say": "Tasks need stars, and stars only come from winning levels."
+        }
+       ]
+      }
+     ],
+     "tour": [
+      [
+       "swipe",
+       "m3",
+       "Swap three pieces: a basic match"
+      ],
+      [
+       "swipe",
+       "m4",
+       "Match four: Firecracker"
+      ],
+      [
+       "swipe",
+       "mL",
+       "Bigger matches: Bomb → Dynamite → TNT"
+      ],
+      [
+       "power",
+       "chain",
+       "Explosives chain into each other",
+       1600
+      ],
+      [
+       "power",
+       "rain",
+       "Full bar drops a Rainbow Blast"
+      ],
+      [
+       "boost",
+       "rake",
+       "Rake clears a cross, no move spent"
+      ],
+      [
+       "end",
+       "cont",
+       "Short? +5 moves for 900 coins",
+       1600
+      ],
+      [
+       "end",
+       "win",
+       "Win: bonus blasts and one star"
+      ],
+      [
+       "meta",
+       "decor",
+       "Spend star, pick 1 of 3 decor styles",
+       1800
+      ]
+     ],
+     "takes": [
+      "Match size, not shape, drives power: 4→5→6→7 pieces climb Firecracker→Bomb→Dynamite→TNT, and blasts charge a Rainbow meter.",
+      "Each win pays one star and stars can't be bought. Every level visibly restores a bit of the garden and moves Austin's story forward.",
+      "One currency (coins) drives the sinks: +5 moves or a full life refill each cost 900 coins, plus a Season Pass with 8 lives instead of 5 and extra moves."
+     ],
+     "vids": [
+      {
+       "t": "Gardenscapes – Gameplay Walkthrough Part 1",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=LDbYh3UU3ro"
+      },
+      {
+       "t": "Gardenscapes (by Playrix) iOS Gameplay Video (HD)",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=1YBMlWTD_uM"
+      },
+      {
+       "t": "Gardenscapes Full Game Walkthrough Longplay",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=AOZaTRHOR5w"
+      },
+      {
+       "t": "Gardenscapes surpasses $3B in lifetime player spending",
+       "s": "PocketGamer.biz",
+       "u": "https://pocketgamer.biz/news/77103/gardenscapes-surpasses-3-billion-in-lifetime-player-spending/",
+       "doc": true
+      },
+      {
+       "t": "Why Playrix's misleading ads finally got banned",
+       "s": "PocketGamer.biz",
+       "u": "https://www.pocketgamer.biz/news/74862/master-the-meta-why-playrixs-misleading-ads-finally-got-banned/",
+       "doc": true
+      }
+     ],
+     "glance": {
+      "stores": {
+       "ios": "https://apps.apple.com/us/app/gardenscapes/id1105855019",
+       "android": "https://play.google.com/store/apps/details?id=com.playrix.gardenscapes"
+      },
+      "studio": "Playrix",
+      "launched": "Aug 2016 (iOS 25 Aug 2016)",
+      "why": [
+       "~$4.47B lifetime net IAP and 729M downloads (AppMagic, 2026), Playrix's biggest title",
+       "Still $396–436M IAP in 2025 (AppMagic; #17 grossing worldwide) despite downloads down ~89% from the 2020 peak",
+       "US is ~37% of spend; 9.2M avg DAU, $0.15 ARPDAU, flat YoY in H1 2026"
+      ],
+      "stats": [
+       {
+        "label": "Lifetime net IAP",
+        "value": "$4.47B (AppMagic, 2026)"
+       },
+       {
+        "label": "Lifetime downloads",
+        "value": "728.8M (AppMagic, 2026)"
+       },
+       {
+        "label": "2025 IAP revenue",
+        "value": "$396M (#17, AppMagic) / $436M (Udonis)"
+       },
+       {
+        "label": "Peak year",
+        "value": "2020: $668M net, 205.6M downloads"
+       },
+       {
+        "label": "DAU / MAU (May 2026)",
+        "value": "7.3M / 17.8M"
+       },
+       {
+        "label": "US App Store rating",
+        "value": "4.69★ (1.69M ratings)"
+       },
+       {
+        "label": "Levels",
+        "value": "16,000+"
+       }
+      ],
+      "shots": [
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/da/97/8a/da978ade-81de-4498-d677-83e3055df51b/1284x2778_gs_aso_screenshot134_en_v1_p1_as.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d3/0c/80/d30c808a-2c7b-c22b-68ca-a9aeb147bd51/1284x2778_gs_aso_screenshot134_en_v1_p2_as.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c0/61/52/c061525d-a61f-1c1d-b2ab-a738930a48a7/1284x2778_gs_aso_screenshot134_en_v1_p3_as.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/56/97/f7/5697f7d3-ac74-46ab-f352-8d089794aa07/1284x2778_gs_aso_screenshot134_en_v1_p4_as.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d7/29/c7/d729c7e0-f39f-f1a2-3ee9-b35adf27d843/1284x2778_gs_aso_screenshot134_en_v1_p5_as.png/320x480bb.jpg"
+      ],
+      "gif": null,
+      "video": {
+       "t": "Gardenscapes – Gameplay Walkthrough Part 1",
+       "u": "https://www.youtube.com/watch?v=LDbYh3UU3ro"
+      }
+     },
+     "details": {
+      "rules": [
+       "Each level has a fixed move budget and 1–2 goals (collect pieces, free gnomes under grass, bring lemonade down).",
+       "Valid swaps must form a line of 3+; otherwise the pieces swap back.",
+       "Explosives by match size: 4 Firecracker (cross), 5 or T/L Bomb (2-tile radius), 6 Dynamite (3), 7+ TNT (4). They detonate when moved or double-tapped and chain into adjacent explosives.",
+       "Detonations charge the Rainbow Bar. When it is full, a Rainbow Blast spawns at random and clears one color; two Rainbow Blasts together clear one board layer.",
+       "Fail = moves run out before goals: offer of +5 moves for 900 coins; declining costs 1 life.",
+       "Max 5 lives (8 with Season/Garden Pass); 900 coins refills all; friends can send hearts.",
+       "Pre-level boosters: Rainbow Blast, Two Bombs, Rainbow Blast + Dynamite. In-level boosters (no move cost): Shovel, Rake, Gardening Glove.",
+       "Win: leftover moves convert to explosives for bonus coins; +1 star (~50 coins per level per a 2016–24 guide)."
+      ],
+      "screens": [
+       {
+        "name": "Garden scene (home)",
+        "desc": "Restored area with Austin; stars, coins and lives in the HUD; task list with star costs; Play button with level number; event icons on the sides."
+       },
+       {
+        "name": "Level popup",
+        "desc": "Level goals plus pre-level booster toggles (Rainbow Blast, 2 Bombs, Rainbow + Dynamite) and Play."
+       },
+       {
+        "name": "Board / HUD",
+        "desc": "Moves counter, goal counters, Rainbow Bar, in-level booster bar (Shovel, Rake, Glove)."
+       },
+       {
+        "name": "Win",
+        "desc": "Leftover-move explosions, coins and +1 star, then back to the garden."
+       },
+       {
+        "name": "Lose / continue",
+        "desc": "+5 moves for 900 coins, otherwise lose a life."
+       },
+       {
+        "name": "Decor picker",
+        "desc": "Pick 1 of 3 styles for a restored object."
+       },
+       {
+        "name": "Shop",
+        "desc": "Coin packs, Gold Reserve, Hot Offer, Garden, Botanist and Florist Kits, Golden Ticket, Season Pass."
+       },
+       {
+        "name": "Events / Season",
+        "desc": "Season (Garden Pass) track, Expeditions, competitions, Lucky Spin, themed seasons (e.g. Birthday)."
+       },
+       {
+        "name": "Team & mailbox",
+        "desc": "Team leaderboard by member points, friend hearts, character mail."
+       }
+      ],
+      "monetization": {
+       "currencies": [
+        "Coins (only purchasable currency)",
+        "Stars (earned only by winning levels; spent on tasks)",
+        "Lives (5 max; 8 with pass)"
+       ],
+       "iap": [
+        "1000 Coins A$1.99–2.99",
+        "Gold Reserve A$4.99",
+        "Hot Offer A$2.99",
+        "Garden Kit A$2.99",
+        "Golden Ticket A$7.99",
+        "Botanist Kit A$9.99",
+        "Florist Kit A$14.99",
+        "Season Pass A$14.99 (AU App Store, Nov 2026)"
+       ],
+       "ads": "IAP-led; famous UA ads showing pin-pull / rescue mini-games, ruled misleading by the UK ASA (30 Sep 2020). In-game rewarded video not documented.",
+       "sinks": [
+        "+5 moves for 900 coins",
+        "Full life refill for 900 coins",
+        "Boosters bought with coins",
+        "Speeding up tasks with coins"
+       ],
+       "liveops": [
+        "Season / Garden Pass (from level 35; 1 point per level, more on hard levels)",
+        "Expeditions",
+        "Competitions vs players",
+        "Lucky Spin",
+        "Themed seasons (Birthday, Chill)",
+        "Daily Shovel reward"
+       ],
+       "social": [
+        "Teams with leaderboard",
+        "Pass gives teammates a 50-coin gift",
+        "Facebook / Game Center friends send hearts"
+       ]
+      },
+      "flow": [
+       "Open the garden scene and see Austin's task list",
+       "Tap Play, pick pre-level boosters",
+       "Swap pieces; matches of 4–7 build explosives",
+       "Detonate and chain explosives to charge the Rainbow Bar",
+       "Hit goals before moves run out (or buy +5 moves)",
+       "Win: leftover moves explode for coins, +1 star",
+       "Spend the star on a restoration task and pick 1 of 3 decor styles",
+       "The story beat plays, the next task unlocks, and the loop repeats"
+      ]
+     },
+     "sources": [
+      {
+       "t": "Udonis – Gardenscapes statistics (AppMagic, 2026)",
+       "u": "https://www.blog.udonis.co/statistics/gardenscapes"
+      },
+      {
+       "t": "Mobilegamer.biz – Top grossing mobile games of 2025 (13 Jan 2026)",
+       "u": "https://mobilegamer.biz/the-top-grossing-mobile-games-of-2025/"
+      },
+      {
+       "t": "PocketGamer.biz – Gardenscapes surpasses $3B (Sensor Tower, 2021)",
+       "u": "https://pocketgamer.biz/news/77103/gardenscapes-surpasses-3-billion-in-lifetime-player-spending/"
+      },
+      {
+       "t": "AppMagic – Casual Games Report H1 2026",
+       "u": "https://appmagic.rocks/research/casual-report-H12026"
+      },
+      {
+       "t": "Gamigion – Top 10 grossing casual games H1 2026 (29 Jul 2026)",
+       "u": "https://www.gamigion.com/top-10-grossing-casual-games-h1-2026-match-3-domination/"
+      },
+      {
+       "t": "BlueStacks – Gardenscapes advanced mechanics",
+       "u": "https://www.bluestacks.com/blog/game-guides/gardenscapes/gs-advanced-mechanics-en.html"
+      },
+      {
+       "t": "TalkAndroid – Gardenscapes tips (upd. May 2024)",
+       "u": "https://www.talkandroid.com/460356-gardenscapes-new-acres-tips-strategies/"
+      },
+      {
+       "t": "Playrix Helpshift – Gardenscapes boosters",
+       "u": "https://playrix.helpshift.com/hc/en/5-gardenscapes/faq/16020-what-s-a-booster-what-are-they-for"
+      },
+      {
+       "t": "Playrix Helpshift – Garden Pass",
+       "u": "https://playrix.helpshift.com/hc/en/5-gardenscapes/faq/15118-garden-pass"
+      },
+      {
+       "t": "Critical Play: Gardenscapes (Medium, 2020)",
+       "u": "https://medium.com/game-design-fundamentals/critical-play-gardenscapes-bbddd429bf6"
+      },
+      {
+       "t": "App Store AU – Gardenscapes (IAP list)",
+       "u": "https://apps.apple.com/au/app/id1105855019"
+      },
+      {
+       "t": "iTunes lookup – Gardenscapes",
+       "u": "https://itunes.apple.com/lookup?id=1105855019&country=us"
+      },
+      {
+       "t": "PocketGamer.biz – Why Playrix's misleading ads got banned (Oct 2020)",
+       "u": "https://www.pocketgamer.biz/news/74862/master-the-meta-why-playrixs-misleading-ads-finally-got-banned/"
+      },
+      {
+       "t": "ASA ruling on PLR Worldwide Sales Ltd",
+       "u": "https://asa.org.uk/rulings/plr-worldwide-sales-ltd-g20-1061644-plr-worldwide-sales-ltd.html"
+      },
+      {
+       "t": "Game Developer – UK regulator bans Homescapes/Gardenscapes pin ads",
+       "u": "https://www.gamedeveloper.com/business/uk-regulator-bans-misleading-i-homescapes-i-i-gardenscapes-i-pin-puzzle-ads"
+      },
+      {
+       "t": "PocketGamer.biz – The making of Homescapes (Nov 2017)",
+       "u": "https://www.pocketgamer.biz/the-making-of-homescapes/"
+      }
+     ],
+     "new": true
+    },
+    {
+     "key": "hs",
+     "tab": "Homescapes",
+     "studio": "Playrix · match-3 + renovation",
+     "scene": "swap",
+     "title": "Match tiles, rebuild Austin's mansion",
+     "intro": "Swap household tiles to clear goals within a move limit; each win earns one star. Stars renovate rooms of Austin's family mansion, with decor choices and a family-drama story.",
+     "counters": [
+      {
+       "k": "moves",
+       "label": "moves left",
+       "v": 20
+      },
+      {
+       "k": "goal",
+       "label": "goal items",
+       "v": 0
+      },
+      {
+       "k": "stars",
+       "label": "stars",
+       "v": 0
+      },
+      {
+       "k": "power",
+       "label": "power-ups",
+       "v": 0
+      },
+      {
+       "k": "lives",
+       "label": "lives",
+       "v": 5
+      },
+      {
+       "k": "coins",
+       "label": "coins",
+       "v": 900
+      }
+     ],
+     "rows": [
+      {
+       "id": "swipe",
+       "input": "Swipe tile",
+       "ctx": "match shape?",
+       "branches": [
+        {
+         "key": "m3",
+         "action": "3 in a row clears",
+         "mech": "Basic match",
+         "recv": "Board · Goals",
+         "sys": [
+          "3 tiles removed",
+          "Gravity refills"
+         ],
+         "fx": "match3",
+         "delta": {
+          "moves": -1,
+          "goal": 1
+         },
+         "needs": null,
+         "say": "Three matching tiles clear and new ones drop in.",
+         "from": null
+        },
+        {
+         "key": "m4",
+         "action": "4 in a line → Rocket",
+         "mech": "Spawn power-up",
+         "recv": "Board · Power-ups",
+         "sys": [
+          "Rocket on moved tile",
+          "Clears row or column"
+         ],
+         "fx": "match4",
+         "delta": {
+          "moves": -1,
+          "goal": 2,
+          "power": 1
+         },
+         "needs": null,
+         "say": "Four in a line leave a Rocket that clears a whole row or column.",
+         "from": null
+        },
+        {
+         "key": "sq",
+         "action": "2×2 square → Plane",
+         "mech": "Spawn power-up",
+         "recv": "Board · Power-ups",
+         "sys": [
+          "Paper Plane created",
+          "Seeks goals/locks"
+         ],
+         "fx": "match4",
+         "delta": {
+          "moves": -1,
+          "goal": 2,
+          "power": 1
+         },
+         "needs": null,
+         "say": "A square of four folds into a Paper Plane that flies to a goal tile.",
+         "from": null
+        },
+        {
+         "key": "mL",
+         "action": "L/T shape → Bomb",
+         "mech": "Spawn power-up",
+         "recv": "Board · Power-ups",
+         "sys": [
+          "Bomb created",
+          "Large area blast"
+         ],
+         "fx": "matchL",
+         "delta": {
+          "moves": -1,
+          "goal": 3,
+          "power": 1
+         },
+         "needs": null,
+         "say": "Five or six in an L or T shape make a Bomb.",
+         "from": null
+        },
+        {
+         "key": "m5",
+         "action": "5 in a line → Rainbow",
+         "mech": "Spawn power-up",
+         "recv": "Board · Colors",
+         "sys": [
+          "Rainbow Ball created",
+          "Clears one color"
+         ],
+         "fx": "match5",
+         "delta": {
+          "moves": -1,
+          "goal": 3,
+          "power": 1
+         },
+         "needs": null,
+         "say": "Five in a straight line make a Rainbow Ball.",
+         "from": null
+        },
+        {
+         "key": "none",
+         "action": "No match: swap back",
+         "blocked": true,
+         "button": true,
+         "fx": "swapback",
+         "say": "No line forms, so the tiles slide back."
+        }
+       ]
+      },
+      {
+       "id": "power",
+       "input": "Fire power-up",
+       "ctx": "which power-up?",
+       "branches": [
+        {
+         "key": "rocket",
+         "action": "Fire Rocket",
+         "mech": "Line clear",
+         "recv": "Board · Goals",
+         "sys": [
+          "Row/column cleared",
+          "Hits blockers in path"
+         ],
+         "fx": "rowclear",
+         "delta": {
+          "moves": -1,
+          "goal": 6,
+          "power": -1
+         },
+         "needs": {
+          "power": 1
+         },
+         "say": "The Rocket shoots across its line, clearing tiles and blockers.",
+         "from": null
+        },
+        {
+         "key": "plane",
+         "action": "Launch Paper Plane",
+         "mech": "Targeted hit",
+         "recv": "Board · Goals",
+         "sys": [
+          "Hits neighbors",
+          "Flies to a goal/lock"
+         ],
+         "fx": "smash",
+         "delta": {
+          "moves": -1,
+          "goal": 2,
+          "power": -1
+         },
+         "needs": {
+          "power": 1
+         },
+         "say": "The Plane clips its neighbors, then flies to a goal or locked tile.",
+         "from": null
+        },
+        {
+         "key": "rain",
+         "action": "Swap Rainbow Ball",
+         "mech": "Color clear",
+         "recv": "Board · Colors",
+         "sys": [
+          "All of one color gone",
+          "Big goal progress"
+         ],
+         "fx": "colorclear",
+         "delta": {
+          "moves": -1,
+          "goal": 8,
+          "power": -1
+         },
+         "needs": {
+          "power": 1
+         },
+         "say": "Swapped with a tile, the Rainbow Ball wipes every tile of that color.",
+         "from": null
+        },
+        {
+         "key": "bomb",
+         "action": "Double-tap Bomb",
+         "mech": "Area clear",
+         "recv": "Board · Goals",
+         "sys": [
+          "Large area cleared",
+          "Can trigger others"
+         ],
+         "fx": "bomb",
+         "delta": {
+          "moves": -1,
+          "goal": 5,
+          "power": -1
+         },
+         "needs": {
+          "power": 1
+         },
+         "say": "A double-tap sets off the Bomb and clears a large patch.",
+         "from": null
+        }
+       ]
+      },
+      {
+       "id": "boost",
+       "input": "Pre-level booster",
+       "ctx": "booster in stock?",
+       "branches": [
+        {
+         "key": "pre",
+         "action": "Start with power-ups",
+         "mech": "Start bonus",
+         "recv": "Level popup · Board",
+         "sys": [
+          "Power-ups placed at start",
+          "Booster stock -1"
+         ],
+         "fx": "bomb",
+         "delta": {
+          "power": 2
+         },
+         "needs": null,
+         "say": "Boosters picked in the level popup drop power-ups on the board before move one.",
+         "from": null
+        },
+        {
+         "key": "empty",
+         "action": "Out of boosters",
+         "blocked": true,
+         "button": true,
+         "fx": "nope",
+         "say": "No stock left; buy more with coins or earn them from events."
+        }
+       ]
+      },
+      {
+       "id": "end",
+       "input": "Moves hit zero",
+       "ctx": "goals complete?",
+       "branches": [
+        {
+         "key": "win",
+         "action": "Level complete",
+         "mech": "Win + bonus",
+         "recv": "Win screen · Wallet",
+         "sys": [
+          "Leftover moves fire",
+          "+1 star, +coins"
+         ],
+         "fx": "win",
+         "delta": {
+          "stars": 1,
+          "coins": 50
+         },
+         "needs": null,
+         "say": "Goals met: leftover moves fire off as power-ups, then you bank a star.",
+         "from": null
+        },
+        {
+         "key": "cont",
+         "action": "Buy +5 moves",
+         "mech": "Continue offer",
+         "recv": "Lose popup · Wallet",
+         "sys": [
+          "~900 coins spent",
+          "Moves +5"
+         ],
+         "fx": "shuffle",
+         "delta": {
+          "moves": 5,
+          "coins": -900
+         },
+         "needs": {
+          "coins": 900
+         },
+         "say": "Short of the goal, about 900 coins buys five more moves.",
+         "from": null
+        },
+        {
+         "key": "fail",
+         "action": "Give up: lose life",
+         "mech": "Fail state",
+         "recv": "Lives · Mansion",
+         "sys": [
+          "Life -1 (cap 5)",
+          "~25 min regen"
+         ],
+         "fx": "nope",
+         "delta": {
+          "lives": -1
+         },
+         "needs": null,
+         "say": "Failing costs a life; five max, one regenerates about every 25 minutes.",
+         "from": null
+        }
+       ]
+      },
+      {
+       "id": "meta",
+       "input": "Spend star on task",
+       "ctx": "which room task?",
+       "branches": [
+        {
+         "key": "task",
+         "action": "Fix the staircase",
+         "mech": "Renovation task",
+         "recv": "Mansion · Story",
+         "sys": [
+          "Star -1",
+          "Austin family beat"
+         ],
+         "fx": "win",
+         "delta": {
+          "stars": -1
+         },
+         "needs": {
+          "stars": 1
+         },
+         "say": "A star completes a room task, and Austin's family story moves on.",
+         "from": null
+        },
+        {
+         "key": "decor",
+         "action": "Pick 1 of 3 styles",
+         "mech": "Decor choice",
+         "recv": "Room · Decor",
+         "sys": [
+          "3 style options",
+          "Restyle later"
+         ],
+         "fx": "match5",
+         "delta": {},
+         "needs": null,
+         "say": "Furniture tasks open a picker of decor styles for the room.",
+         "from": null
+        },
+        {
+         "key": "broke",
+         "action": "No stars: play level",
+         "blocked": true,
+         "button": true,
+         "fx": "nope",
+         "say": "Stars can't be bought; win a level to earn one."
+        }
+       ]
+      }
+     ],
+     "tour": [
+      [
+       "swipe",
+       "m4",
+       "Four in a line: Rocket"
+      ],
+      [
+       "swipe",
+       "sq",
+       "Square of four: Paper Plane"
+      ],
+      [
+       "swipe",
+       "mL",
+       "L or T shape: Bomb"
+      ],
+      [
+       "swipe",
+       "m5",
+       "Five in a line: Rainbow Ball"
+      ],
+      [
+       "power",
+       "rain",
+       "Rainbow Ball wipes a color",
+       1600
+      ],
+      [
+       "end",
+       "cont",
+       "Short? Buy +5 moves with coins",
+       1600
+      ],
+      [
+       "end",
+       "win",
+       "Win: leftover moves fire, +1 star"
+      ],
+      [
+       "meta",
+       "task",
+       "Spend a star to fix the mansion"
+      ],
+      [
+       "meta",
+       "decor",
+       "Choose the room's decor style",
+       1800
+      ]
+     ],
+     "takes": [
+      "Shape decides the power-up: line-4 Rocket, 2×2 Paper Plane, L/T Bomb, line-5 Rainbow Ball. It is the same family later used by Royal Match.",
+      "Built as a spin-off of Gardenscapes on the same match-3 base and single-coin economy. Only the setting (indoor mansion) and the family story differ.",
+      "Still growing at 9 years old: 773.5M installs and +8% YoY in H1 2026, against Gardenscapes' flat result."
+     ],
+     "vids": [
+      {
+       "t": "Homescapes: Gameplay Walkthrough Part 1 – Day 1",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=JzHUcEafEHs"
+      },
+      {
+       "t": "Homescapes (by Playrix) iOS Gameplay Video (HD)",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=duNykJoQ1gI"
+      },
+      {
+       "t": "Homescapes 2017: Ad vs Real Gameplay",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=1pUmC0YqUW8"
+      },
+      {
+       "t": "The making of Homescapes",
+       "s": "PocketGamer.biz",
+       "u": "https://www.pocketgamer.biz/the-making-of-homescapes/",
+       "doc": true
+      },
+      {
+       "t": "UK regulator bans misleading Homescapes/Gardenscapes pin ads",
+       "s": "Game Developer",
+       "u": "https://www.gamedeveloper.com/business/uk-regulator-bans-misleading-i-homescapes-i-i-gardenscapes-i-pin-puzzle-ads",
+       "doc": true
+      }
+     ],
+     "glance": {
+      "stores": {
+       "ios": "https://apps.apple.com/us/app/homescapes/id1195621598",
+       "android": "https://play.google.com/store/apps/details?id=com.playrix.homescapes"
+      },
+      "studio": "Playrix",
+      "launched": "Sep 2017 (iOS 19 Sep 2017)",
+      "why": [
+       "$6B lifetime player spending / $3.6B net revenue and 634M downloads by Aug 2025 (AppMagic), 28% of Playrix's lifetime revenue",
+       "773.5M installs at its 9th anniversary (Oct 2026); 21k+ levels",
+       "+8% YoY in H1 2026 (AppMagic), a casual top-10 grosser; #1 most-downloaded game worldwide in Oct 2017"
+      ],
+      "stats": [
+       {
+        "label": "Lifetime player spending",
+        "value": "$6B (AppMagic, Aug 2025)"
+       },
+       {
+        "label": "Lifetime net revenue",
+        "value": "$3.6B (AppMagic, Aug 2025)"
+       },
+       {
+        "label": "Installs",
+        "value": "773.5M (Playrix, Oct 2026)"
+       },
+       {
+        "label": "RPD",
+        "value": "$5.69 (AppMagic, 2025)"
+       },
+       {
+        "label": "H1 2026 trend",
+        "value": "+8% YoY"
+       },
+       {
+        "label": "US App Store rating",
+        "value": "4.65★ (2.18M ratings)"
+       },
+       {
+        "label": "Levels",
+        "value": "21,000+"
+       }
+      ],
+      "shots": [
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/07/55/a2/0755a28f-03d0-3357-81b6-c8fe5827ca62/1290x2796_hs_aso_screenshot117_EN_v1_p1_as.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/36/9f/0f/369f0fc7-1947-8fff-634a-9ceb8fda3f93/1290x2796_hs_aso_screenshot117_EN_v1_p2_as.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/35/ec/6d/35ec6d45-a685-17a2-d6f9-bcab11764883/1290x2796_hs_aso_screenshot112_en_v1_p3_as.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/58/6d/40/586d406b-3d15-337c-f9b2-2c3d2129c177/1290x2796_hs_aso_screenshot112_en_v1_p4_as.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/82/42/80/8242809d-e75d-ce9f-9e78-6d5e28e9d0fc/1290x2796_hs_aso_screenshot112_en_v1_p5_as.png/320x480bb.jpg"
+      ],
+      "gif": null,
+      "video": {
+       "t": "Homescapes: Gameplay Walkthrough Part 1 – Day 1",
+       "u": "https://www.youtube.com/watch?v=JzHUcEafEHs"
+      }
+     },
+     "details": {
+      "rules": [
+       "Each level has a fixed move budget and item or blocker goals.",
+       "Swaps must form a line of 3+; otherwise the tiles swap back.",
+       "Power-ups: 4 in a line = Rocket (row/column); 2×2 square = Paper Plane (hits neighbors, then seeks goals/locks); 5–6 in L/T = Bomb (large area, double-tap); 5 in a line = Rainbow Ball (clears one color). Power-ups can be combined.",
+       "Fail = moves run out: offer of +5 moves for coins (~900 in 2017 data); declining costs a life.",
+       "Lives: max 5, about 1 per 25 min (2017), or 900 coins.",
+       "Pre-level boosters place power-ups at the start; in-level boosters are used from the HUD (specific names unverified).",
+       "Win: leftover moves convert to power-ups for bonus coins; +1 star."
+      ],
+      "screens": [
+       {
+        "name": "Mansion room (home)",
+        "desc": "Current room with Austin; stars, coins and lives in the HUD; task list with star costs; Play button; event icons."
+       },
+       {
+        "name": "Level popup",
+        "desc": "Goals plus pre-level booster toggles."
+       },
+       {
+        "name": "Board / HUD",
+        "desc": "Moves, goal counters, in-level booster bar."
+       },
+       {
+        "name": "Win",
+        "desc": "Power-up finale, coins and +1 star."
+       },
+       {
+        "name": "Lose / continue",
+        "desc": "+5 moves for coins, otherwise lose a life."
+       },
+       {
+        "name": "Decor picker",
+        "desc": "Choose a style for furniture or a room element."
+       },
+       {
+        "name": "Shop",
+        "desc": "Handful of Coins packs, Starter Pack/Kit, Gold Reserve, Apprentice and Pro Packs."
+       },
+       {
+        "name": "Events",
+        "desc": "Expeditions and competitions vs other players."
+       },
+       {
+        "name": "Community / friends",
+        "desc": "Facebook and Game Center friends, community features."
+       }
+      ],
+      "monetization": {
+       "currencies": [
+        "Coins (single hard currency by design)",
+        "Stars (earned only, spent on tasks)",
+        "Lives (5 max)"
+       ],
+       "iap": [
+        "Handful of Coins A$1.99–14.99",
+        "Starter Pack A$2.99",
+        "Gold Reserve A$4.99",
+        "Starter Kit A$7.99",
+        "Apprentice Pack A$9.99",
+        "Pro Pack A$24.99 (AU App Store, Oct 2026)",
+        "2017 USD range: $0.99 = 1,000 coins up to $99.99 = 150,000 coins"
+       ],
+       "ads": "No rewarded video at launch (2017); growth driven by heavy UA with pin-pull / rescue mini-game ads, ruled misleading by the UK ASA (30 Sep 2020). Playrix later surfaced those mini-games earlier in the game.",
+       "sinks": [
+        "+5 moves continue",
+        "Life refills (900 coins)",
+        "Boosters",
+        "Speeding up tasks"
+       ],
+       "liveops": [
+        "Expeditions",
+        "Competitions vs players",
+        "Seasonal events/pass (Gardenscapes-style pass; Homescapes specifics unverified)"
+       ],
+       "social": [
+        "Facebook / Game Center friends",
+        "Community / teams"
+       ]
+      },
+      "flow": [
+       "Open the mansion room and see Austin's task list",
+       "Tap Play, choose boosters",
+       "Swap tiles; shapes make Rocket, Plane, Bomb or Rainbow",
+       "Fire and combine power-ups at goals and blockers",
+       "Finish goals before moves run out (or buy +5 moves)",
+       "Win: power-up finale, +1 star and coins",
+       "Spend the star on a room task and choose decor",
+       "A family story beat plays, then a new room or house unlocks"
+      ]
+     },
+     "sources": [
+      {
+       "t": "Mobilegamer.biz – Data digest: Homescapes $6bn (13 Aug 2025)",
+       "u": "https://mobilegamer.biz/data-digest-big-numbers-from-clash-royale-homescapes-and-pokemon-go-financials-from-playtika-applovin-sega-more/"
+      },
+      {
+       "t": "Mobilegamer.biz – Homescapes hits 774m installs (28 Oct 2026)",
+       "u": "https://mobilegamer.biz/data-digest-top-ad-spender-stats-arrow-game-analysis-homescapes-hits-774m-installs-more/"
+      },
+      {
+       "t": "Gamigion – Top 10 grossing casual games H1 2026 (29 Jul 2026)",
+       "u": "https://www.gamigion.com/top-10-grossing-casual-games-h1-2026-match-3-domination/"
+      },
+      {
+       "t": "AppMagic – Casual Games Report H1 2026",
+       "u": "https://appmagic.rocks/research/casual-report-H12026"
+      },
+      {
+       "t": "Udonis – Homescapes analysis (Sep 2025)",
+       "u": "https://www.blog.udonis.co/mobile-marketing/mobile-games/homescapes-analysis"
+      },
+      {
+       "t": "PocketGamer.biz – Gardenscapes surpasses $3B (Sensor Tower, 2021)",
+       "u": "https://pocketgamer.biz/news/77103/gardenscapes-surpasses-3-billion-in-lifetime-player-spending/"
+      },
+      {
+       "t": "Playrix Helpshift – Homescapes power-ups",
+       "u": "https://playrix.helpshift.com/hc/en/14-homescapes/faq/1088-power-ups-and-how-to-use-them"
+      },
+      {
+       "t": "PocketGamer.biz – How does Homescapes monetise? (Oct 2017)",
+       "u": "https://www.pocketgamer.biz/the-iap-inspector/66779/how-does-homescapes-monetise/"
+      },
+      {
+       "t": "PocketGamer.biz – The making of Homescapes (Nov 2017)",
+       "u": "https://www.pocketgamer.biz/the-making-of-homescapes/"
+      },
+      {
+       "t": "App Store AU – Homescapes (IAP list)",
+       "u": "https://apps.apple.com/au/app/homescapes/id1195621598?uo=2"
+      },
+      {
+       "t": "iTunes lookup – Homescapes",
+       "u": "https://itunes.apple.com/lookup?id=1195621598&country=us"
+      },
+      {
+       "t": "PocketGamer.biz – Why Playrix's misleading ads got banned (Oct 2020)",
+       "u": "https://www.pocketgamer.biz/news/74862/master-the-meta-why-playrixs-misleading-ads-finally-got-banned/"
+      },
+      {
+       "t": "ASA ruling on PLR Worldwide Sales Ltd",
+       "u": "https://asa.org.uk/rulings/plr-worldwide-sales-ltd-g20-1061644-plr-worldwide-sales-ltd.html"
+      },
+      {
+       "t": "Game Developer – UK regulator bans Homescapes/Gardenscapes pin ads",
+       "u": "https://www.gamedeveloper.com/business/uk-regulator-bans-misleading-i-homescapes-i-i-gardenscapes-i-pin-puzzle-ads"
+      }
+     ],
+     "new": true
     }
    ]
   },
@@ -1214,31 +4241,136 @@
      ],
      "glance": {
       "stores": {
-       "ios": null,
-       "android": null
+       "ios": "https://apps.apple.com/us/app/toon-blast/id1176027022",
+       "android": "https://play.google.com/store/apps/details?id=net.peakgames.toonblast"
       },
-      "studio": null,
-      "launched": null,
-      "why": [],
-      "stats": [],
-      "shots": [],
+      "studio": "Peak (Peak Games, Istanbul; owned by Zynga/Take-Two since 2020)",
+      "launched": "2017 (App Store release date 15 Aug 2017)",
+      "why": [
+       "~$2.6B lifetime player spending by July 2024; US players alone spent ~$1.5B and Japan ~$494M (AppMagic via PocketGamer.biz, Jul 2024)",
+       "Rare late-life resurgence: H1 2024 revenue $212.7M vs $135M in H1 2023, monthly revenue holding above $35M vs a $16.6M 2023 average (AppMagic)",
+       "Tap-to-blast collapse mechanic (no swapping) is instantly readable; Peak credits relentless gameplay A/B testing plus 3D-animated YouTube ads for the rebound"
+      ],
+      "stats": [
+       {
+        "label": "Lifetime revenue",
+        "value": "~$2.6B (Jul 2024)"
+       },
+       {
+        "label": "H1 2024 revenue",
+        "value": "$212.7M"
+       },
+       {
+        "label": "US App Store rating",
+        "value": "4.72 from ~2.8M ratings (Dec 2026)"
+       }
+      ],
+      "shots": [
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d7/bc/e2/d7bce2b4-43ab-aa25-b678-55416e6fe1f3/toonappstore-ingamebanner-07-1242x2208_en.png/392x696bb.png",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3a/3f/16/3a3f1669-9dc4-678a-51f3-cd63aa2b8d86/superbruno-1242x2208.png/392x696bb.png",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c3/6a/6c/c36a6cf8-cd5a-989a-153b-51d182843852/57f3c774-13fb-44e6-b2d7-45864b7c3485_skypirates-org-1242x2208.png/392x696bb.png",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/70/59/2e/70592e5b-5152-1e4e-1bc4-f0c3b4e39ec5/903fc2c6-1eab-4be2-80c8-4ed97097b252_toon-appstore-01-1242x2208.png/392x696bb.png",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f3/74/e8/f374e860-91ac-55c1-644f-3a109c935ace/c149d256-1913-463e-9dbf-123713b59373_toon-appstore-02-1242x2208.png/392x696bb.png",
+       "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d0/a0/96/d0a096cd-e213-c3c0-709d-e64ea6ac8af1/pr_source.png/392x696bb.png"
+      ],
       "gif": null,
-      "video": null
+      "video": {
+       "t": "Gameplay · part 1, combos",
+       "u": "https://www.youtube.com/watch?v=vSU-1j2MrAE"
+      }
      },
      "details": {
-      "rules": [],
-      "screens": [],
+      "rules": [
+       "Tap a group of 2+ adjacent same-coloured cubes to blast them (no swapping)",
+       "Pieces above fall down and new cubes drop in",
+       "Blasting 5+ cubes creates a Rocket; 7+ a Bomb; 9+ a Disco Ball (colour-clear)",
+       "Combine adjacent power-ups by tapping for bigger effects",
+       "Each level has limited moves and goals (collect cubes, pop balloons, break obstacles, free ducks etc.)",
+       "Fail = lose a life; lives regenerate over time",
+       "Stars from levels unlock episodes / chapter progress"
+      ],
+      "screens": [
+       {
+        "name": "Map / home",
+        "desc": "Episode map with level nodes and Play button; event entry points"
+       },
+       {
+        "name": "Level board",
+        "desc": "Cube grid, move counter, goals, booster bar"
+       },
+       {
+        "name": "Team",
+        "desc": "Team chat, life requests, team chest and team events"
+       },
+       {
+        "name": "Shop",
+        "desc": "Coin packs and bundles"
+       },
+       {
+        "name": "Events / leaderboards",
+        "desc": "Star tournaments, Toon Clash-style team events, seasonal passes"
+       }
+      ],
       "monetization": {
-       "currencies": [],
-       "iap": [],
-       "ads": null,
-       "sinks": [],
-       "liveops": [],
-       "social": []
+       "currencies": [
+        "Coins",
+        "Lives",
+        "Stars"
+       ],
+       "iap": [
+        "Coin packs",
+        "Booster/power-up bundles",
+        "Unlimited-lives bundles",
+        "Season passes"
+       ],
+       "ads": "Primarily IAP-driven; no confirmed rewarded-ad reliance found (verify in current build)",
+       "sinks": [
+        "+5 moves continue",
+        "Pre-level boosters",
+        "In-game boosters (hammer, glove, etc.)",
+        "Lives refill"
+       ],
+       "liveops": [
+        "Team tournaments",
+        "Star tournaments",
+        "Seasonal events/passes"
+       ],
+       "social": [
+        "Teams with chat and life sharing",
+        "Team chests and leaderboards"
+       ]
       },
-      "flow": []
+      "flow": [
+       "Open map and tap next level",
+       "Blast cube groups to meet goals in move limit",
+       "Create and combine power-ups",
+       "Win: stars + coins / Fail: lose life or buy moves",
+       "Progress episode and contribute to team events",
+       "Repeat"
+      ]
      },
-     "sources": []
+     "sources": [
+      {
+       "t": "App Store - Toon Blast",
+       "u": "https://apps.apple.com/us/app/toon-blast/id1176027022"
+      },
+      {
+       "t": "iTunes Lookup API - Toon Blast",
+       "u": "https://itunes.apple.com/lookup?id=1176027022&country=us"
+      },
+      {
+       "t": "PocketGamer.biz - Toon Blast surpasses $2.5B (9 Jul 2024)",
+       "u": "https://www.pocketgamer.biz/toon-blast-surpasses-25-billion-with-newfound-revenue-resurgence"
+      },
+      {
+       "t": "AppMagic - Peak Games arrives at $5B user spending",
+       "u": "https://appmagic.rocks/blog/peak-games-5-billion-user-spending"
+      },
+      {
+       "t": "Wikiwand - Toon Blast",
+       "u": "https://www.wikiwand.com/en/articles/Toon_Blast"
+      }
+     ]
     }
    ]
   },
@@ -1517,31 +4649,141 @@
      ],
      "glance": {
       "stores": {
-       "ios": null,
-       "android": null
+       "ios": "https://apps.apple.com/us/app/best-fiends-match-3-puzzles/id868013618",
+       "android": "https://play.google.com/store/apps/details?id=com.Seriously.BestFiends"
       },
-      "studio": null,
-      "launched": null,
-      "why": [],
-      "stats": [],
-      "shots": [],
+      "studio": "Seriously (Helsinki; owned by Playtika since 2019)",
+      "launched": "2014 (App Store release 9 Oct 2014)",
+      "why": [
+       "Close to 100M downloads and ~2M DAU by Aug 2019, with a $100M+ revenue run rate when Playtika acquired Seriously (reported ~$275M)",
+       "Character-collection RPG layer on match-3: collect and level up 'Fiends' that deal damage to slugs, giving long-term progression beyond levels",
+       "Cross-media IP (animated series voiced by Mark Hamill) plus Playtika's live-ops/performance marketing; highest US rating of the five: 4.82 from ~310K ratings"
+      ],
+      "stats": [
+       {
+        "label": "Downloads",
+        "value": "~100M (Aug 2019)"
+       },
+       {
+        "label": "Revenue run rate",
+        "value": "$100M+/yr (2019)"
+       },
+       {
+        "label": "Acquisition",
+        "value": "~$275M by Playtika (2019, reported)"
+       }
+      ],
+      "shots": [
+       "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e9/29/27/e929270c-ead7-28ec-edb2-691561dac5c2/70c66b62-2f10-4125-8c1d-3698358ee581_BF_set01_match3_1242x2208.jpg/392x696bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/9a/52/64/9a5264e0-a362-9f64-5882-274af1df2425/bbb6da7f-9862-4556-9659-36df57b17682_BF_set01_puzzle_1242x2208.jpg/392x696bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4b/e7/85/4be785d3-d68f-5f53-ea8c-90bdc52fcbf7/b994b26f-b454-458e-a0b6-4f8dcc9f5cd9_BF_set01_explore_1242x2208.jpg/392x696bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/13/0b/f5/130bf536-83ee-93fc-5293-04d7a56d2f34/584c5c4e-0acf-4c2b-95d8-88ce49dc7c05_BF_set01_collect_1242x2208.jpg/392x696bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1e/47/08/1e470829-1db2-e28a-6b07-f904bc635fcf/0875501f-ca33-44bf-845d-87f47292a303_BF_set01_upgrade_1242x2208.jpg/392x696bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6c/39/84/6c398475-96df-8aee-988b-175442c450bd/6944b67c-918f-4f0d-95aa-36dabbd5d723_BF_set01_pinata_1242x2208.jpg/392x696bb.jpg"
+      ],
       "gif": null,
-      "video": null
+      "video": {
+       "t": "Levels 1–20",
+       "u": "https://www.youtube.com/watch?v=B_NXEBrqlCw"
+      }
      },
      "details": {
-      "rules": [],
-      "screens": [],
+      "rules": [
+       "Connect (drag a line through) 3+ adjacent matching tiles to clear them",
+       "Each colour feeds a Fiend in your team, which attacks with that colour's power",
+       "Levels have a move limit and goals (defeat slugs, collect items, clear obstacles)",
+       "Longer chains create power-ups / special effects",
+       "Fiends level up with collected resources, increasing power",
+       "Fail = lose energy/life; energy regenerates"
+      ],
+      "screens": [
+       {
+        "name": "World map",
+        "desc": "Island/level path in Minutia, event entry points"
+       },
+       {
+        "name": "Team select",
+        "desc": "Choose Fiends before a level"
+       },
+       {
+        "name": "Level board",
+        "desc": "Tile grid, Fiends row with charge, slug enemies, moves"
+       },
+       {
+        "name": "Fiend collection/upgrade",
+        "desc": "Collect, level up Fiends with leaves/bugs"
+       },
+       {
+        "name": "Shop",
+        "desc": "Diamond packs, bundles"
+       },
+       {
+        "name": "Events (e.g. pinata)",
+        "desc": "Limited-time collection events"
+       }
+      ],
       "monetization": {
-       "currencies": [],
-       "iap": [],
-       "ads": null,
-       "sinks": [],
-       "liveops": [],
-       "social": []
+       "currencies": [
+        "Diamonds (hard)",
+        "Gold/leaves/bugs (upgrade resources) - verify",
+        "Energy"
+       ],
+       "iap": [
+        "Diamond packs",
+        "Bundles",
+        "Fiend unlocks"
+       ],
+       "ads": "Rewarded video ads historically present (verify current build)",
+       "sinks": [
+        "Extra moves",
+        "Energy refill",
+        "Fiend upgrades/unlocks"
+       ],
+       "liveops": [
+        "Limited-time events",
+        "Collection events",
+        "Seasonal content"
+       ],
+       "social": [
+        "Friends help / Facebook connect",
+        "Leaderboards"
+       ]
       },
-      "flow": []
+      "flow": [
+       "Choose Fiend team",
+       "Connect tiles to charge Fiends and attack slugs",
+       "Clear goals within moves",
+       "Earn upgrade resources",
+       "Level up Fiends",
+       "Advance map and events"
+      ]
      },
-     "sources": []
+     "sources": [
+      {
+       "t": "App Store - Best Fiends",
+       "u": "https://apps.apple.com/us/app/best-fiends-match-3-puzzles/id868013618"
+      },
+      {
+       "t": "iTunes Lookup API - Best Fiends",
+       "u": "https://itunes.apple.com/lookup?id=868013618&country=us"
+      },
+      {
+       "t": "GamesBeat - Playtika acquires Seriously (Aug 2019)",
+       "u": "https://gamesbeat.com/playtika-acquires-best-fiends-mobile-game-publisher-seriously/"
+      },
+      {
+       "t": "Globes - Playtika buys Seriously for $275m",
+       "u": "https://www.globes.co.il/en/article-playtika-buys-finnish-gaming-co-seriously-for-275m-1001298575"
+      },
+      {
+       "t": "AppGoblin - Best Fiends (Android package)",
+       "u": "https://appgoblin.info/apps/com.Seriously.BestFiends"
+      },
+      {
+       "t": "PocketGamer.biz - Best Fiends games fetch $150m lifetime",
+       "u": "https://www.pocketgamer.biz/seriouslys-best-fiends-games-fetch-150m-in-lifetime-revenues"
+      }
+     ]
     }
    ]
   },
@@ -1801,31 +5043,111 @@
      ],
      "glance": {
       "stores": {
-       "ios": null,
+       "ios": "https://apps.apple.com/us/app/id1456291876",
        "android": null
       },
-      "studio": null,
-      "launched": null,
-      "why": [],
-      "stats": [],
-      "shots": [],
+      "studio": "Ganz (Webkinz)",
+      "launched": "2019 standalone iOS app (24 Mar 2019); originally a Webkinz World arcade mini-game",
+      "why": [
+       "Small title, honestly: standalone iOS app is $0.99, v1.0 never updated since Mar 2019, 12 US ratings (3.7 avg)",
+       "On the list as a classic match-3-group 'rising rows' design from the Webkinz arcade, with a sequel (Cash Cow 2) and long-running YouTube fan play",
+       "Ties to a larger economy: earned KinzCash can be sent to a Webkinz World account (cross-game currency hook)"
+      ],
+      "stats": [
+       {
+        "label": "Price",
+        "value": "$0.99 paid, no IAP listed"
+       },
+       {
+        "label": "App Store ratings",
+        "value": "12 ratings, 3.7 avg (US)"
+       },
+       {
+        "label": "Last update",
+        "value": "v1.0, Mar 2019"
+       }
+      ],
+      "shots": [
+       "https://is1-ssl.mzstatic.com/image/thumb/Purple113/v4/5b/23/77/5b2377d3-dbf0-92b4-697e-def1407b6221/pr_source.png/392x696bb.png",
+       "https://is1-ssl.mzstatic.com/image/thumb/Purple123/v4/4c/e6/63/4ce663a9-79ae-5038-a6c0-da6e71dfd3cd/pr_source.png/392x696bb.png",
+       "https://is1-ssl.mzstatic.com/image/thumb/Purple113/v4/64/e9/2b/64e92be9-f918-3f5b-f662-8afe70899da1/pr_source.png/392x696bb.png",
+       "https://is1-ssl.mzstatic.com/image/thumb/Purple113/v4/5f/14/4b/5f144b23-2b9b-e895-defd-29c1cce830a0/pr_source.png/392x696bb.png"
+      ],
       "gif": null,
-      "video": null
+      "video": {
+       "t": "Webkinz Arcade Games Cash Cow Full Gameplay - YouTube",
+       "u": "https://www.youtube.com/watch?v=jNlL5CL-uMI"
+      }
      },
      "details": {
-      "rules": [],
-      "screens": [],
+      "rules": [
+       "Tap groups of 3+ matching milk bottles to remove them",
+       "Bigger groups earn more money",
+       "Clear enough money to fill the meter and advance to the next level",
+       "Bottle rows slowly rise; game ends if any bottle touches the top",
+       "ADD ROW button adds another row (pulls rows up faster for more options/risk)",
+       "Earned KinzCash can be sent to a Webkinz World account when online"
+      ],
+      "screens": [
+       {
+        "name": "Play field",
+        "desc": "Grid of coloured milk bottles rising from bottom, money meter, ADD ROW button"
+       },
+       {
+        "name": "Level complete / game over",
+        "desc": "Score and KinzCash earned"
+       },
+       {
+        "name": "Title / menu",
+        "desc": "Start game, send KinzCash to Webkinz account"
+       }
+      ],
       "monetization": {
-       "currencies": [],
-       "iap": [],
-       "ads": null,
-       "sinks": [],
-       "liveops": [],
-       "social": []
+       "currencies": [
+        "Money (in-level score)",
+        "KinzCash (transferable to Webkinz World)"
+       ],
+       "iap": [
+        "None listed - premium $0.99 app"
+       ],
+       "ads": "None listed",
+       "sinks": [
+        "None in-app; KinzCash is spent in Webkinz World"
+       ],
+       "liveops": [
+        "None - no updates since 2019"
+       ],
+       "social": [
+        "Webkinz World account link"
+       ]
       },
-      "flow": []
+      "flow": [
+       "Scan rising grid",
+       "Tap 3+ group of same bottle",
+       "Earn money (more for bigger groups)",
+       "Optionally ADD ROW",
+       "Fill meter to clear level before bottles hit top",
+       "Bank KinzCash to Webkinz World"
+      ]
      },
-     "sources": []
+     "sources": [
+      {
+       "t": "App Store - Webkinz: Cash Cow",
+       "u": "https://apps.apple.com/us/app/id1456291876"
+      },
+      {
+       "t": "iTunes lookup id1456291876",
+       "u": "https://itunes.apple.com/lookup?id=1456291876&country=us"
+      },
+      {
+       "t": "YouTube - Cash Cow full gameplay",
+       "u": "https://www.youtube.com/watch?v=jNlL5CL-uMI"
+      },
+      {
+       "t": "YouTube - Cash Cow 2 full gameplay",
+       "u": "https://www.youtube.com/watch?v=PB_K_3FK_es"
+      }
+     ]
     }
    ]
   },
@@ -2094,31 +5416,148 @@
      ],
      "glance": {
       "stores": {
-       "ios": null,
-       "android": null
+       "ios": "https://apps.apple.com/us/app/merge-mansion-mystery-puzzles/id1484442152",
+       "android": "https://play.google.com/store/apps/details?id=com.everywear.game5"
       },
-      "studio": null,
-      "launched": null,
-      "why": [],
-      "stats": [],
-      "shots": [],
+      "studio": "Metacore Games (Helsinki) - fully owned by Supercell since Oct 2026",
+      "launched": "2020 (iOS release 16 Sep 2020)",
+      "why": [
+       "Over $700M lifetime revenue and 60M+ downloads per Metacore (Sep 2025); AppMagic's net estimate is ~$490M (Oct 2026)",
+       "Held #1 in Merge-2 with complex meta for ~42 months; slipped to #4 in 2023, then a LiveOps push (8 to 20+ events/month) lifted monthly revenue ~50% to a ~$12M record in Dec 2024 (AppMagic)",
+       "Mystery-story meta (Grandma's secret mansion) plus renovation gives merge sessions narrative purpose; Supercell bought the studio in 2025-26 to add it to its live games"
+      ],
+      "stats": [
+       {
+        "label": "Lifetime revenue",
+        "value": ">$700M (Metacore, Sep 2025)"
+       },
+       {
+        "label": "Downloads",
+        "value": ">60M (Sep 2025)"
+       },
+       {
+        "label": "App Store rating",
+        "value": "4.56 from ~203K US ratings (Oct 2026)"
+       }
+      ],
+      "shots": [
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e4/34/fc/e434fc45-7672-a032-bde5-6837a1149252/MM_AppStoreScreenshots_Brighter-NewUI_EN_2026_localization_1290x2796_1_EN.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/77/88/87/7788876b-bdc7-e88d-5389-64a8bf6a3f22/MM_AppStoreScreenshots_Brighter-NewUI_EN_2026_localization_1290x2796_2_EN.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/df/dc/f2/dfdcf289-5bbe-bb3d-bd29-640709bbfadd/MM_AppStoreScreenshots_Brighter-NewUI_EN_2026_localization_1290x2796_3_EN.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/71/d8/c5/71d8c5ff-896d-08f5-0382-0d676acd4c95/MM_AppStoreScreenshots_Brighter-NewUI_EN_2026_localization_1290x2796_4_EN_compressed.jpg/320x480bb.jpg"
+      ],
       "gif": null,
-      "video": null
+      "video": {
+       "t": "Merge Mansion (gameplay) - YouTube",
+       "u": "https://www.youtube.com/watch?v=OkcahnHOGzM"
+      }
      },
      "details": {
-      "rules": [],
-      "screens": [],
+      "rules": [
+       "Drag two identical items together on the merge board to create the next-tier item",
+       "Tap generators (toolboxes, chests, etc.) to spawn items; each tap costs energy",
+       "Energy regenerates over time; refill with gems or wait",
+       "Complete task/order requests by delivering specific merged items",
+       "Completing tasks earns stars/progress used to clean and renovate mansion areas",
+       "Board space is limited - storage and selling items manage clutter",
+       "Story chapters unlock as areas are restored, revealing Grandma's mystery",
+       "Timed events run on separate boards/progress tracks with their own rewards"
+      ],
+      "screens": [
+       {
+        "name": "Merge board",
+        "desc": "Grid of items and generators, energy bar, order/task requests"
+       },
+       {
+        "name": "Mansion / garden map",
+        "desc": "Renovation areas, task list, story progression"
+       },
+       {
+        "name": "Story dialogue",
+        "desc": "Character scenes (Maddie, Grandma Ursula) advancing the mystery"
+       },
+       {
+        "name": "Event hub",
+        "desc": "Active live events, passes (e.g. 'Merge it Up!' weekly pass), album collections"
+       },
+       {
+        "name": "Shop",
+        "desc": "Gem packs, energy, bundles and offers"
+       }
+      ],
       "monetization": {
-       "currencies": [],
-       "iap": [],
-       "ads": null,
-       "sinks": [],
-       "liveops": [],
-       "social": []
+       "currencies": [
+        "Energy",
+        "Gems (premium)",
+        "Coins"
+       ],
+       "iap": [
+        "Gem packs",
+        "Energy refills",
+        "Bundles/starter offers",
+        "Weekly pass 'Merge it Up!' ($4.99, AppMagic 2025)"
+       ],
+       "ads": "Primarily IAP-driven; no ad details confirmed in sources reviewed",
+       "sinks": [
+        "Energy for generator taps",
+        "Gems to skip timers/buy energy/items",
+        "Board space/storage"
+       ],
+       "liveops": [
+        "20+ events/month by Jan 2025 (from 8 in Jan 2024)",
+        "Event formats: Teatime Delight, Lucky Catch, The Great Bake Off, Supercharge, Green Acres Quest",
+        "Album collection 'Hidden in Plain Sight'",
+        "Added PvP and collection events",
+        "5th-anniversary events and giveaways (Sep 2025)"
+       ],
+       "social": [
+        "PvP-style competitive events (AppMagic)",
+        "Community giveaways/social channels"
+       ]
       },
-      "flow": []
+      "flow": [
+       "Spend energy to tap generators",
+       "Merge items up the chain",
+       "Fulfil task requests",
+       "Earn progress to renovate mansion areas",
+       "Unlock story chapter and new board items/generators",
+       "Return when energy refills or for live events"
+      ]
      },
-     "sources": []
+     "sources": [
+      {
+       "t": "GamesMarket - Merge Mansion >$700M after five years (Sep 2025)",
+       "u": "https://www.gamesmarket.global/business/fifth-anniversary-metacores-merge-mansion-with-more-than-dollar700-million-in-revenue-after-five-years-d637f659709480d20a95acfaaf3e5b0b"
+      },
+      {
+       "t": "Mobilegamer.biz - Supercell completed Metacore acquisition (Oct 2026)",
+       "u": "https://mobilegamer.biz/supercell-has-completed-its-acquisition-of-merge-mansion-maker-metacore/"
+      },
+      {
+       "t": "AppMagic - Merge Mansion +50% revenue to reclaim top spot (Mar 2025)",
+       "u": "https://appmagic.rocks/blog/merge-mansion-reclaiming-top-spot"
+      },
+      {
+       "t": "iTunes lookup id1484442152",
+       "u": "https://itunes.apple.com/lookup?id=1484442152&country=us"
+      },
+      {
+       "t": "App Store",
+       "u": "https://apps.apple.com/us/app/merge-mansion-mystery-puzzles/id1484442152"
+      },
+      {
+       "t": "Google Play",
+       "u": "https://play.google.com/store/apps/details?id=com.everywear.game5"
+      },
+      {
+       "t": "Naavik - Gossip Harbor's rise (retention comparison)",
+       "u": "https://naavik.co/digest/gossip-harbors-meteoric-rise-in-merge/"
+      },
+      {
+       "t": "YouTube gameplay",
+       "u": "https://www.youtube.com/watch?v=OkcahnHOGzM"
+      }
+     ]
     },
     {
      "key": "gh",
@@ -2398,31 +5837,146 @@
      ],
      "glance": {
       "stores": {
-       "ios": null,
-       "android": null
+       "ios": "https://apps.apple.com/us/app/id1623318294",
+       "android": "https://play.google.com/store/apps/details?id=com.mergegames.gossipharbor"
       },
-      "studio": null,
-      "launched": null,
-      "why": [],
-      "stats": [],
-      "shots": [],
+      "studio": "Microfun (China; Jellipop Match maker)",
+      "launched": "2022 (iOS release 7 Jul 2022)",
+      "why": [
+       "Top-grossing merge game at end of 2024, ahead of Merge Mansion and Travel Town (Naavik, Sensor Tower data, Jun 2025); #15 in global Google Play game revenue Nov 2024 (Mobidictum)",
+       "Deep engagement: 41 weekly sessions / 186 weekly minutes vs Travel Town's 32 / 128; Q1 2025 retention above Travel Town (Naavik)",
+       "Story-led 'Love & Pies-like' detective drama (Quinn, single mum, food-poisoning mystery) aimed at a 79% female, avg-32 audience, with weekly story updates and 8-10 concurrent events"
+      ],
+      "stats": [
+       {
+        "label": "Audience",
+        "value": "79% female, avg age 32 (Naavik, 2025)"
+       },
+       {
+        "label": "ARPDAU",
+        "value": "$0.26 (Naavik, 2025)"
+       },
+       {
+        "label": "App Store rating",
+        "value": "4.62 from ~213K US ratings (Nov 2026)"
+       }
+      ],
+      "shots": [
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b0/ac/70/b0ac7043-0c86-351b-791e-dd08c387a67f/help-them-iPx-_U82f1.jpg/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/cc/ae/70/ccae70b1-c715-6006-3b99-0adfd4c40ef4/story-iPx-_U82f1.jpg/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/29/93/e8/2993e851-8728-fe4a-7184-52611ce08476/New-Life-iPx-26-_U82f1.jpg/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/37/67/04/37670450-d11b-208f-f7ec-1abca0d3daf3/Renvoate-2-ipx.jpg/320x480bb.jpg"
+      ],
       "gif": null,
-      "video": null
+      "video": {
+       "t": "Gossip Harbor Gameplay - YouTube",
+       "u": "https://www.youtube.com/watch?v=9Q0dkW1H374"
+      }
      },
      "details": {
-      "rules": [],
-      "screens": [],
+      "rules": [
+       "Merge identical items on the restaurant-kitchen board into higher tiers",
+       "Tap generators to spawn ingredients/items; costs energy",
+       "Deliver dishes/items to customer orders to earn coins",
+       "Spend coins to unlock buildings, decorate and advance the story",
+       "Choose (and later change) decor options in renovation",
+       "Timers on some items can be skipped with diamonds or rewarded ads",
+       "Bubbled items can be popped with diamonds/ads",
+       "Run concurrent events with speed-based competitions for rewards"
+      ],
+      "screens": [
+       {
+        "name": "Kitchen merge board",
+        "desc": "Grid, generators, energy, customer orders"
+       },
+       {
+        "name": "Harbor / town map",
+        "desc": "Buildings to unlock and decorate"
+       },
+       {
+        "name": "Story scenes",
+        "desc": "Quinn's mystery dialogue, weekly chapter drops"
+       },
+       {
+        "name": "Event panels",
+        "desc": "Up to 8-10 concurrent events, competitions, gacha"
+       },
+       {
+        "name": "Shop",
+        "desc": "Diamond packs, energy, holiday bundles (e.g. $2.99 Black Friday)"
+       }
+      ],
       "monetization": {
-       "currencies": [],
-       "iap": [],
-       "ads": null,
-       "sinks": [],
-       "liveops": [],
-       "social": []
+       "currencies": [
+        "Coins (story/decor progression)",
+        "Diamonds (hard; ~1.2-1.3 cents each)",
+        "Energy"
+       ],
+       "iap": [
+        "Diamond packs",
+        "Energy",
+        "Holiday bundles (e.g. $2.99 Thanksgiving/Black Friday)"
+       ],
+       "ads": "Rewarded ads for energy, timer skips, bubble pops, gacha unlocks; dynamic availability; analysts estimate +15-20% on top of IAP (Naavik)",
+       "sinks": [
+        "Energy",
+        "Diamonds for timer skips (up to ~$1.5 for a 2.5h timer)",
+        "Coins for buildings/decor"
+       ],
+       "liveops": [
+        "Weekly storyline updates",
+        "8-10 concurrent events max",
+        "Holiday events (Halloween, Thanksgiving, Black Friday)",
+        "Gacha and boost events"
+       ],
+       "social": [
+        "Multiplayer competitions rewarded by task-completion speed",
+        "Player community (Reddit)"
+       ]
       },
-      "flow": []
+      "flow": [
+       "Spend energy on generators",
+       "Merge ingredients into dishes",
+       "Serve customer orders for coins",
+       "Spend coins on buildings/decor",
+       "Unlock next story beat",
+       "Join events for extra rewards; return for weekly story drop"
+      ]
      },
-     "sources": []
+     "sources": [
+      {
+       "t": "Naavik - Gossip Harbor's meteoric rise in merge (Jun 2025)",
+       "u": "https://naavik.co/digest/gossip-harbors-meteoric-rise-in-merge/"
+      },
+      {
+       "t": "Mobidictum - How Gossip Harbor conquered the US market",
+       "u": "https://mobidictum.com/how-gossip-harbor-conquered-us-market-in-2025"
+      },
+      {
+       "t": "Deconstructor of Fun - Finding Genre Success: the Case of Gossip Harbor (Aug 2024)",
+       "u": "https://deconstructoroffun.com/blog/2024/8/19/finding-genre-success-the-case-of-gossip-harbor"
+      },
+      {
+       "t": "AppMagic - Merge Mansion analysis (Gossip Harbor overtook it in 2023)",
+       "u": "https://appmagic.rocks/blog/merge-mansion-reclaiming-top-spot"
+      },
+      {
+       "t": "iTunes lookup id1623318294",
+       "u": "https://itunes.apple.com/lookup?id=1623318294&country=us"
+      },
+      {
+       "t": "App Store",
+       "u": "https://apps.apple.com/us/app/id1623318294"
+      },
+      {
+       "t": "Google Play",
+       "u": "https://play.google.com/store/apps/details?id=com.mergegames.gossipharbor"
+      },
+      {
+       "t": "YouTube gameplay",
+       "u": "https://www.youtube.com/watch?v=9Q0dkW1H374"
+      }
+     ]
     },
     {
      "key": "lp",
@@ -2699,6 +6253,809 @@
      ],
      "glance": {
       "stores": {
+       "ios": "https://apps.apple.com/us/app/love-pies-merge-mystery/id1563239332",
+       "android": "https://play.google.com/store/apps/details?id=com.Trailmix.LoveAndPiesMerge"
+      },
+      "studio": "Trailmix (London) - Supercell majority-owned since 2022",
+      "launched": "2021 (iOS release 21 Sep 2021)",
+      "why": [
+       "Still live in late 2026: 5th anniversary Sep 2026, App Store update 26 Oct 2026, new CEO and further live ops planned (PocketGamer.biz)",
+       "Supercell bought a majority stake and committed a further $60M (2022) - a rare Supercell bet on merge (GamesBeat)",
+       "Pioneered the story-mystery cafe merge template later cited as the model for Gossip Harbor; 4.70 rating from ~54K US App Store ratings; publicly rebuilt its economy ('Love & Pies 2.0') with players"
+      ],
+      "stats": [
+       {
+        "label": "App Store rating",
+        "value": "4.70 from ~54K US ratings (Oct 2026)"
+       },
+       {
+        "label": "Supercell investment",
+        "value": "Majority stake + $60M (2022)"
+       },
+       {
+        "label": "Live years",
+        "value": "6th year of live ops (Sep 2026)"
+       }
+      ],
+      "shots": [
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/90/88/b7/9088b7eb-92f6-b054-c24d-4a0a41ecb4f5/f19c74d1-f074-436d-810d-96caa2568c05_1242x2208_style.jpg/392x696bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e8/78/7b/e8787b4f-3490-e6cb-fbd5-58e4a0c5b8dc/5ff7c0a0-379a-4fc9-b9cc-7055d74a3329_1242x2208_build.jpg/392x696bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2d/c8/9c/2dc89cee-0522-6890-591b-e144bd813f8d/9c224cac-3eaf-4aa2-98b4-b0ecf1286389_1242x2208_merge.jpg/392x696bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0f/2f/b8/0f2fb8ef-ad24-9bb1-857e-fb567af14202/b8b08e99-6588-4dfa-b684-957eb13f185c_1242x2208_story.jpg/392x696bb.jpg"
+      ],
+      "gif": null,
+      "video": {
+       "t": "Love & Pies Merge gameplay - YouTube",
+       "u": "https://www.youtube.com/watch?v=XN0bbYTs5JU"
+      }
+     },
+     "details": {
+      "rules": [
+       "Merge identical items on the cafe board into higher tiers",
+       "Tap generators to produce ingredients; uses energy",
+       "Fill customer orders with the requested items",
+       "Earn currency/progress to restore and style the cafe",
+       "Story chapters unfold a whodunit mystery around the cafe",
+       "Collect stickers in the Sticker Album (made with independent artists)",
+       "Events run alongside the main board"
+      ],
+      "screens": [
+       {
+        "name": "Cafe merge board",
+        "desc": "Generators, items, customer orders, energy"
+       },
+       {
+        "name": "Cafe renovation",
+        "desc": "Build and style areas ('style', 'build' screenshots)"
+       },
+       {
+        "name": "Story scenes",
+        "desc": "Character-driven mystery dialogue"
+       },
+       {
+        "name": "Sticker Album",
+        "desc": "Collection meta with artist-made stickers"
+       },
+       {
+        "name": "Events / shop",
+        "desc": "Live events and new event items; purchase offers"
+       }
+      ],
+      "monetization": {
+       "currencies": [
+        "Energy",
+        "Premium currency (gems)",
+        "Soft currency (coins)"
+       ],
+       "iap": [
+        "Premium currency packs",
+        "Energy",
+        "Bundles/offers"
+       ],
+       "ads": "Not confirmed in sources reviewed",
+       "sinks": [
+        "Energy",
+        "Premium currency for skips/items",
+        "Renovation costs"
+       ],
+       "liveops": [
+        "Recurring events",
+        "Economy rebuilt publicly in 2025 ('Love & Pies 2.0')",
+        "Discord Insiders test features first",
+        "Fewer, more crafted features philosophy"
+       ],
+       "social": [
+        "Discord community/Insiders programme",
+        "Sticker Album collection"
+       ]
+      },
+      "flow": [
+       "Spend energy on generators",
+       "Merge ingredients up chains",
+       "Fulfil customer orders",
+       "Restore/style cafe areas",
+       "Advance mystery chapter",
+       "Collect stickers and join events"
+      ]
+     },
+     "sources": [
+      {
+       "t": "PocketGamer.biz - Trailmix on five years of Love & Pies (Sep 2026)",
+       "u": "https://www.pocketgamer.biz/trailmix-on-five-years-of-love-and-pies-there-is-no-status-quo-in-live-service/"
+      },
+      {
+       "t": "GamesBeat - Supercell acquires majority of Trailmix, invests $60M",
+       "u": "https://gamesbeat.com/supercell-acquires-majority-of-love-pies-maker-trailmix-and-invests-60m-more/"
+      },
+      {
+       "t": "Mobidictum - Gossip Harbor 'Love & Pies-like' framework",
+       "u": "https://mobidictum.com/how-gossip-harbor-conquered-us-market-in-2025"
+      },
+      {
+       "t": "iTunes lookup id1563239332",
+       "u": "https://itunes.apple.com/lookup?id=1563239332&country=us"
+      },
+      {
+       "t": "App Store",
+       "u": "https://apps.apple.com/us/app/love-pies-merge-mystery/id1563239332"
+      },
+      {
+       "t": "Google Play",
+       "u": "https://play.google.com/store/apps/details?id=com.Trailmix.LoveAndPiesMerge"
+      },
+      {
+       "t": "YouTube gameplay",
+       "u": "https://www.youtube.com/watch?v=XN0bbYTs5JU"
+      }
+     ]
+    },
+    {
+     "key": "tt",
+     "tab": "Travel Town",
+     "studio": "Moon Active · merge-2",
+     "scene": "merge",
+     "custom": "travelTown",
+     "title": "Tap, merge, deliver, build",
+     "intro": "Merge-2: tap a generator, merge twins up a chain, deliver orders, build the town.",
+     "takes": [
+      "Tap source → spawn",
+      "Merge-2 chains",
+      "Orders as goals"
+     ],
+     "vids": [
+      {
+       "t": "Full walkthrough · part 1",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=XhIYM5XOl9Y"
+      },
+      {
+       "t": "Gameplay #1",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=v-W6bbYf2R8"
+      },
+      {
+       "t": "Why it dominates merge",
+       "s": "Naavik",
+       "u": "https://naavik.co/digest/why-travel-town-is-dominating-mobile-merge/",
+       "doc": true
+      }
+     ],
+     "glance": {
+      "stores": {
+       "ios": null,
+       "android": null
+      },
+      "studio": null,
+      "launched": null,
+      "why": [],
+      "stats": [],
+      "shots": [],
+      "gif": null,
+      "video": {
+       "t": "Full walkthrough · part 1",
+       "u": "https://www.youtube.com/watch?v=XhIYM5XOl9Y"
+      }
+     },
+     "details": {
+      "rules": [],
+      "screens": [],
+      "monetization": {
+       "currencies": [],
+       "iap": [],
+       "ads": null,
+       "sinks": [],
+       "liveops": [],
+       "social": []
+      },
+      "flow": []
+     },
+     "sources": []
+    }
+   ]
+  },
+  {
+   "id": "tray",
+   "label": "Triple / tile match",
+   "blurb": "Tap items off a pile into a 7-slot tray; three of a kind clear, a full tray fails the level.",
+   "games": [
+    {
+     "key": "mf",
+     "tab": "Match Factory!",
+     "studio": "Peak · triple match 3D",
+     "scene": "tray",
+     "traySlots": 7,
+     "traySlotsNote": "7-slot bar is the standard genre/Match Factory layout; not confirmed by a fetched text source",
+     "title": "Tap the pile, fill three",
+     "intro": "Tap items out of a physics-driven 3D pile into a 7-slot bar; three identical items clear, and the level is won when every goal card is collected before the timer hits zero. Fill the bar or run out of time and you lose a life — the two fail axes that boosters and paid continues are built around.",
+     "counters": [
+      {
+       "k": "time",
+       "label": "seconds left",
+       "v": 120
+      },
+      {
+       "k": "goal",
+       "label": "goal items left",
+       "v": 9
+      },
+      {
+       "k": "tray",
+       "label": "tray slots used",
+       "v": 0
+      },
+      {
+       "k": "lives",
+       "label": "lives",
+       "v": 5
+      },
+      {
+       "k": "coins",
+       "label": "coins",
+       "v": 900
+      }
+     ],
+     "rows": [
+      {
+       "id": "tap",
+       "input": "Tap an item in pile",
+       "ctx": "Is there a free tray slot?",
+       "branches": [
+        {
+         "key": "free",
+         "action": "Item flies to tray",
+         "mech": "Pick → slot",
+         "recv": "Pile · Tray",
+         "sys": [
+          "item leaves 3D pile, pile resettles (physics)",
+          "item slots next to its twins in bar"
+         ],
+         "fx": "pick",
+         "delta": {
+          "tray": 1
+         },
+         "needs": {
+          "tray": "<7"
+         },
+         "say": "Every tap is a commitment: the item leaves the pile and takes one of the 7 tray slots. Identical items group together in the bar.",
+         "from": null
+        },
+        {
+         "key": "buried",
+         "action": "Tap a hidden item",
+         "blocked": true,
+         "fx": "nope",
+         "say": "Items buried under others can't be reached — you have to dig from the top layers down, which is the core spatial puzzle.",
+         "button": true
+        }
+       ]
+      },
+      {
+       "id": "triple",
+       "input": "Third twin lands",
+       "ctx": "Is this item a goal card item?",
+       "branches": [
+        {
+         "key": "goal",
+         "action": "Triple clears, goal ticks",
+         "mech": "Match-3 in tray",
+         "recv": "Tray · Goal cards",
+         "sys": [
+          "3 slots freed",
+          "goal card counter −3"
+         ],
+         "fx": "triple",
+         "delta": {
+          "tray": -3,
+          "goal": -3
+         },
+         "needs": {
+          "tray": ">=2"
+         },
+         "say": "Three identical items in the bar merge and vanish. If they are goal items the card at the top counts down — the only thing that wins the level.",
+         "from": "tap"
+        },
+        {
+         "key": "filler",
+         "action": "Triple clears (filler)",
+         "mech": "Space management",
+         "recv": "Tray",
+         "sys": [
+          "3 slots freed",
+          "no goal progress"
+         ],
+         "fx": "triple",
+         "delta": {
+          "tray": -3
+         },
+         "needs": {
+          "tray": ">=2"
+         },
+         "say": "Non-goal triples still matter: clearing filler frees bar space and uncovers goal items underneath.",
+         "from": "tap"
+        }
+       ]
+      },
+      {
+       "id": "full",
+       "input": "7th slot, no triple",
+       "ctx": "Any match possible in the bar?",
+       "branches": [
+        {
+         "key": "fail",
+         "action": "Tray full → level failed",
+         "mech": "Slot-pressure fail",
+         "recv": "Tray · Lives",
+         "sys": [
+          "level lost, −1 life",
+          "fail screen: paid continue / boosters for 1 h"
+         ],
+         "fx": "trayfull",
+         "delta": {
+          "lives": -1
+         },
+         "needs": {
+          "tray": "7"
+         },
+         "say": "Fill all seven slots without a triple and the level ends. One life is gone and the fail screen pitches a continue (Naavik: ~$2) or an hour of boosters.",
+         "from": "tap"
+        },
+        {
+         "key": "continue",
+         "action": "Pay coins to continue",
+         "mech": "Continue sink",
+         "recv": "Shop · Tray",
+         "sys": [
+          "coins spent",
+          "play resumes"
+         ],
+         "fx": "undo",
+         "delta": {
+          "coins": -900,
+          "tray": -3
+         },
+         "needs": {
+          "coins": ">=900"
+         },
+         "say": "Continuing is the main coin sink at a near-win moment. Exact coin cost is unverified; the 900 here is illustrative.",
+         "from": "tap"
+        }
+       ]
+      },
+      {
+       "id": "boost",
+       "input": "Use a booster",
+       "ctx": "Which fail axis is closer: time or tray?",
+       "branches": [
+        {
+         "key": "vacuum",
+         "action": "Vacuum pulls 3 goals",
+         "mech": "Magnet-type booster",
+         "recv": "Pile · Goal cards",
+         "sys": [
+          "3 goal items removed",
+          "goal −3, no tray cost"
+         ],
+         "fx": "magnet",
+         "delta": {
+          "goal": -3
+         },
+         "needs": null,
+         "say": "Vacuum removes three items straight from the goal cards without touching the tray — the strongest tray-saving booster.",
+         "from": null
+        },
+        {
+         "key": "spring",
+         "action": "Spring returns 1 item",
+         "mech": "Undo booster",
+         "recv": "Tray · Pile",
+         "sys": [
+          "last item back to pile",
+          "−1 tray slot used"
+         ],
+         "fx": "undo",
+         "delta": {
+          "tray": -1
+         },
+         "needs": {
+          "tray": ">=1"
+         },
+         "say": "Spring sends one item from the bar back to the board, undoing a bad tap one slot before failure.",
+         "from": null
+        },
+        {
+         "key": "fan",
+         "action": "Fan shuffles the pile",
+         "mech": "Shuffle booster",
+         "recv": "Pile",
+         "sys": [
+          "pile re-scattered",
+          "buried items surface"
+         ],
+         "fx": "shuffle",
+         "delta": {},
+         "needs": null,
+         "say": "Fan blows the pile around so buried items come to the surface.",
+         "from": null
+        },
+        {
+         "key": "ice",
+         "action": "Icegun freezes timer",
+         "mech": "Time booster",
+         "recv": "Timer",
+         "sys": [
+          "timer paused 10 s"
+         ],
+         "fx": "nope",
+         "delta": {
+          "time": 10
+         },
+         "needs": null,
+         "say": "Icegun stops the clock for 10 seconds; Sandglass (pre-level) adds 30. Time is the second fail axis.",
+         "from": null
+        }
+       ]
+      },
+      {
+       "id": "end",
+       "input": "Last goal collected",
+       "ctx": "Did time run out first?",
+       "branches": [
+        {
+         "key": "win",
+         "action": "Level complete",
+         "mech": "Goal-card win",
+         "recv": "Level map · Events",
+         "sys": [
+          "coins + event points",
+          "next level unlocks"
+         ],
+         "fx": "win",
+         "delta": {
+          "goal": 0
+         },
+         "needs": {
+          "time": ">0",
+          "goal": "0"
+         },
+         "say": "Clear every goal card with time left and the level is won, feeding coins and event progress (e.g. Helmet Rush, Mine Dash).",
+         "from": "triple"
+        },
+        {
+         "key": "timeout",
+         "action": "Timer hits 0",
+         "blocked": true,
+         "button": true,
+         "fx": "nope",
+         "say": "If the timer reaches zero before the goals are met, the level is lost (−1 life of 5) — unlike Triple Match 3D, which fails only on tray space."
+        }
+       ]
+      }
+     ],
+     "tour": [
+      [
+       "tap",
+       "free",
+       "Tap an item: it flies into the tray",
+       1200
+      ],
+      [
+       "tap",
+       "buried",
+       "Buried items can't be tapped"
+      ],
+      [
+       "triple",
+       "goal",
+       "Three twins clear and tick the goal",
+       1200
+      ],
+      [
+       "triple",
+       "filler",
+       "Filler triples just free space"
+      ],
+      [
+       "full",
+       "fail",
+       "7 slots, no triple: level failed",
+       1500
+      ],
+      [
+       "full",
+       "continue",
+       "Continue: the near-win coin sink"
+      ],
+      [
+       "boost",
+       "vacuum",
+       "Vacuum pulls 3 goal items"
+      ],
+      [
+       "boost",
+       "spring",
+       "Spring returns one item to the pile"
+      ],
+      [
+       "end",
+       "win",
+       "All goals done before the clock",
+       1500
+      ]
+     ],
+     "takes": [
+      "Two fail axes (7-slot tray + timer) double the pressure points for boosters and continues, versus Triple Match 3D's tray-only fail.",
+      "Peak skipped ads entirely and launched iOS-only in the US: D100 rev/download $4.55 vs Triple Match 3D's $3.07 (Naavik, Feb 2024).",
+      "A fast-follow won on polish + live-ops: ~$15M/mo IAP by mid-2024 and ~$308–432M+ lifetime by 2026 (AppMagic-based)."
+     ],
+     "vids": [
+      {
+       "t": "Match Factory! Levels 1-20 Gameplay",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=Ey55f64ttRA"
+      },
+      {
+       "t": "Match Factory Level 202 - No Boosters Gameplay",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=bv8wB-1ckIE"
+      },
+      {
+       "t": "Match Factory Mobile Gameplay Walkthrough Levels 154-159",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=GPjoG5cD4Zk"
+      },
+      {
+       "t": "The Making of Match 3D",
+       "s": "Deconstructor of Fun",
+       "u": "https://www.deconstructoroffun.com/blog/the-making-of-match-3d",
+       "doc": true
+      },
+      {
+       "t": "Match Factory pays off",
+       "s": "Naavik",
+       "u": "https://naavik.co/digest/match-factory-pays-off/",
+       "doc": true
+      }
+     ],
+     "glance": {
+      "stores": {
+       "ios": "https://apps.apple.com/us/app/match-factory/id6449094229",
+       "android": "https://play.google.com/store/apps/details?id=net.peakgames.match"
+      },
+      "studio": "Peak Games (Zynga / Take-Two), Istanbul",
+      "launched": "Soft launch mid-2023 (UK/TR); worldwide Nov 1, 2023 (iOS-first)",
+      "why": [
+       "~$15M/month net IAP by Jul 2024, 2nd in Peak's portfolio after Toon Blast (AppMagic)",
+       "D100: 3M downloads, $13.8M revenue, 45% US iOS D1 vs Triple Match 3D 27% (Naavik)",
+       "With Triple Match 3D, ~70% of a $1B+ Match-3D subgenre — a near duopoly (DoF, 2026)"
+      ],
+      "stats": [
+       {
+        "label": "Lifetime revenue",
+        "value": "~$308M (Udonis/AppMagic, Jun 2026) – $432M+ (AppMagic via Mobidictum, Apr 2026)"
+       },
+       {
+        "label": "Monthly revenue",
+        "value": "$15–17M (2025–26)"
+       },
+       {
+        "label": "Downloads",
+        "value": "43M+ (Jun 2026)"
+       },
+       {
+        "label": "MAU / DAU",
+        "value": "~2.3M / ~500K"
+       },
+       {
+        "label": "US iOS rating",
+        "value": "4.8★ · 798,598 ratings (Dec 2026)"
+       },
+       {
+        "label": "Ads",
+        "value": "None (IAP-only)"
+       }
+      ],
+      "shots": [
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/be/b9/8f/beb98f4c-3def-05aa-d77c-b529799a505b/orangeballs-6.9inch_1320x2868.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/50/80/9b/50809bdd-0a55-0bb5-c635-0e9ac44e597c/dae1e3c6-1501-4e71-9d82-345e538baedf_3-6.7inch_1290x2796.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/92/1f/83/921f839d-0f60-3410-def0-889029d8eadd/d9397032-feab-4a72-aa40-9d2f904c01ab_1-6.7inch_1290x2796.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d3/ef/bf/d3efbff2-2de7-6516-d790-46a4e2b33001/49f66389-4659-417b-8c34-6de1480699d2_2-6.7inch_1290x2796.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c8/4f/24/c84f2436-dbf9-3d9b-e4ab-0e4696ecf5e0/f06ab8d2-cb81-46d8-b6d1-c7ee6b691eda_4-6.7inch_1290x2796.png/320x480bb.jpg",
+       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/61/35/83/61358328-c35d-d984-a94a-94ce917ee126/b25a5911-d86e-4bfc-831b-47affc29a64d_5-6.7inch_1290x2796.png/320x480bb.jpg"
+      ],
+      "gif": null,
+      "video": {
+       "t": "Match Factory! Levels 1-20 Gameplay",
+       "u": "https://www.youtube.com/watch?v=Ey55f64ttRA"
+      }
+     },
+     "details": {
+      "rules": [
+       "Every level has a timer; win by collecting all goal-card items before it hits 0",
+       "Tapped items go to a bottom collection bar (7 slots); 3 identical clear",
+       "Fail if timer reaches 0 OR bar fills without a match",
+       "5 lives; each fail costs 1; lives refill over time or via events",
+       "Continue on fail is paid (~$2 equivalent per Naavik); fail screen also offers boosters for 1 hour",
+       "Retry after a fail is made slightly easier (adaptive difficulty, per Udonis)",
+       "Boosters: Rocket (clear 9 non-goal items), Sandglass (+30 s), Vacuum (remove 3 goal items), Spring (return 1 item), Fan (shuffle), Icegun (freeze timer 10 s)"
+      ],
+      "screens": [
+       {
+        "name": "Home / level map",
+        "desc": "Level button, event entry points (Helmet Rush, Mine Dash, tournaments), teams, shop, pass"
+       },
+       {
+        "name": "Level start",
+        "desc": "Goal preview and pre-level boosters (Rocket, Sandglass)"
+       },
+       {
+        "name": "Gameplay HUD",
+        "desc": "Goal cards + timer top, 3D item pile center, 7-slot collection bar and in-game booster row (Vacuum, Spring, Fan, Icegun) bottom"
+       },
+       {
+        "name": "Win",
+        "desc": "Level complete, coin and event-point rewards"
+       },
+       {
+        "name": "Fail / continue",
+        "desc": "Out of time or bar full: paid continue, or 1-hour booster offer; otherwise −1 life"
+       },
+       {
+        "name": "Shop",
+        "desc": "Coin packs ($2.99/$14.99), Pro/Master/Mega bundles ($9.99–$29.99), Flash Deal ($5.99)"
+       },
+       {
+        "name": "Factory Pass",
+        "desc": "$14.99 premium pass (season track)"
+       },
+       {
+        "name": "Events / leaderboards",
+        "desc": "Helmet Rush, Mine Dash, tournaments, rivalries, monthly leaderboards"
+       },
+       {
+        "name": "Teams",
+        "desc": "Team membership; source of free boosters/lives"
+       }
+      ],
+      "monetization": {
+       "currencies": [
+        "Coins (main, earned from levels and events)",
+        "Lives (5)",
+        "Boosters (6 types, earnable and purchasable)"
+       ],
+       "iap": [
+        "Coin Package 1 $2.99",
+        "Coin Package 2 $14.99",
+        "Pro Bundle $9.99",
+        "Master Bundle $14.99",
+        "Mega Bundle $29.99",
+        "Flash Deal $5.99",
+        "Factory Pass $14.99"
+       ],
+       "ads": "None. IAP-only (Naavik, 2024), whereas Triple Match 3D gets ~50% of revenue from ads",
+       "sinks": [
+        "Continues on fail",
+        "Boosters at difficulty spikes (≈1.5x booster use in levels 200–250)",
+        "Event entry (Helmet Rush, Mine Dash)"
+       ],
+       "liveops": [
+        "Helmet Rush",
+        "Mine Dash",
+        "Tournaments / rivalries",
+        "Monthly leaderboards",
+        "Factory Pass",
+        "Daily rewards",
+        "Biweekly app updates (App Store version history)"
+       ],
+       "social": [
+        "Teams (free boosters from active teams)",
+        "Leaderboards / rivalries"
+       ]
+      },
+      "flow": [
+       "Open level → see goal cards + timer",
+       "(Optional) pre-level boosters: Rocket, Sandglass",
+       "Tap reachable item in 3D pile → flies to 7-slot bar",
+       "3 identical in bar → clear; goal items tick goal cards",
+       "Manage space: clear filler, keep a slot free, dig top-down",
+       "Use in-game boosters (Vacuum, Spring, Fan, Icegun) when tray or time runs short",
+       "All goals cleared before 0 → win: coins + event points → next level",
+       "Bar full or time out → fail screen: pay to continue / 1-hour boosters, else −1 life → retry (slightly easier)"
+      ]
+     },
+     "sources": [
+      {
+       "t": "Naavik — Match Factory pays off (Feb 2024)",
+       "u": "https://naavik.co/digest/match-factory-pays-off/"
+      },
+      {
+       "t": "Deconstructor of Fun — The Making of Match 3D (2026)",
+       "u": "https://www.deconstructoroffun.com/blog/the-making-of-match-3d"
+      },
+      {
+       "t": "PocketGamer.biz — Match Factory surpasses $20M (Feb 2024)",
+       "u": "https://www.pocketgamer.biz/news/83366/match-factory-surpasses-20m-with-99-coming-from-ios/"
+      },
+      {
+       "t": "AppMagic — Peak Games arrives at $5B user spending (Jul 2024)",
+       "u": "https://appmagic.rocks/blog/peak-games-5-billion-user-spending"
+      },
+      {
+       "t": "Udonis — Match Factory revenue, downloads & player count (Jun 2026)",
+       "u": "https://www.blog.udonis.co/mobile-marketing/mobile-games/match-factory"
+      },
+      {
+       "t": "Mobidictum — AppMagic 2026 Turkish gaming report (Jun 2026)",
+       "u": "https://mobidictum.com/appmagic-turkiye-mobile-gaming-landscape-2026/"
+      },
+      {
+       "t": "Industry.co.id — Match Factory strategy guide (Nov 2026)",
+       "u": "https://www.industry.co.id/read/159856/sering-kehabisan-tempat-di-match-factory-coba-strategi-mencocokkan-tiga-objek-ini"
+      },
+      {
+       "t": "Gamigion — Level failed? No problem. (Apr 2025)",
+       "u": "https://www.gamigion.com/?p=16835"
+      },
+      {
+       "t": "App Store listing (AU, IAP prices)",
+       "u": "https://apps.apple.com/au/app/match-factory/id6449094229"
+      },
+      {
+       "t": "iTunes lookup API (US)",
+       "u": "https://itunes.apple.com/lookup?id=6449094229&country=us"
+      },
+      {
+       "t": "BlueStacks campaign page (Android package net.peakgames.match)",
+       "u": "https://www.bluestacks.com/campaign/net.peakgames.match/ms/"
+      }
+     ],
+     "new": true
+    }
+   ]
+  },
+  {
+   "id": "ours",
+   "label": "Our merge game",
+   "blurb": "Elementals, the GameDevelopHer 2-week merge game: Travel Town's loop with Match Masters' move budget and charge-up booster. An original game, not a market title.",
+   "games": [
+    {
+     "key": "ours",
+     "tab": "Elementals",
+     "studio": "our game · solo merge",
+     "scene": "merge",
+     "custom": "elementals",
+     "title": "Our 2-week game, X-rayed",
+     "intro": "Solo merge puzzle with a move budget, a charge-up booster and orders as level goals. Flip the skin: same rules, Botanics.",
+     "takes": [
+      "Limited moves",
+      "Charge-up booster",
+      "Bonus move",
+      "Tap source",
+      "Merge-2 chains",
+      "Orders as goals"
+     ],
+     "vidsLabel": "Our artifacts",
+     "vids": [
+      {
+       "t": "Playable prototype",
+       "s": "ours",
+       "u": "https://claude.ai/artifact/Ufukm3rJqvAWYBNiYMpQJs",
+       "doc": true
+      },
+      {
+       "t": "Elementals GDD",
+       "s": "ours",
+       "u": "https://claude.ai/artifact/P4gkzacwAhrdemCHKgmLh7",
+       "doc": true
+      },
+      {
+       "t": "Flows whiteboard",
+       "s": "ours",
+       "u": "https://claude.ai/artifact/K9GXtgKij7f3AC7Z2K6she",
+       "doc": true
+      }
+     ],
+     "glance": {
+      "stores": {
        "ios": null,
        "android": null
       },
@@ -2723,20 +7080,16 @@
       },
       "flow": []
      },
-     "sources": []
+     "sources": [],
+     "concept": true
     }
-   ]
-  },
-  {
-   "id": "tray",
-   "label": "Triple / tile match",
-   "blurb": "Tap items off a pile into a 7-slot tray; three of a kind clear, a full tray fails the level. (Research in progress.)",
-   "games": []
+   ],
+   "concept": true
   },
   {
    "id": "concepts",
    "label": "Our concepts",
-   "blurb": "Original GameDevelopHer ideas, not market games: each one remixes mechanics from the games above with one new twist.",
+   "blurb": "Original GameDevelopHer ideas, not market games. The X-ray cards model each idea; the playable cards are real prototypes you can play, or watch a bot play.",
    "games": [
     {
      "key": "b1",
@@ -4007,6 +8360,319 @@
       "flow": []
      },
      "sources": []
+    },
+    {
+     "key": "v1",
+     "tab": "Updraft · playable",
+     "studio": "variant 1 · swap match-3, gravity up",
+     "scene": "swap",
+     "custom": "birdVariant",
+     "variant": "v1",
+     "playable": true,
+     "title": "Birds fall upward",
+     "intro": "Match birds to clear them. Gravity is flipped: the board rises, so clear above a chick 🐣 and it floats up. Reach the top row to free it.",
+     "takes": [
+      "Flipped gravity = the twist",
+      "Royal Match specials",
+      "MM charge + bonus move"
+     ],
+     "fun": {
+      "hook": "One rule flipped: gravity goes <b>up</b>. Birds take off, new ones rise from below.",
+      "decision": "Read the board upside down: clear birds <b>above a chick</b> to lift it, not just the biggest match.",
+      "wow": "A combo over a chick and it <b>shoots up several rows</b> and flies off the top.",
+      "edge": "Explained in 2 seconds in a trailer; in Unity it is mostly a gravity setting.",
+      "risk": "Plays close to normal match-3 apart from direction. Chicks must rise fast enough to feel rewarding."
+     },
+     "pitch": {
+      "oneLiner": "Match-3 where birds fly up: free trapped chicks by letting them float to the sky.",
+      "twist": "Reverse gravity: refill rises from below, chicks escape at the top edge.",
+      "booster": "Eagle Dive: charge-up meter, clears a 3×3.",
+      "goal": "Float every chick to the top row.",
+      "art": "5 birds, chick, cloud, 2 specials, eagle, sky: ~11"
+     },
+     "skin": {
+      "r": "🦜",
+      "b": "🐦",
+      "g": "🦆",
+      "y": "🐤",
+      "p": "🦩"
+     },
+     "vids": [
+      {
+       "t": "Pet Rescue Saga · gameplay",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=OzLMQuGymBg"
+      },
+      {
+       "t": "Angry Birds Match · walkthrough pt 1",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=0p17OncvfQc"
+      }
+     ],
+     "vidsLabel": "Inspired by",
+     "glance": {
+      "stores": {
+       "ios": null,
+       "android": null
+      },
+      "studio": null,
+      "launched": null,
+      "why": [],
+      "stats": [],
+      "shots": [],
+      "gif": null,
+      "video": null
+     },
+     "details": {
+      "rules": [],
+      "screens": [],
+      "monetization": {
+       "currencies": [],
+       "iap": [],
+       "ads": null,
+       "sinks": [],
+       "liveops": [],
+       "social": []
+      },
+      "flow": []
+     },
+     "sources": [],
+     "concept": true
+    },
+    {
+     "key": "v2",
+     "tab": "Egg Watch · playable",
+     "studio": "variant 2 · swap match-3, egg blockers",
+     "scene": "swap",
+     "custom": "birdVariant",
+     "variant": "v2",
+     "playable": true,
+     "title": "Crack, hatch, peck",
+     "intro": "Eggs 🥚 block the board. A match beside an egg cracks it; a second hatches it, and the chick pecks a 3×3 hole.",
+     "takes": [
+      "2-hit blocker = the goal",
+      "Goal pieces become helpers",
+      "MM charge-up booster"
+     ],
+     "fun": {
+      "hook": "Eggs block the board, but cracking and hatching one <b>gives you a free 3×3 peck</b>.",
+      "decision": "Where to match: hit <b>two eggs at once</b>, or crack eggs that sit close together.",
+      "wow": "<b>Hatch chains</b>: one chick's peck hatches the next egg, which pecks again.",
+      "edge": "The obstacle pays you back. Hatching chicks is cute and full of juice potential.",
+      "risk": "A 2-hit blocker alone is standard; the hatch has to look spectacular to sell it."
+     },
+     "pitch": {
+      "oneLiner": "Match-3 where eggs block the board and hatch into helpful chicks after two nearby matches.",
+      "twist": "Eggs crack on 1 adjacent match, hatch on the 2nd, chick clears 3×3.",
+      "booster": "Wise Owl: charge-up meter, cracks every egg once.",
+      "goal": "Hatch every egg before moves run out.",
+      "art": "5 birds, egg, cracked egg, chick, nest bomb, owl: ~12"
+     },
+     "skin": {
+      "r": "🐓",
+      "b": "🐧",
+      "g": "🦜",
+      "y": "🐥",
+      "p": "🦉"
+     },
+     "vids": [
+      {
+       "t": "Angry Birds Match 3 · walkthrough",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=fMuLiEv98pk"
+      },
+      {
+       "t": "Farm Heroes Saga · walkthrough",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=oLmIbQK9dA4"
+      }
+     ],
+     "vidsLabel": "Inspired by",
+     "glance": {
+      "stores": {
+       "ios": null,
+       "android": null
+      },
+      "studio": null,
+      "launched": null,
+      "why": [],
+      "stats": [],
+      "shots": [],
+      "gif": null,
+      "video": null
+     },
+     "details": {
+      "rules": [],
+      "screens": [],
+      "monetization": {
+       "currencies": [],
+       "iap": [],
+       "ads": null,
+       "sinks": [],
+       "liveops": [],
+       "social": []
+      },
+      "flow": []
+     },
+     "sources": [],
+     "concept": true
+    },
+    {
+     "key": "v3",
+     "tab": "Hungry Beaks · playable",
+     "studio": "variant 3 · tap-blast, colour requests",
+     "scene": "blast",
+     "custom": "birdVariant",
+     "variant": "v3",
+     "playable": true,
+     "title": "Feed the hungry nests",
+     "intro": "Tap groups of 2+ birds to pop them. Each nest wants one colour: every bird of that colour you pop is a meal.",
+     "takes": [
+      "Toon Blast group sizes",
+      "Colour requests as goals",
+      "MM charge + bonus move"
+     ],
+     "fun": {
+      "hook": "One-tap bird groups; each nest <b>asks for a colour</b> and every bird of it is a meal.",
+      "decision": "What <b>not</b> to pop yet: clear other colours so the wanted colour joins into one big group.",
+      "wow": "A 9+ group of the wanted colour: <b>rainbow, a whole nest fed, move refunded</b>.",
+      "edge": "Simplest controls and fastest to build. The nests make the goal clear and cute.",
+      "risk": "Shallowest decisions. The real twist (pop it <b>next to</b> the nest) is not in this prototype yet."
+     },
+     "pitch": {
+      "oneLiner": "Tap-blast bird groups and pop the right colour beside nests to feed hungry chicks.",
+      "twist": "Nests ask for a colour; popping it beside them feeds the chick.",
+      "booster": "Mother Bird: charge-up meter, feeds every nest once.",
+      "goal": "Feed every chick before moves run out.",
+      "art": "5 birds, nest, chick, 3 specials, mother bird: ~11"
+     },
+     "skin": {
+      "r": "🐦",
+      "b": "🐧",
+      "g": "🦜",
+      "y": "🐤",
+      "p": "🦉"
+     },
+     "vids": [
+      {
+       "t": "Angry Birds Dream Blast · first 20 levels",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=bPX4wrQudWY"
+      },
+      {
+       "t": "Farm Heroes Saga · gameplay",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=N9wd8bqs-og"
+      }
+     ],
+     "vidsLabel": "Inspired by",
+     "glance": {
+      "stores": {
+       "ios": null,
+       "android": null
+      },
+      "studio": null,
+      "launched": null,
+      "why": [],
+      "stats": [],
+      "shots": [],
+      "gif": null,
+      "video": null
+     },
+     "details": {
+      "rules": [],
+      "screens": [],
+      "monetization": {
+       "currencies": [],
+       "iap": [],
+       "ads": null,
+       "sinks": [],
+       "liveops": [],
+       "social": []
+      },
+      "flow": []
+     },
+     "sources": [],
+     "concept": true
+    },
+    {
+     "key": "v4",
+     "tab": "Rising Flock · playable",
+     "studio": "variant 4 · rising tap-match, from Cash Cow",
+     "scene": "blast",
+     "custom": "birdVariant",
+     "variant": "v4",
+     "playable": true,
+     "title": "The flock keeps rising",
+     "intro": "Birds keep pushing up from below. Tap flocks of 3+ to send them off; bigger flocks earn more seeds. Fill the seed meter to level up, and never let a bird touch the wire at the top.",
+     "takes": [
+      "Cash Cow rising stack",
+      "Bigger flock = n² seeds",
+      "Call early = risk/reward"
+     ],
+     "fun": {
+      "hook": "The board <b>never stops rising</b>: a new row of birds pushes up every few seconds.",
+      "decision": "<b>Pop now or let it grow?</b> Small flocks keep you safe; big flocks pay n² seeds.",
+      "wow": "Clearing a 9+ flock <b>one row from the wire</b>, then calling the flock early for bonus seeds.",
+      "edge": "The only variant with <b>real-time tension</b>. Webkinz proved it with kids; one-tap controls.",
+      "risk": "Timers can stress casual players and need speed tuning; levels are timed, not move-limited."
+     },
+     "pitch": {
+      "oneLiner": "Tap-match where the flock never stops rising: clear fast, or wait for a bigger payout.",
+      "twist": "Real-time rising stack; Call the flock adds a row early for bonus seeds.",
+      "booster": "Scarecrow: charge-up meter, clears the top two rows.",
+      "goal": "Fill the seed meter each level before a bird touches the wire.",
+      "art": "5 birds, wire, seed meter, 3 specials, scarecrow: ~11"
+     },
+     "skin": {
+      "r": "🐦",
+      "b": "🐧",
+      "g": "🦜",
+      "y": "🐤",
+      "p": "🦉"
+     },
+     "vids": [
+      {
+       "t": "Cash Cow trophy tutorial",
+       "s": "YouTube",
+       "u": "https://www.youtube.com/watch?v=-6xx3R7GVEI"
+      },
+      {
+       "t": "Webkinz: Cash Cow",
+       "s": "App Store",
+       "u": "https://apps.apple.com/us/app/id1456291876",
+       "doc": true
+      }
+     ],
+     "vidsLabel": "Inspired by",
+     "glance": {
+      "stores": {
+       "ios": null,
+       "android": null
+      },
+      "studio": null,
+      "launched": null,
+      "why": [],
+      "stats": [],
+      "shots": [],
+      "gif": null,
+      "video": null
+     },
+     "details": {
+      "rules": [],
+      "screens": [],
+      "monetization": {
+       "currencies": [],
+       "iap": [],
+       "ads": null,
+       "sinks": [],
+       "liveops": [],
+       "social": []
+      },
+      "flow": []
+     },
+     "sources": [],
+     "concept": true
     }
    ],
    "concept": true

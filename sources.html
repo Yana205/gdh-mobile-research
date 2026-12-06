@@ -13,13 +13,14 @@
 <body>
 <header class="site-head wrap">
   <div class="eyebrow">GameDevelopHer · mobile research</div>
-  <nav class="toplinks" aria-label="Site"><a href="./">← All games</a><a href="gdd.html">📄 GDD template</a></nav>
+  <nav class="toplinks" aria-label="Site"><a href="./">← All games</a><a href="report.html">📊 Full report</a><a href="gdd.html">📄 GDD template</a></nav>
 </header>
 <main class="wrap">
   <article class="article">
     <h1>Sources</h1>
     <p class="muted">Every video, article and store page behind the X-rays, grouped by game. Built from <code>data/games.json</code>.</p>
     <div id="list"><p class="muted">Loading…</p></div>
+    <section id="report"></section>
     <section id="extra"></section>
   </article>
 </main>
@@ -54,6 +55,28 @@
     });
     list.prepend(el('p', 'muted', `${total} links across ${data.groups.reduce((n, g) => n + g.games.length, 0)} games.`));
   } catch (e) { console.error(e); list.textContent = 'Could not load data/games.json.'; }
+  // every link cited in the research report and the GDD guide
+  const extract = md => { const out = []; md.split('\n').forEach(line => {
+    const re = /\[([^\]]+)\]\((https?:[^)\s]+)\)/g; let m, found = false;
+    while ((m = re.exec(line))) { out.push({ t: m[1], u: m[2] }); found = true; }
+    if (found) return;
+    const urls = line.match(/https?:\/\/[^\s)>\]]+/g); if (!urls) return;
+    let label = line.replace(/^\s*[-*\d.]+\s*/, '').split(/:?\s*https?:\/\//)[0].replace(/[*_`#]/g, '').trim();
+    if (label.length > 160) label = label.slice(0, 157) + '…';
+    urls.forEach(u => out.push({ t: urls.length === 1 && label ? label : u, u: u.replace(/[.,;:]+$/, '') }));
+  }); return out; };
+  try {
+    const rep = document.getElementById('report'), seen = new Set(), items = [];
+    for (const [file, name] of [['data/report.md', 'Full report'], ['data/gdd.md', 'GDD guide']]) {
+      const md = await (await fetch(file, { cache: 'no-cache' })).text();
+      extract(md).forEach(x => { if (ok(x.u) && !seen.has(x.u)) { seen.add(x.u); items.push({ ...x, s: name }); } });
+    }
+    rep.append(el('h2', null, 'From the research report'));
+    const p = el('p', 'muted'); p.append(`${items.length} links cited in the `); const a1 = el('a', null, 'full report'); a1.href = 'report.html'; const a2 = el('a', null, 'GDD guide'); a2.href = 'gdd.html'; p.append(a1, ' and the ', a2, '.'); rep.append(p);
+    const box = el('div', 'srcgame'), ul = el('ul');
+    items.forEach(x => { const li = el('li'); const l = el('a', null, x.t); l.href = x.u; l.target = '_blank'; l.rel = 'noopener'; li.append(l, ' ', el('span', 's', x.s)); ul.append(li); });
+    box.append(ul); rep.append(box);
+  } catch (e) { console.error(e); }
   try { const md = await (await fetch('data/sources-extra.md', { cache: 'no-cache' })).text(); extra.innerHTML = marked.parse(md); }
   catch (e) { console.error(e); }
 })();

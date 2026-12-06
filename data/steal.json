@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "categories": [
+  {"id": "techart", "label": "Tech art & juice"},
+  {"id": "levels", "label": "Level progression"},
+  {"id": "monetization", "label": "Monetization"},
+  {"id": "popups", "label": "Pop-ups & offers"},
+  {"id": "ux", "label": "UX & onboarding"},
+  {"id": "meta", "label": "Meta & retention"}
+ ],
+ "items": []
+}

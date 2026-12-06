@@ -13,11 +13,12 @@ Validate before committing: `python3 -m json.tool data/games.json > /dev/null`.
 
 | field | type | notes |
 |---|---|---|
-| `id` | string | Stable id, used by the filter chips. Current ids: `swap`, `reno`, `blast`, `chain`, `rising`, `merge2`, `tray`, `ours`, `concepts`. |
+| `id` | string | Stable id, used by the filter chips. Current ids: `proposals`, `swap`, `reno`, `blast`, `chain`, `rising`, `merge2`, `tray`, `concepts`. |
 | `label` | string | Chip + section heading. |
 | `blurb` | string | One-line description under the heading. |
 | `games` | Game[] | Order = card order. An empty array shows a "research in progress" placeholder. |
 | `concept` | bool, optional | `true` for original GameDevelopHer ideas. Every game in the group is badged "Original idea · not a market game". |
+| `source` | `"proposals.json"`, optional | The group's cards are built at runtime from `data/proposals.json` (its `games` array stays empty). Used by the `proposals` group. |
 
 ## Game
 
@@ -83,10 +84,26 @@ Fields marked **engine** drive the X-ray demo; change them carefully.
 | `chain` | 6×6 grid (connect / draw a line) | `chain` (3–4), `chain5`, `chain8`, `tapsingle`, plus any grid fx |
 | `merge` | 6×5 merge board with a generator | `spawn`, `spawn2`, `merge`, `bigmerge`, `fuse`, `move`, `snap`, `deliver`, `build`, `zap3`, `toggle` |
 | `tray` | Item pile + 7-slot collection tray (triple / tile match) | `pick`, `triple`, `trayfull`, `magnet`, `undo`, `shuffle` |
+| `place` | Square bed + 2-seed queue + snails (place & merge-3, Triple Town style) | `place`, `merge3`, `snail`, `trap`, `tool`, `bedfull` |
 
 `swap`, `blast` and `chain` share one grid engine, so every grid fx works on all three (the scene only changes the tile look).
 
+Egg-lifecycle grid fx (added for Egg Watch): `crack` (🥚 lands on a tile), `hatch` (🐣 + burst), `fledge` (🐦 flies across a row, then cracks a tile), `owl` (🦉 hits 4 tiles). These are stand-ins: the data-driven grid has no persistent egg/chick tiles, so eggs, cracks, chicks and birds live in the counters.
+
 **Generic fx (every scene):** `nope` (shake the board), `win` (level-clear banner), `gameover` (game-over banner), `none` (no board change).
+
+### Place fx in detail (`place` scene, used by Bloom Bed)
+
+| fx | what it shows |
+|---|---|
+| `place` | The next seed from the 2-seed queue is planted on a free plot. |
+| `merge3` | A seed lands next to two alike; all three collapse into the next plant tier on the planted cell. |
+| `snail` | The snail crawls to a free neighbouring plot (if it has none, it gets trapped). |
+| `trap` | The snail's free neighbours fill up and it hardens into a stone. |
+| `tool` | Watering can lands on a plant and grows it one tier. |
+| `bedfull` | Every plot fills, "Bed full" banner, then a fresh bed. |
+
+Optional game fields for this scene: `placeSize` (4–7, default 5 or `board.cols` for proposals), `tiers` (emoji list, default 🌱 🌿 🌷 🌳 🏡). `win` and `nope` work as everywhere.
 
 ### Tray fx in detail
 
@@ -142,3 +159,80 @@ Example tray game (add to the `tray` group):
 ```
 
 Empty fields show a "not researched yet" note. Only `http(s)` URLs are rendered as links or images.
+
+
+---
+
+# data/proposals.json
+
+Our game proposals (A, B, C). The `proposals` group on the home page, the Concept Studio (`studio.html`) and the Studio's GDD export all read this file.
+
+```json
+{ "version": 1, "brief": {"summary": "...", "checklist": ["..."]}, "recommendation": "...", "proposals": [Proposal, ...] }
+```
+
+### Proposal
+
+| field | type | notes |
+|---|---|---|
+| `id` | `"A"`, `"B"`, `"C"` … | Short id; the Studio deep link is `studio.html#p=A`. |
+| `key` | string | Card key / deep link on the home page (`#ours`, `#pp`, `#bb`). Must not clash with a games.json key. |
+| `name`, `core`, `pitch`, `fantasy` | string | Title, core genre, 1–2 sentence pitch, player fantasy. |
+| `status` | `"focus"`, `"recommended"`, `"earlier-pick"`, `"fallback"`, `"art-light"`, optional | Badge on the card. `focus` = featured: first card, ★ Focus badge, and the Studio opens it by default. |
+| `gddUrl` | string, optional | Adds a "📄 Full GDD" button (e.g. `egg-watch.html`, which renders `data/egg-watch.md`). |
+| `verbs` | string[] (≤3) | Touch verbs. |
+| `loops` | `[{scale, challenge, action, reward}]` | Seconds / minutes / level / days. |
+| `mechanics` | `[{name, desc}]` | Exactly 3 for the brief. |
+| `twist` | string | What makes the concept unique. |
+| `interactions` | `{elements: string[≤5], cells: {"A|B": "outcome"}}`, optional | Theme-layer matrix; a cell is the outcome text, or `"none"`. Order of the pair does not matter. |
+| `levels` | `[{name, desc, teaches, winCondition, loseCondition}]` | ≥3, or `endless: true`. |
+| `endless` | bool | |
+| `board` | `{cols, rows, square, reflow}` | The brief asks for a square board that reflows (`cols === rows`, both flags true). |
+| `tools` | `[{name, desc}]` | Boosters / tools. |
+| `obstacles` | string[] | |
+| `obstacleToolMatrix` | `{obstacle: {tool: "outcome"}}` | Obstacles × tools chart. |
+| `screens` | `[{name, desc, isMenu, isPopup}]` | One must be the menu. |
+| `popups` | `[{name, trigger, offer}]` | |
+| `sound` | `[{event, desc}]` | ≥3 for the checklist. |
+| `monetizationMock` | `{currencies: string[], moments: [{moment, offer}], notes}` | Fake store / ads only. |
+| `skillRpsRng` | `{skill, rps, rng}` | Must add up to 100. |
+| `values` | `{name: rank}` | Course "values" ranking (1–10). |
+| `artList`, `cutForScope` | string[] | |
+| `references` | `[{gameKey, name, borrow, change}]` | `gameKey` links to that game's card when it is on the site, else `null`. |
+| `steals` | string[] | Ids from `data/steal.json`. |
+| `vids` | same as games | Links shown on the card (e.g. our artifacts). |
+| `xray` | object | Same fields as a game's engine fields: `scene`, `title`, `counters`, `meter`, `skin`, `items`, `traySlots`, `placeSize`, `rows`, `tour`, plus optional `custom` (hand-coded demo, e.g. `"elementals"`). When `custom` is set, the site shows the hand-coded demo and the rows are what the Studio previews when "use hand-coded demo" is unticked. |
+
+### Brief checklist (computed, never stored)
+
+≥3 levels or endless · exactly 3 mechanics · every level has win and lose conditions · a screen with `isMenu` · ≥1 pop-up (`popups` or a screen with `isPopup`) · ≥3 `sound` events · board square (`square`, `reflow`, `cols === rows`) · 1–3 verbs · skill + rps + rng = 100.
+
+---
+
+# data/steal.json
+
+"What to steal" ideas with checkable references. Filled by the research pass; an empty `items` array is fine (every UI shows an empty state).
+
+```json
+{"version": 1,
+ "categories": [{"id": "techart", "label": "Tech art & juice"}, {"id": "levels", "label": "Level progression"}, {"id": "monetization", "label": "Monetization"},
+                {"id": "popups", "label": "Pop-ups & offers"}, {"id": "ux", "label": "UX & onboarding"}, {"id": "meta", "label": "Meta & retention"}],
+ "items": [Item, ...]}
+```
+
+### Item
+
+| field | type | notes |
+|---|---|---|
+| `id` | string | Unique, e.g. `"rm-01"` (game key + number). Proposals reference it in `steals`. |
+| `game` | string | A games.json key (or a proposal key). |
+| `cat` | category id | |
+| `steal` | string (≤90 chars) | What to copy. |
+| `why` | string | Why it works. |
+| `forUs` | `{A, B, C}` strings | How each proposal would use it; empty string = not useful for that one. Drives the "Useful for" filter. |
+| `ref.type` | `"video"`, `"level"`, `"screenshot"`, `"article"` | |
+| `ref.url` | URL | For `video`, a YouTube URL; with `t` the chip links to `https://youtu.be/ID?t=SEC` and shows mm:ss. For `screenshot`, the image URL (opens in the lightbox). |
+| `ref.t` | seconds or `null` | Video timestamp. |
+| `ref.level` | number or `null` | Level number for `level` references. |
+| `ref.label` | string | e.g. `"Level 31 · Honey introduced"`, `"04:12 · out-of-moves offer"`. |
+| `ref.verified` | `"chapter"`, `"title"`, `"description"`, `"transcript"`, `"wiki"`, `"article"`, `"store"`, `"unverified"` | How the reference was checked. `unverified` shows in amber. |

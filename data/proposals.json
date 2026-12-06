@@ -1,0 +1,2424 @@
+{
+ "version": 1,
+ "brief": {
+  "summary": "2-week Unity Android APK. Roles: producer + game designer, developer + tech art, 2D artists.",
+  "checklist": [
+   "3 levels (or endless)",
+   "3 mechanics",
+   "Win and lose states (for the recording)",
+   "Menu",
+   "Pop-ups",
+   "Sound",
+   "Square board that reflows for portrait and landscape",
+   "≤3 touch verbs",
+   "Skill/RPS/RNG split adds to 100"
+  ]
+ },
+ "recommendation": "Focus: D (Egg Watch), being developed with art concepts. Previous ranking: A (Elementals) recommended, B lowest-risk fallback, C if art time is the bottleneck.",
+ "proposals": [
+  {
+   "id": "D",
+   "key": "ew",
+   "name": "Egg Watch",
+   "status": "focus",
+   "gddUrl": "egg-watch.html",
+   "core": "Swipe match-3 with an egg → chick → bird lifecycle",
+   "pitch": "A Candy-Crush-style swipe match-3 on a 7×7 board: match berries and seeds next to eggs to crack and hatch them, then match the chicks so they fledge into birds that crack the next egg.",
+   "fantasy": "Guardian of a meadow nest: every egg you hatch grows into a bird that helps hatch the next one.",
+   "verbs": [
+    "Swipe to swap",
+    "Tap booster"
+   ],
+   "loops": [
+    {
+     "scale": "Seconds",
+     "challenge": "Find a match next to an egg",
+     "action": "Swipe two neighbours",
+     "reward": "Egg cracks; specials when the shape is bigger"
+    },
+    {
+     "scale": "Minutes",
+     "challenge": "Cracked eggs and chicks on the board",
+     "action": "Hit eggs twice, match chicks",
+     "reward": "Birds fledge and crack the next egg (chain moments)"
+    },
+    {
+     "scale": "Level",
+     "challenge": "Fledge the goal number of birds before moves run out",
+     "action": "Plan specials and the Owl",
+     "reward": "Stars by moves left; leftover moves fly off as bonus birds"
+    },
+    {
+     "scale": "Days",
+     "challenge": "Empty Aviary pages, 3 nests on the map",
+     "action": "Replay nests for stars",
+     "reward": "Aviary album fills; the final bird unlocks a page"
+    }
+   ],
+   "mechanics": [
+    {
+     "name": "Match & specials",
+     "desc": "Match 3 = clear. 4 in a line = Feather (clears its row/column). L or T = Nest Bomb (3×3). 5 in a line = Sunburst (clears one colour). A no-match swap slides back and costs no move."
+    },
+    {
+     "name": "Egg → Chick → Bird lifecycle",
+     "desc": "An Egg (coloured, speckled) takes 2 hits from adjacent matches or specials: hit 1 cracks it, hit 2 hatches it into a Chick of the egg's colour. A Chick is matchable like a tile; when it is in a match it fledges into a Bird that flies to the nearest unhatched egg and cracks it (1 hit). If no eggs remain the bird clears its row. Goal = fledge N birds."
+    },
+    {
+     "name": "Mother Owl meter",
+     "desc": "Matches charge the Owl (+1 per match, +2 per special, full at 10). Tap the Owl: every egg takes 1 hit. Costs no move."
+    }
+   ],
+   "twist": "The obstacle is the goal and the helper: eggs block the board, hatch into chicks you match, and the birds they become crack the next egg, so one good match can start a hatching chain.",
+   "interactions": {
+    "elements": [
+     "Tile",
+     "Special",
+     "Egg",
+     "Chick",
+     "Owl"
+    ],
+    "cells": {
+     "Tile|Egg": "crack (1 hit per adjacent match; Golden Egg needs 3)",
+     "Special|Egg": "crack each egg in the area",
+     "Tile|Chick": "chick in a match fledges → bird",
+     "Egg|Chick": "fledged bird flies to the nearest egg and cracks it",
+     "Special|Chick": "fledge",
+     "Egg|Owl": "crack every egg",
+     "Tile|Tile": "match 3+ clears",
+     "Tile|Special": "4 → Feather · L/T → Nest Bomb · 5 → Sunburst"
+    }
+   },
+   "levels": [
+    {
+     "name": "L1 · Hatchery",
+     "desc": "7×7, 4 colours, 4 eggs in the centre, goal: fledge 4, 25 moves. Only the Feather special is enabled; Owl meter hidden.",
+     "teaches": "Match next to an egg → crack → hatch → match the chick → bird",
+     "winCondition": "Fledge 4 birds before moves run out",
+     "loseCondition": "Out of moves (out-of-moves pop-up)"
+    },
+    {
+     "name": "L2 · Meadow",
+     "desc": "5 colours, 6 eggs incl. 2 on edges/corners, goal 6, 22 moves. Adds Nest Bomb and the Owl meter (tutorial pop-up for the Owl).",
+     "teaches": "Specials and the Owl reach hard eggs; bird-cracks-egg chains",
+     "winCondition": "Fledge 6 birds before moves run out",
+     "loseCondition": "Out of moves"
+    },
+    {
+     "name": "L3 · Storm Ridge",
+     "desc": "5 colours, 8 eggs incl. 2 Golden Eggs (3 hits; hatch into a Golden Chick that fledges into a bird clearing a cross: row + column), goal 8, 20 moves. Sunburst enabled.",
+     "teaches": "Golden Eggs, Sunburst; the final bird unlocks the Aviary album page",
+     "winCondition": "Fledge 8 birds before moves run out",
+     "loseCondition": "Out of moves"
+    }
+   ],
+   "endless": false,
+   "board": {
+    "cols": 7,
+    "rows": 7,
+    "square": true,
+    "reflow": true
+   },
+   "tools": [
+    {
+     "name": "Mother Owl",
+     "desc": "Charge meter (full at 10): every egg takes 1 hit, no move spent"
+    },
+    {
+     "name": "Feather",
+     "desc": "Clears a row or column (special from a 4-match; 2 in the starter pack)"
+    },
+    {
+     "name": "Nest Bomb",
+     "desc": "Clears 3×3 (special from an L/T match)"
+    },
+    {
+     "name": "Sunburst",
+     "desc": "Clears one colour (special from a 5-match, L3)"
+    }
+   ],
+   "obstacles": [
+    "Eggs (2 hits)",
+    "Edge/corner eggs",
+    "Golden Eggs (3 hits)"
+   ],
+   "obstacleToolMatrix": {
+    "Eggs (2 hits)": {
+     "Mother Owl": "1 hit on every egg",
+     "Feather": "hits eggs in its line",
+     "Nest Bomb": "hits eggs in 3×3",
+     "Sunburst": "hits eggs next to the cleared colour"
+    },
+    "Edge/corner eggs": {
+     "Mother Owl": "reaches them",
+     "Feather": "best tool for edges",
+     "Nest Bomb": "if placed near",
+     "Sunburst": "-"
+    },
+    "Golden Eggs (3 hits)": {
+     "Mother Owl": "1 of 3 hits",
+     "Feather": "1 hit",
+     "Nest Bomb": "1 hit",
+     "Sunburst": "1 hit"
+    }
+   },
+   "screens": [
+    {
+     "name": "Splash",
+     "desc": "Logo, tap to start",
+     "isMenu": false,
+     "isPopup": false
+    },
+    {
+     "name": "Nest Map",
+     "desc": "Main menu: 3 nests with stars and locks, Aviary, Shop, Settings",
+     "isMenu": true,
+     "isPopup": false
+    },
+    {
+     "name": "Board + HUD",
+     "desc": "Moves, goal birds, Owl meter, pause",
+     "isMenu": false,
+     "isPopup": false
+    },
+    {
+     "name": "Win",
+     "desc": "Stars by moves left, leftover moves fly off as bonus birds",
+     "isMenu": false,
+     "isPopup": true
+    },
+    {
+     "name": "Out of moves",
+     "desc": "Fake ad +5 moves / 900 coins +5 moves / give up",
+     "isMenu": false,
+     "isPopup": true
+    },
+    {
+     "name": "Aviary",
+     "desc": "Album of the birds collected",
+     "isMenu": false,
+     "isPopup": false
+    },
+    {
+     "name": "Shop",
+     "desc": "Mock shop: 3 coin packs at fake prices",
+     "isMenu": false,
+     "isPopup": false
+    },
+    {
+     "name": "Settings",
+     "desc": "Music, sound, credits",
+     "isMenu": false,
+     "isPopup": true
+    }
+   ],
+   "popups": [
+    {
+     "name": "Out of moves",
+     "trigger": "Moves reach 0 before the goal",
+     "offer": "Fake ad → +5 moves, or 900 coins → +5 moves, or give up"
+    },
+    {
+     "name": "Starter pack",
+     "trigger": "After L1",
+     "offer": "Owl charge + 2 Feathers (mock price)"
+    },
+    {
+     "name": "Owl tutorial",
+     "trigger": "Start of L2",
+     "offer": "Explains the Mother Owl meter"
+    }
+   ],
+   "sound": [
+    {
+     "event": "Swap",
+     "desc": ""
+    },
+    {
+     "event": "Match",
+     "desc": ""
+    },
+    {
+     "event": "Crack",
+     "desc": ""
+    },
+    {
+     "event": "Hatch",
+     "desc": ""
+    },
+    {
+     "event": "Fledge / bird call",
+     "desc": ""
+    },
+    {
+     "event": "Owl hoot",
+     "desc": ""
+    },
+    {
+     "event": "Win jingle",
+     "desc": ""
+    },
+    {
+     "event": "Lose sting",
+     "desc": ""
+    },
+    {
+     "event": "Button tap",
+     "desc": ""
+    }
+   ],
+   "monetizationMock": {
+    "currencies": [
+     "Moves",
+     "Coins",
+     "Stars"
+    ],
+    "moments": [
+     {
+      "moment": "Out-of-moves pop-up",
+      "offer": "+5 moves for a fake ad, or 900 coins"
+     },
+     {
+      "moment": "After L1",
+      "offer": "Starter pack: Owl charge + 2 Feathers"
+     },
+     {
+      "moment": "Shop",
+      "offer": "3 coin packs at fake prices"
+     }
+    ],
+    "notes": "All purchases and ads are simulated."
+   },
+   "skillRpsRng": {
+    "skill": 60,
+    "rps": 10,
+    "rng": 30
+   },
+   "values": {
+    "finishableScope": 10,
+    "clearCoreLoop": 9,
+    "juicePolish": 8,
+    "monetizationMock": 6,
+    "novelty": 4
+   },
+   "artList": [
+    "5 tiles: red berry, blue berry, green seed, yellow corn, purple plum",
+    "Egg (whole + cracked), Golden Egg",
+    "Chick (per egg colour), Golden Chick",
+    "Bird (fledge + fly), Golden Bird",
+    "Mother Owl + meter",
+    "3 specials: Feather, Nest Bomb, Sunburst",
+    "Nest Map + 3 nest backgrounds",
+    "Aviary album cards",
+    "UI kit"
+   ],
+   "cutForScope": [],
+   "references": [
+    {
+     "gameKey": "ccs",
+     "name": "Candy Crush Saga",
+     "borrow": "Swipe match-3, shape → special mapping, out-of-moves offer",
+     "change": "Eggs and chicks are the goal pieces"
+    },
+    {
+     "gameKey": "rm",
+     "name": "Royal Match",
+     "borrow": "Specials that chase goals; free failed swaps",
+     "change": "Birds fly to the nearest egg"
+    },
+    {
+     "gameKey": "v2",
+     "name": "Egg Watch · playable prototype",
+     "borrow": "Our earlier 2-hit egg blocker prototype",
+     "change": "Chick → bird stage, Owl meter, seeds/berries as tiles"
+    }
+   ],
+   "steals": [],
+   "vids": [],
+   "xray": {
+    "scene": "swap",
+    "title": "Crack, hatch, fledge",
+    "skin": {
+     "r": "🍓",
+     "b": "🫐",
+     "g": "🫛",
+     "y": "🌽",
+     "p": "🍇"
+    },
+    "counters": [
+     {
+      "k": "moves",
+      "label": "moves left",
+      "v": 25
+     },
+     {
+      "k": "eggs",
+      "label": "eggs left",
+      "v": 4
+     },
+     {
+      "k": "cracked",
+      "label": "cracked eggs",
+      "v": 0
+     },
+     {
+      "k": "chicks",
+      "label": "chicks",
+      "v": 0
+     },
+     {
+      "k": "birds",
+      "label": "birds fledged",
+      "v": 0
+     },
+     {
+      "k": "charge",
+      "label": "Mother Owl",
+      "v": 0
+     }
+    ],
+    "meter": {
+     "k": "charge",
+     "label": "🦉 Mother Owl",
+     "max": 10
+    },
+    "rows": [
+     {
+      "id": "swipe",
+      "input": "Swipe tile",
+      "ctx": "match shape?",
+      "branches": [
+       {
+        "key": "m3",
+        "action": "Match 3",
+        "mech": "Clear + hit adjacent eggs",
+        "recv": "Board · Eggs",
+        "sys": [
+         "Owl +1",
+         "Cascade refill"
+        ],
+        "fx": "match3",
+        "delta": {
+         "moves": -1,
+         "charge": 1
+        },
+        "say": "Three in a line clear and hit any egg beside them."
+       },
+       {
+        "key": "m4",
+        "action": "4 in a line → Feather",
+        "mech": "Spawn special",
+        "recv": "Board · Specials",
+        "sys": [
+         "Clears its row/column",
+         "Owl +2"
+        ],
+        "fx": "match4",
+        "delta": {
+         "moves": -1,
+         "charge": 2
+        },
+        "say": "Four in a line leave a Feather that clears its row or column.",
+        "from": "from Candy Crush (striped)"
+       },
+       {
+        "key": "mL",
+        "action": "L or T → Nest Bomb",
+        "mech": "Spawn special",
+        "recv": "Board · Specials",
+        "sys": [
+         "Clears 3×3",
+         "Owl +2"
+        ],
+        "fx": "matchL",
+        "delta": {
+         "moves": -1,
+         "charge": 2
+        },
+        "say": "An L or T leaves a Nest Bomb: a 3×3 blast that hits every egg inside.",
+        "from": "from Royal Match (TNT)"
+       },
+       {
+        "key": "m5",
+        "action": "5 in a line → Sunburst",
+        "mech": "Spawn special",
+        "recv": "Board · Specials",
+        "sys": [
+         "Clears one colour",
+         "Owl +2"
+        ],
+        "fx": "match5",
+        "delta": {
+         "moves": -1,
+         "charge": 2
+        },
+        "say": "Five in a line make a Sunburst that clears one colour (from L3)."
+       },
+       {
+        "key": "none",
+        "action": "No match: slides back",
+        "blocked": true,
+        "button": true,
+        "fx": "swapback",
+        "say": "No match: the tiles slide back and no move is spent."
+       }
+      ]
+     },
+     {
+      "id": "egg",
+      "input": "Match beside an egg",
+      "ctx": "cracked yet?",
+      "branches": [
+       {
+        "key": "crack",
+        "action": "Hit 1: egg cracks",
+        "mech": "Egg takes a hit",
+        "recv": "Egg",
+        "sys": [
+         "Shows a crack",
+         "Needs 1 more hit"
+        ],
+        "fx": "crack",
+        "delta": {
+         "cracked": 1
+        },
+        "say": "The first hit cracks the speckled egg.",
+        "from": "twist"
+       },
+       {
+        "key": "hatch",
+        "action": "Hit 2: hatches → chick",
+        "mech": "Egg becomes a Chick tile",
+        "recv": "Board · Chicks",
+        "sys": [
+         "Chick of the egg's colour",
+         "Matchable like a tile"
+        ],
+        "fx": "hatch",
+        "delta": {
+         "cracked": -1,
+         "eggs": -1,
+         "chicks": 1
+        },
+        "needs": {
+         "cracked": 1
+        },
+        "say": "The second hit hatches it into a chick of the egg's colour.",
+        "from": "twist"
+       },
+       {
+        "key": "whole",
+        "action": "Egg still whole",
+        "blocked": true,
+        "fx": "nope",
+        "say": "Every egg needs 2 hits (Golden Eggs need 3)."
+       }
+      ]
+     },
+     {
+      "id": "chick",
+      "input": "Chick in a match",
+      "ctx": "eggs left?",
+      "branches": [
+       {
+        "key": "fledge",
+        "action": "Fledges → bird",
+        "mech": "Bird flies to nearest egg",
+        "recv": "Egg · Goal",
+        "sys": [
+         "Cracks that egg (1 hit)",
+         "Birds +1"
+        ],
+        "fx": "fledge",
+        "delta": {
+         "chicks": -1,
+         "birds": 1,
+         "cracked": 1
+        },
+        "needs": {
+         "chicks": 1,
+         "eggs": 1
+        },
+        "say": "The chick fledges into a bird that flies to the nearest egg and cracks it: hatching helps hatching.",
+        "from": "twist"
+       },
+       {
+        "key": "row",
+        "action": "No eggs: bird clears its row",
+        "mech": "Row clear",
+        "recv": "Board · Goal",
+        "sys": [
+         "Birds +1"
+        ],
+        "fx": "rowclear",
+        "delta": {
+         "chicks": -1,
+         "birds": 1
+        },
+        "needs": {
+         "chicks": 1,
+         "eggs": "=0"
+        },
+        "say": "With no eggs left, the bird clears its row instead."
+       },
+       {
+        "key": "nochick",
+        "action": "No chick on the board",
+        "blocked": true,
+        "fx": "nope",
+        "say": "Hatch an egg first."
+       }
+      ]
+     },
+     {
+      "id": "owl",
+      "input": "Tap Mother Owl",
+      "ctx": "meter full (10)?",
+      "branches": [
+       {
+        "key": "fire",
+        "action": "Owl hoots",
+        "mech": "Every egg takes 1 hit",
+        "recv": "All eggs · Meter",
+        "sys": [
+         "No move spent",
+         "Meter → 0"
+        ],
+        "fx": "owl",
+        "delta": {
+         "charge": "=0",
+         "cracked": 2
+        },
+        "needs": {
+         "charge": 10
+        },
+        "say": "The Mother Owl hoots: every egg on the board takes a hit. Free action.",
+        "from": "from Match Masters (charge booster)"
+       },
+       {
+        "key": "wait",
+        "action": "Not charged",
+        "blocked": true,
+        "fx": "nope",
+        "say": "+1 per match, +2 per special; full at 10."
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "input": "Goal check",
+      "ctx": "birds fledged = goal?",
+      "branches": [
+       {
+        "key": "win",
+        "action": "Level won",
+        "mech": "Stars by moves left",
+        "recv": "Nest Map · Aviary",
+        "sys": [
+         "Leftover moves → bonus birds",
+         "Next nest unlocks"
+        ],
+        "fx": "win",
+        "needs": {
+         "birds": 4
+        },
+        "say": "Goal reached: leftover moves fly off as bonus birds."
+       },
+       {
+        "key": "out",
+        "action": "Out of moves pop-up",
+        "blocked": true,
+        "fx": "nope",
+        "say": "Out of moves: fake ad +5 moves, 900 coins +5 moves, or give up."
+       }
+      ]
+     }
+    ],
+    "tour": [
+     [
+      "egg",
+      "hatch",
+      "Egg still whole: needs 2 hits"
+     ],
+     [
+      "swipe",
+      "m3",
+      "Match next to an egg"
+     ],
+     [
+      "egg",
+      "crack",
+      "Hit 1: the egg cracks"
+     ],
+     [
+      "egg",
+      "hatch",
+      "Hit 2: it hatches into a chick",
+      400
+     ],
+     [
+      "chick",
+      "fledge",
+      "Chick in a match → bird cracks the next egg",
+      500
+     ],
+     [
+      "owl",
+      "fire",
+      "Owl not charged yet"
+     ],
+     [
+      "swipe",
+      "m4",
+      "4 in a line: Feather"
+     ],
+     [
+      "swipe",
+      "mL",
+      "L or T: Nest Bomb"
+     ],
+     [
+      "swipe",
+      "m5",
+      "5 in a line: Sunburst"
+     ],
+     [
+      "swipe",
+      "m4",
+      "Another Feather"
+     ],
+     [
+      "swipe",
+      "m3",
+      "Owl meter full"
+     ],
+     [
+      "owl",
+      "fire",
+      "Owl: every egg takes a hit",
+      500
+     ],
+     [
+      "end",
+      "win",
+      "Birds still to fledge → keep going"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "A",
+   "key": "ours",
+   "name": "Elementals",
+   "status": "earlier-pick",
+   "core": "Merge-2 with spirit orders",
+   "pitch": "Tap springs, merge droplets, embers and pebbles into cute element spirits, and fill each shrine's three orders before your energy runs out.",
+   "fantasy": "Keeper of a shrine of element spirits: water, earth, fire and air come alive when you combine them.",
+   "verbs": [
+    "Tap spring",
+    "Drag to merge",
+    "Drag to deliver"
+   ],
+   "loops": [
+    {
+     "scale": "Seconds",
+     "challenge": "Two alike on the board",
+     "action": "Drag one onto the other",
+     "reward": "Next-tier item pops with a chime"
+    },
+    {
+     "scale": "Minutes",
+     "challenge": "A spirit order needs a tier-3 item or a hybrid",
+     "action": "Plan spring taps and board space",
+     "reward": "Order complete, coins fly to the HUD"
+    },
+    {
+     "scale": "Level",
+     "challenge": "Three orders on a fixed energy budget",
+     "action": "Finish all three before energy hits 0",
+     "reward": "1–3 stars, next shrine unlocks"
+    },
+    {
+     "scale": "Days",
+     "challenge": "Unfilled album cards, locked shrines",
+     "action": "Replay shrines for stars and discoveries",
+     "reward": "Album fills, win-streak energy bonus"
+    }
+   ],
+   "mechanics": [
+    {
+     "name": "Springs & energy-as-moves",
+     "desc": "Each level has a fixed energy budget (30 in Grove). Every spring tap costs 1 energy and drops a tier-1 item: the spring's element 75%, another unlocked element 25%."
+    },
+    {
+     "name": "Merge-2 chains",
+     "desc": "4 elements × 4 tiers (droplet → puddle → wave → water spirit, etc.). Two identical items make one of the next tier."
+    },
+    {
+     "name": "Reactions",
+     "desc": "Two tier-3 items of different elements fuse: Water+Fire = Steam, Water+Earth = Sprout, Fire+Air = Lightning. Other pairs bounce back."
+    }
+   ],
+   "twist": "The theme is the rule: elements react like elements. Energy is a fixed move budget, so every spring tap is a decision, and three tier-3 reactions turn merge chains into a small chemistry puzzle.",
+   "interactions": {
+    "elements": [
+     "Water",
+     "Earth",
+     "Fire",
+     "Air"
+    ],
+    "cells": {
+     "Water|Fire": "Steam",
+     "Water|Earth": "Sprout",
+     "Fire|Air": "Lightning",
+     "Water|Air": "none (bounce)",
+     "Earth|Fire": "none (bounce)",
+     "Earth|Air": "none (bounce)",
+     "Water|Water": "merge up a tier",
+     "Earth|Earth": "merge up a tier",
+     "Fire|Fire": "merge up a tier",
+     "Air|Air": "merge up a tier"
+    }
+   },
+   "levels": [
+    {
+     "name": "Grove",
+     "desc": "Water + Earth, 2 springs, 30 energy. Orders: Wave; Boulder + Puddle; Water spirit.",
+     "teaches": "Tap, merge, deliver (three hand prompts)",
+     "winCondition": "All 3 orders complete",
+     "loseCondition": "Energy 0 and no merge or delivery left"
+    },
+    {
+     "name": "Ember Cave",
+     "desc": "+ Fire, 3 springs, 32 energy. Two of three orders need a hybrid.",
+     "teaches": "Reactions (Steam, Sprout)",
+     "winCondition": "All 3 orders complete",
+     "loseCondition": "Energy 0 and no merge, reaction or delivery left"
+    },
+    {
+     "name": "Sky Isle",
+     "desc": "+ Air, 4 springs, 40 energy, 5 clouds lock middle cells.",
+     "teaches": "Clouds open when you merge next to them; Lightning",
+     "winCondition": "All 3 orders complete",
+     "loseCondition": "Energy 0 and no move left"
+    }
+   ],
+   "endless": false,
+   "board": {
+    "cols": 5,
+    "rows": 6,
+    "square": false,
+    "reflow": true
+   },
+   "tools": [
+    {
+     "name": "Shovel",
+     "desc": "Remove one item from the board (clears off-element clutter)"
+    },
+    {
+     "name": "Spark",
+     "desc": "Wildcard: counts as any element of its tier"
+    },
+    {
+     "name": "+5 energy",
+     "desc": "Adds 5 energy to the budget"
+    }
+   ],
+   "obstacles": [
+    "Off-element drops",
+    "Clouds (Sky Isle)",
+    "Full board"
+   ],
+   "obstacleToolMatrix": {
+    "Off-element drops": {
+     "Shovel": "removes it",
+     "Spark": "merge partner for it",
+     "+5 energy": "-"
+    },
+    "Clouds (Sky Isle)": {
+     "Shovel": "-",
+     "Spark": "merge next to it to clear",
+     "+5 energy": "-"
+    },
+    "Full board": {
+     "Shovel": "frees a cell",
+     "Spark": "frees a cell by merging",
+     "+5 energy": "-"
+    }
+   },
+   "screens": [
+    {
+     "name": "Splash",
+     "desc": "Logo, tap to start",
+     "isMenu": false,
+     "isPopup": false
+    },
+    {
+     "name": "Shrine map",
+     "desc": "Main menu: 3 shrines with stars and locks; album, shop, settings; coin and gem counters; streak flame",
+     "isMenu": true,
+     "isPopup": false
+    },
+    {
+     "name": "Merge board + HUD",
+     "desc": "Board, order bar with 3 spirit cards, energy, coins, gems, 3 boosters, power-boost toggle, pause",
+     "isMenu": false,
+     "isPopup": false
+    },
+    {
+     "name": "Win",
+     "desc": "Stars, coins earned, next and map buttons",
+     "isMenu": false,
+     "isPopup": true
+    },
+    {
+     "name": "Out of energy",
+     "desc": "Watch ad, refill with gems, give up",
+     "isMenu": false,
+     "isPopup": true
+    },
+    {
+     "name": "Album",
+     "desc": "19 cards in 5 rows, silhouettes for undiscovered items",
+     "isMenu": false,
+     "isPopup": false
+    },
+    {
+     "name": "Shop",
+     "desc": "3 boosters for coins, 3 mock gem packs, demo-store label",
+     "isMenu": false,
+     "isPopup": false
+    },
+    {
+     "name": "Settings",
+     "desc": "Music and sound toggles, credits",
+     "isMenu": false,
+     "isPopup": true
+    }
+   ],
+   "popups": [
+    {
+     "name": "Out of energy",
+     "trigger": "Energy 0 and no moves left",
+     "offer": "Fake 3 s ad for +5 energy (once per level) or +10 energy for 20 gems"
+    },
+    {
+     "name": "Starter pack",
+     "trigger": "After the first win",
+     "offer": "100 gems + one of each booster for \"$1.99\" (simulated)"
+    },
+    {
+     "name": "New discovery",
+     "trigger": "First time an item is made",
+     "offer": "Album card + coin reward"
+    }
+   ],
+   "sound": [
+    {
+     "event": "Tap spring",
+     "desc": "Soft pop, pitched per element"
+    },
+    {
+     "event": "Merge",
+     "desc": "Rising chime, higher for each tier"
+    },
+    {
+     "event": "Reaction",
+     "desc": "Distinct per hybrid: hiss, rustle, crack"
+    },
+    {
+     "event": "Invalid drop",
+     "desc": "Dull thud"
+    },
+    {
+     "event": "Deliver",
+     "desc": "Coin clink"
+    },
+    {
+     "event": "Win",
+     "desc": "Win jingle"
+    },
+    {
+     "event": "Out of energy",
+     "desc": "Deflating tone"
+    }
+   ],
+   "monetizationMock": {
+    "currencies": [
+     "Energy (level budget)",
+     "Coins",
+     "Gems (mock)",
+     "Stars"
+    ],
+    "moments": [
+     {
+      "moment": "Out-of-energy pop-up",
+      "offer": "Fake 3 s ad → +5 energy, or 20 gems → +10 energy"
+     },
+     {
+      "moment": "After level 1",
+      "offer": "Starter pack \"$1.99\" (simulated)"
+     },
+     {
+      "moment": "Shop",
+      "offer": "3 gem packs at fake prices"
+     }
+    ],
+    "notes": "No payment or ad SDK in the build; the shop is labelled \"Demo store: no real purchases\"."
+   },
+   "skillRpsRng": {
+    "skill": 50,
+    "rps": 20,
+    "rng": 30
+   },
+   "values": {
+    "finishableScope": 10,
+    "clearCoreLoop": 9,
+    "juicePolish": 8,
+    "monetizationMock": 6,
+    "novelty": 4
+   },
+   "artList": [
+    "16 chain items (4 elements × 4 tiers)",
+    "3 hybrids",
+    "4 springs",
+    "3 keeper spirits",
+    "3 shrine backgrounds",
+    "1 cloud",
+    "UI kit",
+    "Key art"
+   ],
+   "cutForScope": [
+    "Clouds (first cut)",
+    "Starter pack pop-up",
+    "Power boost toggle",
+    "Win streak"
+   ],
+   "references": [
+    {
+     "gameKey": "tt",
+     "name": "Travel Town",
+     "borrow": "Generator taps cost energy; orders above the board",
+     "change": "Energy is a fixed budget per level, not a timed refill"
+    },
+    {
+     "gameKey": "gh",
+     "name": "Gossip Harbor",
+     "borrow": "Customers with faces; one clear chain per item",
+     "change": "Three customers per level, no story"
+    },
+    {
+     "gameKey": null,
+     "name": "Little Alchemy",
+     "borrow": "Two elements mix into a new one",
+     "change": "Three reactions only, and only at tier 3"
+    }
+   ],
+   "steals": [],
+   "vids": [
+    {
+     "t": "Playable prototype",
+     "s": "ours",
+     "u": "https://claude.ai/artifact/Ufukm3rJqvAWYBNiYMpQJs",
+     "doc": true
+    },
+    {
+     "t": "Elementals GDD",
+     "s": "ours",
+     "u": "https://claude.ai/artifact/P4gkzacwAhrdemCHKgmLh7",
+     "doc": true
+    },
+    {
+     "t": "Flows whiteboard",
+     "s": "ours",
+     "u": "https://claude.ai/artifact/K9GXtgKij7f3AC7Z2K6she",
+     "doc": true
+    }
+   ],
+   "xray": {
+    "scene": "merge",
+    "custom": "elementals",
+    "title": "Our 2-week game, X-rayed",
+    "counters": [
+     {
+      "k": "energy",
+      "label": "energy",
+      "v": 30
+     },
+     {
+      "k": "orders",
+      "label": "orders left",
+      "v": 3
+     },
+     {
+      "k": "stars",
+      "label": "stars",
+      "v": 0
+     }
+    ],
+    "rows": [
+     {
+      "id": "spring",
+      "input": "Tap spring",
+      "ctx": "energy + free cell?",
+      "branches": [
+       {
+        "key": "spawn",
+        "action": "Drop tier-1 item",
+        "mech": "Spawn",
+        "recv": "Board · Energy",
+        "sys": [
+         "Energy −1",
+         "75% own element"
+        ],
+        "fx": "spawn",
+        "delta": {
+         "energy": -1
+        },
+        "needs": {
+         "energy": 1
+        },
+        "say": "Each tap spends 1 of the level's energy and drops a tier-1 item."
+       },
+       {
+        "key": "off",
+        "action": "Off-element drop",
+        "mech": "Spawn (RNG)",
+        "recv": "Board",
+        "sys": [
+         "Energy −1",
+         "25% other element"
+        ],
+        "fx": "spawn",
+        "delta": {
+         "energy": -1
+        },
+        "needs": {
+         "energy": 1
+        },
+        "say": "A quarter of drops are another element: the RNG that clutters the board.",
+        "from": "RNG"
+       },
+       {
+        "key": "nope",
+        "action": "Board full / no energy",
+        "blocked": true,
+        "button": true,
+        "fx": "nope",
+        "say": "The spring shakes and nothing is spent."
+       }
+      ]
+     },
+     {
+      "id": "merge",
+      "input": "Drag onto twin",
+      "ctx": "same element + tier?",
+      "branches": [
+       {
+        "key": "twin",
+        "action": "Merge up a tier",
+        "mech": "Merge 2 → next tier",
+        "recv": "Item chain",
+        "sys": [
+         "Tier cost doubles",
+         "Album card on first make"
+        ],
+        "fx": "merge",
+        "say": "Two alike make the next tier.",
+        "from": "from Travel Town"
+       },
+       {
+        "key": "spirit",
+        "action": "Tier-4 spirit",
+        "mech": "Big merge",
+        "recv": "Album · Orders",
+        "sys": [
+         "Spirit reveal",
+         "Voice note"
+        ],
+        "fx": "bigmerge",
+        "say": "Two tier-3s of one element make a spirit with a face."
+       },
+       {
+        "key": "react",
+        "action": "Tier-3 reaction",
+        "mech": "Fuse two elements",
+        "recv": "Hybrid item",
+        "sys": [
+         "Steam · Sprout · Lightning",
+         "Orders need hybrids"
+        ],
+        "fx": "fuse",
+        "say": "Two different tier-3s react: Water + Fire = Steam.",
+        "from": "twist · Little Alchemy"
+       },
+       {
+        "key": "bounce",
+        "action": "No reaction: bounces back",
+        "blocked": true,
+        "button": true,
+        "fx": "snap",
+        "say": "Pairs with no reaction wobble back to their cells."
+       }
+      ]
+     },
+     {
+      "id": "deliver",
+      "input": "Drag to spirit card",
+      "ctx": "matches an order?",
+      "branches": [
+       {
+        "key": "serve",
+        "action": "Fill order slot",
+        "mech": "Deliver",
+        "recv": "Order bar · Coins",
+        "sys": [
+         "Coins +10",
+         "Order done → spirit jumps"
+        ],
+        "fx": "deliver",
+        "delta": {
+         "orders": -1
+        },
+        "needs": {
+         "orders": 1
+        },
+        "say": "The item flies to the card and the slot stamps a tick.",
+        "from": "from Gossip Harbor"
+       },
+       {
+        "key": "wrong",
+        "action": "Not on any card",
+        "blocked": true,
+        "button": true,
+        "fx": "snap",
+        "say": "Only items on a spirit card can be delivered."
+       }
+      ]
+     },
+     {
+      "id": "tool",
+      "input": "Tap booster",
+      "ctx": "booster owned?",
+      "branches": [
+       {
+        "key": "spark",
+        "action": "Spark wildcard",
+        "mech": "Counts as any element",
+        "recv": "Board",
+        "sys": [
+         "Coins restock it"
+        ],
+        "fx": "zap3",
+        "say": "Spark acts as any element of its tier."
+       },
+       {
+        "key": "energy",
+        "action": "+5 energy",
+        "mech": "Extend budget",
+        "recv": "Energy",
+        "sys": [
+         "Coins restock it"
+        ],
+        "fx": "toggle",
+        "delta": {
+         "energy": 5
+        },
+        "say": "Five more taps."
+       },
+       {
+        "key": "none",
+        "action": "None left",
+        "blocked": true,
+        "button": true,
+        "fx": "nope",
+        "say": "Boosters are bought with coins in the shop."
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "input": "Last order / energy 0",
+      "ctx": "all orders done?",
+      "branches": [
+       {
+        "key": "win",
+        "action": "Shrine lit",
+        "mech": "Win pop-up",
+        "recv": "Stars · Map",
+        "sys": [
+         "Stars by energy left",
+         "Next shrine unlocks"
+        ],
+        "fx": "win",
+        "delta": {
+         "stars": 3
+        },
+        "needs": {
+         "orders": "=0"
+        },
+        "say": "All three orders done: stars by energy left."
+       },
+       {
+        "key": "out",
+        "action": "Out-of-energy pop-up",
+        "blocked": true,
+        "fx": "nope",
+        "say": "Energy is 0 with no moves left: ad for +5 energy, gems, or give up."
+       }
+      ]
+     }
+    ],
+    "tour": [
+     [
+      "spring",
+      "spawn",
+      "Tap a spring: 1 energy, 1 item"
+     ],
+     [
+      "spring",
+      "off",
+      "25% off-element drop"
+     ],
+     [
+      "merge",
+      "twin",
+      "Two alike merge up"
+     ],
+     [
+      "merge",
+      "react",
+      "Tier-3 Water + Fire → Steam",
+      500
+     ],
+     [
+      "merge",
+      "bounce",
+      "No reaction: bounce back"
+     ],
+     [
+      "deliver",
+      "serve",
+      "Deliver to a spirit card"
+     ],
+     [
+      "end",
+      "win",
+      "Orders left → not yet"
+     ],
+     [
+      "deliver",
+      "serve",
+      "Second order"
+     ],
+     [
+      "deliver",
+      "serve",
+      "Third order"
+     ],
+     [
+      "end",
+      "win",
+      "All orders: shrine lit",
+      600
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B",
+   "key": "pp",
+   "name": "Potion Pop",
+   "status": "fallback",
+   "core": "Tap-to-tray triple match",
+   "pitch": "Pick ingredients off a witch's shelf into a 7-slot cauldron tray; three alike brew, and the customer's recipe card says which brews count.",
+   "fantasy": "Apprentice witch running a potion stall: every customer brings a recipe, every shelf is a puzzle.",
+   "verbs": [
+    "Tap ingredient",
+    "Tap booster"
+   ],
+   "loops": [
+    {
+     "scale": "Seconds",
+     "challenge": "Which ingredient to take next",
+     "action": "Tap a free ingredient",
+     "reward": "Three alike brew with a puff"
+    },
+    {
+     "scale": "Minutes",
+     "challenge": "Tray filling up, recipe not done",
+     "action": "Plan taps, use Undo/Shuffle",
+     "reward": "Recipe potion brewed, card ticks"
+    },
+    {
+     "scale": "Level",
+     "challenge": "Brew the whole recipe card before the tray fills",
+     "action": "Clear layers and blockers",
+     "reward": "Stars, coins, next shelf"
+    },
+    {
+     "scale": "Days",
+     "challenge": "Empty spots on the potion shelf",
+     "action": "Replay for stars, collect potions",
+     "reward": "Shelf collection fills"
+    }
+   ],
+   "mechanics": [
+    {
+     "name": "7-slot tray triple",
+     "desc": "Tapped ingredients fly into a 7-slot tray and group with twins. Three alike brew and leave the tray. 7 slots with no triple = tray full."
+    },
+    {
+     "name": "Recipe orders",
+     "desc": "A customer card lists which potions count toward the goal; other triples only free space."
+    },
+    {
+     "name": "Blockers",
+     "desc": "Layered stacks hide items below; corked jars open after 2 brews; frozen herbs thaw when a neighbour is taken."
+    }
+   ],
+   "twist": "The recipe card turns a pure space-management genre into a shopping list: you choose which triples to brew, not just any triple.",
+   "interactions": {
+    "elements": [
+     "Ingredient",
+     "Layer",
+     "Corked jar",
+     "Frozen herb",
+     "Recipe"
+    ],
+    "cells": {
+     "Ingredient|Layer": "taking the top frees the one below",
+     "Ingredient|Corked jar": "2 brews open the jar",
+     "Ingredient|Frozen herb": "taking a neighbour thaws it",
+     "Ingredient|Recipe": "brew counts only if on the card",
+     "Corked jar|Recipe": "jars often hold the recipe item"
+    }
+   },
+   "levels": [
+    {
+     "name": "L1 · Starter shelf",
+     "desc": "1 layer, 4 ingredient types",
+     "teaches": "Tap → tray → triple",
+     "winCondition": "Recipe card complete",
+     "loseCondition": "Tray full (7 slots, no triple)"
+    },
+    {
+     "name": "L2 · Cellar",
+     "desc": "2 layers, 6 types, corked jars",
+     "teaches": "Layers and corked jars (2 brews)",
+     "winCondition": "Recipe card complete",
+     "loseCondition": "Tray full"
+    },
+    {
+     "name": "L3 · Frost pantry",
+     "desc": "3 layers, 8 types, frozen herbs",
+     "teaches": "Frozen herbs thaw when a neighbour is taken",
+     "winCondition": "Recipe card complete",
+     "loseCondition": "Tray full"
+    }
+   ],
+   "endless": false,
+   "board": {
+    "cols": 6,
+    "rows": 6,
+    "square": true,
+    "reflow": true
+   },
+   "tools": [
+    {
+     "name": "Undo",
+     "desc": "Last tray item returns to the shelf"
+    },
+    {
+     "name": "Shuffle",
+     "desc": "Re-scatter the shelf"
+    },
+    {
+     "name": "+1 slot",
+     "desc": "Tray gets an 8th slot for this level"
+    }
+   ],
+   "obstacles": [
+    "Layered stacks",
+    "Corked jars",
+    "Frozen herbs"
+   ],
+   "obstacleToolMatrix": {
+    "Layered stacks": {
+     "Undo": "-",
+     "Shuffle": "brings buried items up",
+     "+1 slot": "room to dig"
+    },
+    "Corked jars": {
+     "Undo": "-",
+     "Shuffle": "-",
+     "+1 slot": "room to brew twice"
+    },
+    "Frozen herbs": {
+     "Undo": "-",
+     "Shuffle": "moves herb next to free items",
+     "+1 slot": "-"
+    }
+   },
+   "screens": [
+    {
+     "name": "Splash",
+     "desc": "Logo, tap to start",
+     "isMenu": false,
+     "isPopup": false
+    },
+    {
+     "name": "Level map",
+     "desc": "Main menu: 3 shelves, stars, shop and shelf buttons",
+     "isMenu": true,
+     "isPopup": false
+    },
+    {
+     "name": "Brew board + HUD",
+     "desc": "Recipe card, shelf, tray, boosters, pause",
+     "isMenu": false,
+     "isPopup": false
+    },
+    {
+     "name": "Win",
+     "desc": "Stars, coins, next",
+     "isMenu": false,
+     "isPopup": true
+    },
+    {
+     "name": "Tray full",
+     "desc": "Fake ad +1 slot, coins continue, give up",
+     "isMenu": false,
+     "isPopup": true
+    },
+    {
+     "name": "Booster shop",
+     "desc": "Undo, Shuffle, +1 slot for coins; fake coin packs",
+     "isMenu": false,
+     "isPopup": false
+    },
+    {
+     "name": "Potion shelf",
+     "desc": "Collection of brewed potions",
+     "isMenu": false,
+     "isPopup": false
+    },
+    {
+     "name": "Settings",
+     "desc": "Music, sound, credits",
+     "isMenu": false,
+     "isPopup": true
+    }
+   ],
+   "popups": [
+    {
+     "name": "Tray full",
+     "trigger": "7 slots, no triple",
+     "offer": "Fake ad → +1 slot, or coins → continue"
+    }
+   ],
+   "sound": [
+    {
+     "event": "Tap ingredient",
+     "desc": "Glass clink"
+    },
+    {
+     "event": "Brew (triple)",
+     "desc": "Bubbling pop"
+    },
+    {
+     "event": "Recipe tick",
+     "desc": "Quill scratch + chime"
+    },
+    {
+     "event": "Tray full",
+     "desc": "Cauldron hiss"
+    },
+    {
+     "event": "Win",
+     "desc": "Magic jingle"
+    }
+   ],
+   "monetizationMock": {
+    "currencies": [
+     "Coins",
+     "Stars"
+    ],
+    "moments": [
+     {
+      "moment": "Tray-full pop-up",
+      "offer": "Fake ad +1 slot / coins continue"
+     },
+     {
+      "moment": "Booster shop",
+      "offer": "Boosters for coins"
+     },
+     {
+      "moment": "Shop",
+      "offer": "Fake coin packs"
+     }
+    ],
+    "notes": "All purchases simulated."
+   },
+   "skillRpsRng": {
+    "skill": 65,
+    "rps": 5,
+    "rng": 30
+   },
+   "values": {
+    "finishableScope": 10,
+    "clearCoreLoop": 9,
+    "juicePolish": 8,
+    "monetizationMock": 6,
+    "novelty": 4
+   },
+   "artList": [
+    "8 ingredient sprites",
+    "3 blocker sprites (layer shade, cork, frost)",
+    "Tray + cauldron",
+    "Witch customer (2 poses)",
+    "Shelf background",
+    "UI kit"
+   ],
+   "cutForScope": [
+    "Frozen herbs (L3 mechanic)",
+    "Potion shelf collection screen"
+   ],
+   "references": [
+    {
+     "gameKey": "mf",
+     "name": "Match Factory!",
+     "borrow": "7-slot tray, goal cards, fail pop-up",
+     "change": "Recipe card decides which triples count"
+    },
+    {
+     "gameKey": null,
+     "name": "Triple Match 3D",
+     "borrow": "Tap-to-tray core",
+     "change": "2D shelf with layers instead of a 3D pile"
+    },
+    {
+     "gameKey": null,
+     "name": "Zen Match",
+     "borrow": "Calm tile layers",
+     "change": "Witch theme, recipe goals"
+    },
+    {
+     "gameKey": null,
+     "name": "Tile Busters",
+     "borrow": "Layered tile stacks",
+     "change": "Corked jars and frozen herbs"
+    },
+    {
+     "gameKey": null,
+     "name": "Tasty Travels",
+     "borrow": "Food/recipe framing",
+     "change": "Potions"
+    }
+   ],
+   "steals": [],
+   "vids": [],
+   "xray": {
+    "scene": "tray",
+    "traySlots": 7,
+    "title": "Brew three, follow the recipe",
+    "items": [
+     "🍄",
+     "🌿",
+     "🪶",
+     "🫐",
+     "🌶️",
+     "🌙",
+     "🦴"
+    ],
+    "counters": [
+     {
+      "k": "recipe",
+      "label": "recipe potions left",
+      "v": 3
+     },
+     {
+      "k": "tray",
+      "label": "tray slots used",
+      "v": 0
+     },
+     {
+      "k": "brews",
+      "label": "brews",
+      "v": 0
+     },
+     {
+      "k": "coins",
+      "label": "coins",
+      "v": 200
+     }
+    ],
+    "rows": [
+     {
+      "id": "tap",
+      "input": "Tap ingredient",
+      "ctx": "free slot + uncovered?",
+      "branches": [
+       {
+        "key": "pick",
+        "action": "Into the tray",
+        "mech": "Fill a slot",
+        "recv": "Shelf · Tray",
+        "sys": [
+         "Groups with twins",
+         "Slot −1"
+        ],
+        "fx": "pick",
+        "delta": {
+         "tray": 1
+        },
+        "needs": {
+         "tray": "<7"
+        },
+        "say": "The ingredient flies into the tray next to its twins.",
+        "from": "from Match Factory!"
+       },
+       {
+        "key": "covered",
+        "action": "Covered by a layer",
+        "blocked": true,
+        "button": true,
+        "fx": "nope",
+        "say": "Items under another layer can't be tapped yet."
+       }
+      ]
+     },
+     {
+      "id": "brew",
+      "input": "Third twin lands",
+      "ctx": "on the recipe card?",
+      "branches": [
+       {
+        "key": "recipe",
+        "action": "Recipe potion brewed",
+        "mech": "Triple → potion",
+        "recv": "Recipe card",
+        "sys": [
+         "Recipe −1",
+         "Brews +1"
+        ],
+        "fx": "triple",
+        "delta": {
+         "recipe": -1,
+         "brews": 1,
+         "tray": -2
+        },
+        "say": "A triple on the card brews a recipe potion.",
+        "from": "twist"
+       },
+       {
+        "key": "filler",
+        "action": "Filler triple",
+        "mech": "Triple clears",
+        "recv": "Tray",
+        "sys": [
+         "Frees 3 slots",
+         "Brews +1"
+        ],
+        "fx": "triple",
+        "delta": {
+         "brews": 1,
+         "tray": -2
+        },
+        "say": "Off-card triples only free space (and still count as a brew for corks)."
+       }
+      ]
+     },
+     {
+      "id": "block",
+      "input": "Blocker check",
+      "ctx": "which blocker?",
+      "branches": [
+       {
+        "key": "cork",
+        "action": "Corked jar opens",
+        "mech": "Opens after 2 brews",
+        "recv": "Shelf",
+        "sys": [
+         "Item inside freed"
+        ],
+        "fx": "pick",
+        "needs": {
+         "brews": 2
+        },
+        "say": "Two brews pop the cork."
+       },
+       {
+        "key": "thaw",
+        "action": "Frozen herb thaws",
+        "mech": "Neighbour taken",
+        "recv": "Shelf",
+        "sys": [
+         "Herb tappable"
+        ],
+        "fx": "shuffle",
+        "say": "Taking a neighbour thaws the herb."
+       },
+       {
+        "key": "stuck",
+        "action": "Still corked",
+        "blocked": true,
+        "fx": "nope",
+        "say": "The jar needs 2 brews first."
+       }
+      ]
+     },
+     {
+      "id": "boost",
+      "input": "Tap booster",
+      "ctx": null,
+      "branches": [
+       {
+        "key": "undo",
+        "action": "Undo",
+        "mech": "Last item back",
+        "recv": "Tray · Shelf",
+        "sys": [
+         "Coins buy more"
+        ],
+        "fx": "undo",
+        "delta": {
+         "tray": -1
+        }
+       },
+       {
+        "key": "shuffle",
+        "action": "Shuffle",
+        "mech": "Re-scatter shelf",
+        "recv": "Shelf",
+        "sys": [
+         "Coins buy more"
+        ],
+        "fx": "shuffle"
+       },
+       {
+        "key": "slot",
+        "action": "+1 slot",
+        "mech": "8th tray slot",
+        "recv": "Tray",
+        "sys": [
+         "This level only"
+        ],
+        "fx": "none"
+       }
+      ]
+     },
+     {
+      "id": "full",
+      "input": "7th slot, no triple",
+      "ctx": "continue?",
+      "branches": [
+       {
+        "key": "fail",
+        "action": "Tray full pop-up",
+        "mech": "Fail state",
+        "recv": "Lives · Shop",
+        "sys": [
+         "Fake ad +1 slot",
+         "Coins continue"
+        ],
+        "fx": "trayfull",
+        "say": "Seven slots, no triple: the tray-full pop-up offers a continue."
+       },
+       {
+        "key": "cont",
+        "action": "Pay coins to continue",
+        "mech": "Continue sink",
+        "recv": "Coins · Tray",
+        "sys": [
+         "Coins −100",
+         "3 items back"
+        ],
+        "fx": "undo",
+        "delta": {
+         "coins": -100
+        },
+        "needs": {
+         "coins": 100
+        }
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "input": "Last recipe potion",
+      "ctx": "card complete?",
+      "branches": [
+       {
+        "key": "win",
+        "action": "Order served",
+        "mech": "Win pop-up",
+        "recv": "Stars · Coins",
+        "sys": [
+         "Stars",
+         "Next shelf"
+        ],
+        "fx": "win",
+        "needs": {
+         "recipe": "=0"
+        }
+       },
+       {
+        "key": "more",
+        "action": "Recipe not done",
+        "blocked": true,
+        "fx": "nope",
+        "say": "The card still has potions to brew."
+       }
+      ]
+     }
+    ],
+    "tour": [
+     [
+      "tap",
+      "pick",
+      "Tap an ingredient: it flies to the tray"
+     ],
+     [
+      "tap",
+      "covered",
+      "Covered items wait their turn"
+     ],
+     [
+      "brew",
+      "recipe",
+      "Triple on the card: recipe potion",
+      400
+     ],
+     [
+      "block",
+      "cork",
+      "Corked jar needs 2 brews"
+     ],
+     [
+      "brew",
+      "filler",
+      "Filler triple frees space"
+     ],
+     [
+      "block",
+      "cork",
+      "Two brews: cork pops"
+     ],
+     [
+      "boost",
+      "undo",
+      "Undo returns the last item"
+     ],
+     [
+      "full",
+      "fail",
+      "Tray full: continue pop-up",
+      600
+     ],
+     [
+      "end",
+      "win",
+      "Recipe not done yet"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C",
+   "key": "bb",
+   "name": "Bloom Bed",
+   "status": "art-light",
+   "core": "Place & merge-3 garden (endless)",
+   "pitch": "Plant seeds from a 2-seed queue; three alike touching grow into the next plant. Box in the snails before the bed fills up.",
+   "fantasy": "A cosy gardener turning a weedy patch into a blooming garden, one seed at a time.",
+   "verbs": [
+    "Tap plot to plant",
+    "Tap tool"
+   ],
+   "loops": [
+    {
+     "scale": "Seconds",
+     "challenge": "Where to put the next seed",
+     "action": "Tap a plot",
+     "reward": "3 alike grow into the next plant"
+    },
+    {
+     "scale": "Minutes",
+     "challenge": "Snails wander, the bed fills",
+     "action": "Box snails in, chain merges",
+     "reward": "Stones that merge, big score jumps"
+    },
+    {
+     "scale": "Level",
+     "challenge": "Reach the bed's score target before it fills",
+     "action": "Plan chains, save tools",
+     "reward": "Next bed unlocks"
+    },
+    {
+     "scale": "Days",
+     "challenge": "Unseen plants in the album",
+     "action": "Replay beds for higher plants",
+     "reward": "Album fills, high score"
+    }
+   ],
+   "mechanics": [
+    {
+     "name": "Place & merge-3 with 2-seed queue",
+     "desc": "Tap an empty plot to plant the next seed (you see 2 ahead). 3+ touching alike collapse into the next plant on the placed cell."
+    },
+    {
+     "name": "Snails",
+     "desc": "Each turn snails move 1 plot. A snail boxed in with no free neighbour turns into a stone; 3 stones merge like plants."
+    },
+    {
+     "name": "Tools",
+     "desc": "Watering can (wildcard seed), shovel (clear a plot), store slot (hold a seed for later)."
+    }
+   ],
+   "twist": "Triple Town's place-and-merge on a garden bed with a 2-seed preview: you plan two placements ahead, and trapping snails is how you make stones.",
+   "interactions": {
+    "elements": [
+     "Seed",
+     "Plant",
+     "Snail",
+     "Stone",
+     "Rock"
+    ],
+    "cells": {
+     "Seed|Plant": "3 alike touching grow",
+     "Plant|Plant": "3 alike → next tier",
+     "Snail|Plant": "snail blocks a plot",
+     "Snail|Stone": "boxed-in snail becomes a stone",
+     "Stone|Stone": "3 stones merge into a boulder",
+     "Rock|Seed": "fixed rock never moves",
+     "Snail|Snail": "none"
+    }
+   },
+   "levels": [
+    {
+     "name": "Starter bed",
+     "desc": "5×5, endless",
+     "teaches": "Place, queue, merge-3",
+     "winCondition": "Score target unlocks Snail Patch",
+     "loseCondition": "Bed full: no empty plot"
+    },
+    {
+     "name": "Snail Patch",
+     "desc": "5×5 with snails",
+     "teaches": "Box snails in to make stones",
+     "winCondition": "Score target unlocks Rock Garden",
+     "loseCondition": "Bed full"
+    },
+    {
+     "name": "Rock Garden",
+     "desc": "6×6 with fixed rocks",
+     "teaches": "Plan around rocks",
+     "winCondition": "High score (endless)",
+     "loseCondition": "Bed full"
+    }
+   ],
+   "endless": true,
+   "board": {
+    "cols": 5,
+    "rows": 5,
+    "square": true,
+    "reflow": true
+   },
+   "tools": [
+    {
+     "name": "Watering can",
+     "desc": "Wildcard seed: becomes whatever makes the best merge"
+    },
+    {
+     "name": "Shovel",
+     "desc": "Clear one plot"
+    },
+    {
+     "name": "Store slot",
+     "desc": "Hold one seed for later"
+    }
+   ],
+   "obstacles": [
+    "Snails",
+    "Fixed rocks",
+    "Bed filling up"
+   ],
+   "obstacleToolMatrix": {
+    "Snails": {
+     "Watering can": "-",
+     "Shovel": "removes the snail",
+     "Store slot": "-"
+    },
+    "Fixed rocks": {
+     "Watering can": "-",
+     "Shovel": "-",
+     "Store slot": "-"
+    },
+    "Bed filling up": {
+     "Watering can": "forces a merge",
+     "Shovel": "frees a plot",
+     "Store slot": "skip a bad seed"
+    }
+   },
+   "screens": [
+    {
+     "name": "Splash",
+     "desc": "Logo, tap to start",
+     "isMenu": false,
+     "isPopup": false
+    },
+    {
+     "name": "Greenhouse",
+     "desc": "Main menu: 3 beds with unlock targets, shop, album",
+     "isMenu": true,
+     "isPopup": false
+    },
+    {
+     "name": "Garden bed + HUD",
+     "desc": "Score, 2-seed queue, tools, pause",
+     "isMenu": false,
+     "isPopup": false
+    },
+    {
+     "name": "Run over",
+     "desc": "Score, best, fake ad for a free shovel + 3 turns",
+     "isMenu": false,
+     "isPopup": true
+    },
+    {
+     "name": "Seed shop",
+     "desc": "Tool packs, fake no-ads price",
+     "isMenu": false,
+     "isPopup": false
+    },
+    {
+     "name": "Plant album",
+     "desc": "Discovered plants",
+     "isMenu": false,
+     "isPopup": false
+    },
+    {
+     "name": "Settings",
+     "desc": "Music, sound, credits",
+     "isMenu": false,
+     "isPopup": true
+    }
+   ],
+   "popups": [
+    {
+     "name": "Run over",
+     "trigger": "Bed full",
+     "offer": "Fake ad → free shovel + 3 turns"
+    }
+   ],
+   "sound": [
+    {
+     "event": "Plant",
+     "desc": "Soft soil thud"
+    },
+    {
+     "event": "Merge-3",
+     "desc": "Rising leafy chime per tier"
+    },
+    {
+     "event": "Snail move",
+     "desc": "Squelch"
+    },
+    {
+     "event": "Snail trapped",
+     "desc": "Stone clack"
+    },
+    {
+     "event": "Run over",
+     "desc": "Wilting tone"
+    }
+   ],
+   "monetizationMock": {
+    "currencies": [
+     "Score",
+     "Coins"
+    ],
+    "moments": [
+     {
+      "moment": "Run-over pop-up",
+      "offer": "Fake ad → free shovel + 3 turns"
+     },
+     {
+      "moment": "Seed shop",
+      "offer": "Tool packs"
+     },
+     {
+      "moment": "Settings",
+      "offer": "No-ads at a fake price"
+     }
+    ],
+    "notes": "All purchases simulated."
+   },
+   "skillRpsRng": {
+    "skill": 60,
+    "rps": 10,
+    "rng": 30
+   },
+   "values": {
+    "finishableScope": 10,
+    "clearCoreLoop": 9,
+    "juicePolish": 8,
+    "monetizationMock": 6,
+    "novelty": 4
+   },
+   "artList": [
+    "5 plant tiers",
+    "Snail",
+    "Stone + boulder",
+    "Rock",
+    "3 tool icons",
+    "Bed tiles",
+    "UI kit"
+   ],
+   "cutForScope": [
+    "Rock Garden 6×6 bed",
+    "Store slot tool"
+   ],
+   "references": [
+    {
+     "gameKey": null,
+     "name": "Triple Town",
+     "borrow": "Place & merge-3, bears that get trapped",
+     "change": "Garden theme, 2-seed queue, snails → stones"
+    },
+    {
+     "gameKey": null,
+     "name": "Merge Gardens",
+     "borrow": "Garden merge fantasy",
+     "change": "No generators: placement is the puzzle"
+    },
+    {
+     "gameKey": null,
+     "name": "2048",
+     "borrow": "Endless score chase on a small grid",
+     "change": "Placement instead of swipes"
+    }
+   ],
+   "steals": [],
+   "vids": [],
+   "xray": {
+    "scene": "place",
+    "title": "Plant, grow, trap the snails",
+    "counters": [
+     {
+      "k": "score",
+      "label": "score",
+      "v": 0
+     },
+     {
+      "k": "free",
+      "label": "free plots",
+      "v": 14
+     },
+     {
+      "k": "tools",
+      "label": "tools",
+      "v": 2
+     }
+    ],
+    "rows": [
+     {
+      "id": "plant",
+      "input": "Tap plot to plant",
+      "ctx": "3+ alike touching?",
+      "branches": [
+       {
+        "key": "place",
+        "action": "Seed planted",
+        "mech": "Place from queue",
+        "recv": "Bed · Queue",
+        "sys": [
+         "Queue shifts",
+         "Free plots −1"
+        ],
+        "fx": "place",
+        "delta": {
+         "score": 1,
+         "free": -1
+        },
+        "needs": {
+         "free": 1
+        },
+        "say": "The next seed from the 2-seed queue goes on the plot."
+       },
+       {
+        "key": "merge",
+        "action": "3 alike → next plant",
+        "mech": "Merge-3",
+        "recv": "Bed · Score",
+        "sys": [
+         "Score +10",
+         "Frees 2 plots"
+        ],
+        "fx": "merge3",
+        "delta": {
+         "score": 10,
+         "free": 2
+        },
+        "say": "Three touching alike grow into the next plant on the cell you planted.",
+        "from": "from Triple Town"
+       },
+       {
+        "key": "taken",
+        "action": "Plot taken",
+        "blocked": true,
+        "button": true,
+        "fx": "nope",
+        "say": "Only empty plots take seeds."
+       }
+      ]
+     },
+     {
+      "id": "snail",
+      "input": "Turn ends",
+      "ctx": "snail boxed in?",
+      "branches": [
+       {
+        "key": "move",
+        "action": "Snail moves 1 plot",
+        "mech": "Wander",
+        "recv": "Bed",
+        "sys": [
+         "Blocks a plot"
+        ],
+        "fx": "snail",
+        "say": "Each turn every snail crawls to a free neighbour."
+       },
+       {
+        "key": "trap",
+        "action": "Snail → stone",
+        "mech": "Trap",
+        "recv": "Bed · Score",
+        "sys": [
+         "Score +20",
+         "Stones merge-3"
+        ],
+        "fx": "trap",
+        "delta": {
+         "score": 20
+        },
+        "say": "A snail with no free neighbour hardens into a stone.",
+        "from": "twist"
+       }
+      ]
+     },
+     {
+      "id": "tool",
+      "input": "Tap tool",
+      "ctx": "tool in stock?",
+      "branches": [
+       {
+        "key": "can",
+        "action": "Watering can",
+        "mech": "Wildcard grows a plant",
+        "recv": "Bed",
+        "sys": [
+         "Tools −1"
+        ],
+        "fx": "tool",
+        "delta": {
+         "tools": -1
+        },
+        "needs": {
+         "tools": 1
+        },
+        "say": "The can grows the plant it lands on."
+       },
+       {
+        "key": "none",
+        "action": "No tools left",
+        "blocked": true,
+        "fx": "nope",
+        "say": "Tools come from the run-over ad or the seed shop."
+       }
+      ]
+     },
+     {
+      "id": "end",
+      "input": "Last plot filled",
+      "ctx": "free plot left?",
+      "branches": [
+       {
+        "key": "unlock",
+        "action": "Score target hit",
+        "mech": "Next bed unlocks",
+        "recv": "Greenhouse",
+        "sys": [
+         "New bed"
+        ],
+        "fx": "win",
+        "needs": {
+         "score": 30
+        },
+        "say": "Score target reached: the next bed unlocks."
+       },
+       {
+        "key": "over",
+        "action": "Bed full: run over",
+        "blocked": true,
+        "fx": "bedfull",
+        "say": "No free plot: the run is over. Fake ad offers a shovel + 3 turns."
+       }
+      ]
+     }
+    ],
+    "tour": [
+     [
+      "plant",
+      "place",
+      "Plant the next seed"
+     ],
+     [
+      "plant",
+      "place",
+      "Queue shows 2 ahead"
+     ],
+     [
+      "plant",
+      "merge",
+      "3 alike grow",
+      400
+     ],
+     [
+      "snail",
+      "move",
+      "The snail crawls"
+     ],
+     [
+      "snail",
+      "trap",
+      "Boxed in: snail → stone",
+      400
+     ],
+     [
+      "tool",
+      "can",
+      "Watering can grows a plant"
+     ],
+     [
+      "tool",
+      "can",
+      "Out of tools → blocked"
+     ],
+     [
+      "end",
+      "unlock",
+      "Score target → next bed",
+      500
+     ],
+     [
+      "plant",
+      "taken",
+      "Plot taken"
+     ]
+    ]
+   }
+  }
+ ]
+}

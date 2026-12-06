@@ -13,7 +13,7 @@
 <body>
 <header class="site-head wrap">
   <div class="eyebrow">GameDevelopHer · mobile research</div>
-  <nav class="toplinks" aria-label="Site"><a href="./">← All games</a><a href="report.html">📊 Full report</a><a href="gdd.html">📄 GDD template</a></nav>
+  <nav class="toplinks" aria-label="Site"><a href="./">← All games</a><a href="report.html">📊 Full report</a><a href="gdd.html">📄 GDD template</a><a href="studio.html">🛠 Concept Studio</a><a href="steal.html">🧲 What to steal</a></nav>
 </header>
 <main class="wrap">
   <article class="article">
@@ -33,6 +33,8 @@
   const ok = u => { try { return /^https?:$/.test(new URL(u).protocol); } catch (e) { return false; } };
   try {
     const data = await (await fetch('data/games.json', { cache: 'no-cache' })).json();
+    let props = { proposals: [] }; try { props = await (await fetch('data/proposals.json', { cache: 'no-cache' })).json(); } catch (e) { console.error(e); }
+    data.groups.forEach(grp => { if (grp.source === 'proposals.json') grp.games = (props.proposals || []).map(p => ({ key: p.key, tab: `${p.name} (proposal ${p.id})`, vids: p.vids || [], sources: (p.references || []).filter(r => r.url).map(r => ({ t: r.name, u: r.url })) })); });
     list.innerHTML = '';
     let total = 0;
     data.groups.forEach(grp => {

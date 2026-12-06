@@ -193,6 +193,13 @@ function GridScene(root, opt = {}) {
     async bomb() { const c = 1 + rint(N - 2), r = 1 + rint(N - 2); const ring = fx('ring', cellStyle(c - 1, r - 1)); ring.style.width = 300 / N + '%'; ring.style.height = 300 / N + '%'; await wait(200); const cells = []; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) cells.push(grid[c + i][r + j]); await this.pop(cells); return 9; },
     async colorclear() { const col = pick(COLORS), cells = grid.flat().filter(g => g.c === col); cells.forEach(g => g.el.classList.add('sel')); await wait(380); await this.pop(cells); return cells.length; },
     async smash(icon = '🔨') { const c = rint(N), r = rint(N); fx('smash', cellStyle(c, r), 520).textContent = icon; await wait(240); await this.pop([grid[c][r]]); return 1; },
+    // egg lifecycle stand-ins (Egg Watch): an icon lands on cells, e.g. 🥚 crack, 🐣 hatch, 🐦 fledge, 🦉 owl
+    async iconHits(icon, n = 1) { for (let i = 0; i < n; i++) { const c = rint(N), r = rint(N); fx('smash', cellStyle(c, r), 520).textContent = icon; await wait(140); } await wait(260); },
+    async fledge() {
+      const r = rint(N), bird = fx('smash fly', { ...cellStyle(0, r) }, 900); bird.textContent = '🐦';
+      await wait(120); bird.style.left = (100 - 100 / N) + '%'; await wait(420);
+      const c = rint(N), rr = rint(N); fx('smash', cellStyle(c, rr), 520).textContent = '🥚'; await this.pop([grid[c][rr]]);
+    },
     async shuffle() { const all = grid.flat(); all.forEach(g => g.el.classList.add('flip')); await wait(200); all.forEach(g => setC(g, pick(COLORS))); await wait(60); all.forEach(g => g.el.classList.remove('flip')); await wait(250); },
     groups() {
       const seen = new Set(), out = [];
@@ -360,6 +367,85 @@ function TrayScene(root, opt = {}) {
   return T;
 }
 
+/* ---------- place & merge-3 garden (Bloom Bed, Triple Town style): grid + 2-seed queue + snails ---------- */
+function PlaceScene(root, opt = {}) {
+  const N = Math.max(4, Math.min(7, +opt.size || 5)), P = 100 / N, TIERS = opt.tiers || ['🌱', '🌿', '🌷', '🌳', '🏡'], SNAIL = '🐌', STONE = '🪨';
+  const col = h('div', 'placecol'); root.append(col);
+  const qbar = h('div', 'seedq'); qbar.append(h('span', 'tiny', 'next'), h('b'), h('i')); col.append(qbar);
+  const board = h('div', 'board placeboard'); board.style.aspectRatio = '1'; col.append(board);
+  for (let c = 0; c < N; c++) for (let r = 0; r < N; r++) { const b = h('div', 'cellbg'); Object.assign(b.style, { left: `calc(${c * P}% + 2px)`, top: `calc(${r * P}% + 2px)`, width: `calc(${P}% - 4px)`, height: `calc(${P}% - 4px)` }); board.append(b); }
+  const grid = [...Array(N)].map(() => Array(N).fill(null));
+  let queue = [0, 0];
+  const at = (c, r) => (c >= 0 && c < N && r >= 0 && r < N) ? grid[c][r] : undefined;
+  const nbs = (c, r) => [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dc, dr]) => [c + dc, r + dr]).filter(([x, y]) => at(x, y) !== undefined);
+  const empties = () => { const out = []; for (let c = 0; c < N; c++) for (let r = 0; r < N; r++) if (!grid[c][r]) out.push([c, r]); return out; };
+  const label = t => t.kind === 'snail' ? SNAIL : t.kind === 'stone' ? STONE : TIERS[Math.min(t.tier, TIERS.length - 1)];
+  function put(kind, tier, c, r) {
+    const el = h('div', 'pitem' + (kind === 'snail' ? ' snail' : '')); el.append(h('span', null)); el.style.width = el.style.height = P + '%';
+    el.style.left = c * P + '%'; el.style.top = r * P + '%';
+    const t = { kind, tier, c, r, el }; el.firstChild.textContent = label(t); board.append(el); grid[c][r] = t;
+    el.classList.add('grow'); setTimeout(() => el.classList.remove('grow'), 350); return t;
+  }
+  const drop = t => { grid[t.c][t.r] = null; t.el.classList.add('gone'); setTimeout(() => t.el.remove(), 300); };
+  const showQ = () => { qbar.children[1].textContent = TIERS[queue[0]]; qbar.children[2].textContent = TIERS[queue[1]]; };
+  const nextSeed = () => { const s = queue.shift(); queue.push(Math.random() < .8 ? 0 : 1); showQ(); return s; };
+  const snails = () => grid.flat().filter(t => t && t.kind === 'snail');
+  // starting bed
+  [[0, 0, 0], [1, 0, 0], [3, 1, 1], [4, 4, 0], [2, 3, 1], [0, 4, 2]].forEach(([c, r, tier]) => { if (c < N && r < N) put('plant', tier, c, r); });
+  put('snail', 0, Math.min(2, N - 1), Math.min(1, N - 1));
+  showQ();
+  const free = () => { const e = empties(); return e.length ? pick(e) : null; };
+  const S = {
+    board,
+    async place() {
+      const cell = free(); if (!cell) return S.bedfull();
+      const tier = nextSeed(); put('plant', tier, ...cell); await wait(380);
+    },
+    // a seed lands next to two alike, all three collapse into the next tier on the planted cell
+    async merge3() {
+      let cell = free(); if (!cell) { const t = grid.flat().find(x => x && x.kind === 'plant'); if (t) { drop(t); await wait(200); cell = [t.c, t.r]; } else return; }
+      const [c, r] = cell, tier = queue[0];
+      const spots = nbs(c, r);
+      // make sure two neighbours hold the same tier (recolour or plant them, this is a stand-in)
+      const mates = [];
+      for (const [x, y] of spots) { if (mates.length === 2) break; const t = grid[x][y]; if (!t) mates.push(put('plant', tier, x, y)); else if (t.kind === 'plant') { t.tier = tier; t.el.firstChild.textContent = label(t); mates.push(t); } }
+      await wait(260);
+      nextSeed(); const placed = put('plant', tier, c, r); await wait(320);
+      mates.forEach(m => { m.el.style.left = c * P + '%'; m.el.style.top = r * P + '%'; m.el.classList.add('pull'); });
+      await wait(300); mates.forEach(m => { grid[m.c][m.r] = null; m.el.remove(); });
+      placed.tier = Math.min(tier + 1, TIERS.length - 1); placed.el.firstChild.textContent = label(placed); placed.el.classList.add('grow');
+      const [bx, by] = centerIn(root, placed.el); burst(root, bx, by, ['#69db7c', '#ffd43b', '#f783ac']); await wait(380); placed.el.classList.remove('grow');
+    },
+    async snail() {
+      let s = snails()[0]; if (!s) { const cell = free(); if (!cell) return; s = put('snail', 0, ...cell); await wait(300); }
+      const opts = nbs(s.c, s.r).filter(([x, y]) => !grid[x][y]); if (!opts.length) return S.trap();
+      const [x, y] = pick(opts); grid[s.c][s.r] = null; s.c = x; s.r = y; grid[x][y] = s;
+      s.el.style.left = x * P + '%'; s.el.style.top = y * P + '%'; s.el.classList.add('crawl'); await wait(420); s.el.classList.remove('crawl');
+    },
+    // box the snail in: fill its free neighbours, it hardens into a stone
+    async trap() {
+      let s = snails()[0]; if (!s) { const cell = free(); if (!cell) return; s = put('snail', 0, ...cell); await wait(300); }
+      for (const [x, y] of nbs(s.c, s.r)) if (!grid[x][y]) { put('plant', 0, x, y); await wait(140); }
+      shake(s.el); await wait(250); s.kind = 'stone'; s.el.classList.remove('snail'); s.el.firstChild.textContent = STONE; s.el.classList.add('grow');
+      const [bx, by] = centerIn(root, s.el); burst(root, bx, by, ['#adb5bd', '#868e96', '#fff']); await wait(380); s.el.classList.remove('grow');
+    },
+    // watering can: wildcard grows one plant a tier
+    async tool() {
+      const t = pick(grid.flat().filter(x => x && x.kind === 'plant')) || null; if (!t) return S.place();
+      const can = h('div', 'toolfx', '🚿'); Object.assign(can.style, { left: t.c * P + '%', top: t.r * P + '%', width: P + '%', height: P + '%' }); board.append(can);
+      await wait(380); can.remove(); t.tier = Math.min(t.tier + 1, TIERS.length - 1); t.el.firstChild.textContent = label(t); t.el.classList.add('grow'); await wait(320); t.el.classList.remove('grow');
+    },
+    async bedfull() {
+      for (const [c, r] of empties()) { put('plant', rint(2), c, r); await wait(60); }
+      shake(board); await banner(root, 'Bed full<small>no free plot: run over</small>', 1300);
+      // fresh bed for the next round
+      grid.flat().filter(Boolean).forEach(t => drop(t)); await wait(320);
+      [[0, 0, 0], [3, 1, 1], [2, 3, 1]].forEach(([c, r, tier]) => put('plant', tier, c, r)); put('snail', 0, Math.min(2, N - 1), Math.min(1, N - 1));
+    },
+  };
+  return S;
+}
+
 /* =====================================================================
    DATA-DRIVEN DEMOS: counters, needs/delta, fx primitives
    ===================================================================== */
@@ -369,9 +455,10 @@ const MERGE_SKIN = { src: { e: '📦', color: '#7a5cf0' }, chains: {
   fx: { color: '#d14fc0', items: [{ e: '🌟', n: 'Special' }] } } };
 
 const FX = {
-  grid: ['match3', 'match4', 'match5', 'matchL', 'star', 'swapback', 'rowclear', 'rocket', 'colclear', 'bomb', 'colorclear', 'smash', 'shuffle', 'blast', 'blast5', 'blast7', 'blast9', 'blast3', 'blastbig', 'tapsingle', 'chain', 'chain5', 'chain8', 'rise'],
+  grid: ['match3', 'match4', 'match5', 'matchL', 'star', 'swapback', 'rowclear', 'rocket', 'colclear', 'bomb', 'colorclear', 'smash', 'shuffle', 'blast', 'blast5', 'blast7', 'blast9', 'blast3', 'blastbig', 'tapsingle', 'chain', 'chain5', 'chain8', 'rise', 'crack', 'hatch', 'fledge', 'owl'],
   merge: ['spawn', 'spawn2', 'merge', 'bigmerge', 'fuse', 'move', 'snap', 'deliver', 'build', 'zap3', 'toggle'],
   tray: ['pick', 'triple', 'trayfull', 'magnet', 'undo', 'shuffle'],
+  place: ['place', 'merge3', 'snail', 'trap', 'tool', 'bedfull'],
   generic: ['nope', 'win', 'gameover', 'none'],
 };
 
@@ -383,7 +470,7 @@ const resolveTour = (tour, inputs) => (tour || []).map(([rowId, key, cap, hold])
 }).filter(Boolean);
 
 function fromData(sp) {
-  let S, G, B, T, hud, root;
+  let S, G, B, T, PL, hud, root;
   const rows = (sp.rows || []).map(r => ({ ...r, branches: (r.branches || []).map(b => ({ ...b })) })).filter(r => r.branches.length);
   // needs: number = at least N; strings ">=N", ">N", "<=N", "<N", "=N" or "N" (exactly N)
   const test = (x, v) => { if (typeof v === 'number') return x >= v; const m = String(v).trim().match(/^(>=|<=|>|<|=)?\s*(-?\d+(?:\.\d+)?)$/); if (!m) return true; const n = +m[2]; switch (m[1]) { case '>=': return x >= n; case '>': return x > n; case '<=': return x <= n; case '<': return x < n; default: return x === n; } };
@@ -417,6 +504,10 @@ function fromData(sp) {
       case 'blast3': return G.blast(3, 4);
       case 'blastbig': return G.blast(5, 9);
       case 'rise': return G.rise();
+      case 'crack': return G.iconHits('🥚', 1);
+      case 'hatch': { await G.iconHits('🐣', 1); const [x, y] = [G.board.offsetWidth / 2, G.board.offsetHeight / 2]; burst(G.board, x, y, ['#ffd43b', '#fff3bf', '#f08c00']); return; }
+      case 'fledge': return G.fledge();
+      case 'owl': return G.iconHits('🦉', 4);
     }
     if (B) switch (name) {
       case 'spawn': return B.spawn(1);
@@ -439,8 +530,16 @@ function fromData(sp) {
       case 'undo': return T.undo();
       case 'shuffle': return T.shuffle();
     }
+    if (PL) switch (name) {
+      case 'place': return PL.place();
+      case 'merge3': return PL.merge3();
+      case 'snail': return PL.snail();
+      case 'trap': return PL.trap();
+      case 'tool': return PL.tool();
+      case 'bedfull': return PL.bedfull();
+    }
     switch (name) {
-      case 'nope': shake((G || B || T)?.board); return wait(400);
+      case 'nope': shake((G || B || T || PL)?.board); return wait(400);
       case 'win': return banner(root, 'Level clear ★★★', 1300);
       case 'gameover': return banner(root, 'Game over<small>it touched the top</small>', 1300);
       default: return; // 'none' and any unknown fx: the X-ray still runs, the board just does nothing
@@ -459,9 +558,10 @@ function fromData(sp) {
   return {
     key: sp.key, rows, inputs, tour: resolveTour(sp.tour, inputs), intro: sp.intro, title: sp.title,
     mount(r) {
-      root = r; G = B = T = null; S = {}; (sp.counters || []).forEach(c => S[c.k] = c.v);
+      root = r; G = B = T = PL = null; S = {}; (sp.counters || []).forEach(c => S[c.k] = c.v);
       if (sp.scene === 'merge') { B = MergeBoard(r, { cols: 6, rows: 5, drop: ['a', 'b'], skin: () => MERGE_SKIN }); [['a', 1, 1, 1], ['a', 1, 3, 2], ['b', 1, 2, 3], ['b', 1, 4, 0], ['a', 2, 5, 3], ['b', 2, 1, 4], ['b', 2, 4, 4], ['a', 3, 2, 0]].forEach(([c, l, x, y]) => B.add(c, l, x, y)); }
       else if (sp.scene === 'tray') T = TrayScene(r, { items: sp.items, slots: sp.traySlots });
+      else if (sp.scene === 'place') PL = PlaceScene(r, { size: sp.placeSize || sp.board?.cols, tiers: sp.tiers });
       else G = GridScene(r, { mode: sp.scene, skin: sp.skin });
       const H = h('div', 'hud'); hud = { p: {} };
       const row = h('div', 'hud-row'); (sp.counters || []).filter(c => !sp.meter || c.k !== sp.meter.k).forEach(c => { hud.p[c.k] = pill(c.label, c.v); row.append(hud.p[c.k]); });
@@ -1281,5 +1381,5 @@ function mount(host, game, opts = {}) {
   };
 }
 
-window.XR = { mount, setSpeed(v) { SPEED = +v || 1; }, getSpeed: () => SPEED, FX, SCENES: ['swap', 'blast', 'chain', 'merge', 'tray'], CUSTOM: Object.keys(CUSTOM) };
+window.XR = { mount, setSpeed(v) { SPEED = +v || 1; }, getSpeed: () => SPEED, FX, SCENES: ['swap', 'blast', 'chain', 'merge', 'tray', 'place'], CUSTOM: Object.keys(CUSTOM) };
 })();

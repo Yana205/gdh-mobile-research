@@ -2,6 +2,14 @@
  "version": 1,
  "groups": [
   {
+   "id": "proposals",
+   "label": "Our proposals",
+   "blurb": "Our game proposals for the 2-week brief (Unity Android APK). Egg Watch (D) is the current focus. Cards are built from data/proposals.json; open the Studio to edit the mechanics and export a GDD.",
+   "source": "proposals.json",
+   "concept": true,
+   "games": []
+  },
+  {
    "id": "swap",
    "label": "Swap match-3",
    "blurb": "Swap two neighbours to line up 3+. Bigger shapes leave power-ups; goals must be met before moves run out.",
@@ -331,16 +339,16 @@
       ],
       "stats": [
        {
-        "label": "2025 revenue · AppMagic, Jan-Dec 21 2025",
-        "value": "~$1.9B"
+        "label": "2025 revenue",
+        "value": "~$1.9B (AppMagic, Jan-Dec 21 2025)"
        },
        {
-        "label": "Lifetime revenue · Nov 2025",
-        "value": "~$5.8B"
+        "label": "Lifetime revenue",
+        "value": "~$5.8B (Nov 2025)"
        },
        {
-        "label": "US App Store rating · 3.9M ratings, Dec 2026",
-        "value": "4.69★"
+        "label": "US App Store rating",
+        "value": "4.69 from ~3.9M ratings (Dec 2026)"
        }
       ],
       "shots": [
@@ -780,12 +788,12 @@
       ],
       "stats": [
        {
-        "label": "Lifetime revenue · King, 2023",
-        "value": "$20B+"
+        "label": "Lifetime revenue",
+        "value": "$20B+ (King, 2023)"
        },
        {
-        "label": "2025 revenue · Business of Apps est.",
-        "value": "~$876.5M"
+        "label": "2025 revenue",
+        "value": "~$876.5M (Business of Apps est.)"
        },
        {
         "label": "Levels",
@@ -1111,12 +1119,12 @@
       ],
       "stats": [
        {
-        "label": "Lifetime IAP revenue · Jul 2023",
-        "value": "$200M+"
+        "label": "Lifetime IAP revenue",
+        "value": "$200M+ (Jul 2023)"
        },
        {
-        "label": "Installs · Jul 2023",
-        "value": "50M+"
+        "label": "Installs",
+        "value": "50M+ (Jul 2023)"
        },
        {
         "label": "Monthly IAP",
@@ -1707,24 +1715,24 @@
       ],
       "stats": [
        {
-        "label": "Lifetime revenue · Jul 2026, AppMagic",
-        "value": "$766M"
+        "label": "Lifetime revenue",
+        "value": "$766M (Jul 2026, AppMagic)"
        },
        {
         "label": "Year-one revenue",
         "value": "$301.1M"
        },
        {
-        "label": "Best month · Jan 2026",
-        "value": "$58.9M"
+        "label": "Best month",
+        "value": "$58.9M (Jan 2026)"
        },
        {
-        "label": "App Store rating · 1.18M ratings, US",
-        "value": "4.7★"
+        "label": "App Store rating",
+        "value": "4.7 from 1.18M ratings (US)"
        },
        {
-        "label": "Spend split (37% Android)",
-        "value": "63% iOS"
+        "label": "Spend split",
+        "value": "iOS 63% / Android 37%"
        }
       ],
       "shots": [
@@ -2403,28 +2411,28 @@
       ],
       "stats": [
        {
-        "label": "Lifetime revenue · Sensor Tower, Q3 2019",
-        "value": "$2B+"
+        "label": "Lifetime revenue",
+        "value": "$2B+ (Sensor Tower, Q3 2019)"
        },
        {
-        "label": "Installs · Q3 2019",
-        "value": "410M"
+        "label": "Installs",
+        "value": "410M (Q3 2019)"
        },
        {
         "label": "US share of revenue",
         "value": "55% ($1.1B)"
        },
        {
-        "label": "iOS US rating · 776,282 ratings, Oct 2026",
-        "value": "4.72★"
+        "label": "iOS US rating",
+        "value": "4.72 / 776,282 ratings (Oct 2026)"
        },
        {
-        "label": "Latest iOS update (v1.328.3)",
-        "value": "Sep 2026"
+        "label": "Latest iOS version",
+        "value": "1.328.3 (2026-09-29)"
        },
        {
-        "label": "Level types: Soda, Frosting, Bubble, Honey, Chocolate, Gum, Jam",
-        "value": "7"
+        "label": "Level types",
+        "value": "7 core: Soda, Frosting, Bubble, Honey, Chocolate, Bubble Gum, Jam"
        }
       ],
       "shots": [
@@ -3044,28 +3052,28 @@
       ],
       "stats": [
        {
-        "label": "Lifetime net IAP · AppMagic, 2026",
-        "value": "$4.47B"
+        "label": "Lifetime net IAP",
+        "value": "$4.47B (AppMagic, 2026)"
        },
        {
-        "label": "Lifetime downloads · AppMagic, 2026",
-        "value": "728.8M"
+        "label": "Lifetime downloads",
+        "value": "728.8M (AppMagic, 2026)"
        },
        {
-        "label": "2025 IAP revenue · AppMagic #17 / Udonis",
-        "value": "$396–436M"
+        "label": "2025 IAP revenue",
+        "value": "$396M (#17, AppMagic) / $436M (Udonis)"
        },
        {
-        "label": "Peak year 2020 · 205.6M downloads",
-        "value": "$668M"
+        "label": "Peak year",
+        "value": "2020: $668M net, 205.6M downloads"
        },
        {
         "label": "DAU / MAU (May 2026)",
         "value": "7.3M / 17.8M"
        },
        {
-        "label": "US App Store rating · 1.69M ratings",
-        "value": "4.69★"
+        "label": "US App Store rating",
+        "value": "4.69★ (1.69M ratings)"
        },
        {
         "label": "Levels",
@@ -3732,28 +3740,28 @@
       ],
       "stats": [
        {
-        "label": "Lifetime player spending · AppMagic, Aug 2025",
-        "value": "$6B"
+        "label": "Lifetime player spending",
+        "value": "$6B (AppMagic, Aug 2025)"
        },
        {
-        "label": "Lifetime net revenue · AppMagic, Aug 2025",
-        "value": "$3.6B"
+        "label": "Lifetime net revenue",
+        "value": "$3.6B (AppMagic, Aug 2025)"
        },
        {
-        "label": "Installs · Playrix, Oct 2026",
-        "value": "773.5M"
+        "label": "Installs",
+        "value": "773.5M (Playrix, Oct 2026)"
        },
        {
-        "label": "RPD · AppMagic, 2025",
-        "value": "$5.69"
+        "label": "RPD",
+        "value": "$5.69 (AppMagic, 2025)"
        },
        {
         "label": "H1 2026 trend",
         "value": "+8% YoY"
        },
        {
-        "label": "US App Store rating · 2.18M ratings",
-        "value": "4.65★"
+        "label": "US App Store rating",
+        "value": "4.65★ (2.18M ratings)"
        },
        {
         "label": "Levels",
@@ -4253,16 +4261,16 @@
       ],
       "stats": [
        {
-        "label": "Lifetime revenue · Jul 2024",
-        "value": "~$2.6B"
+        "label": "Lifetime revenue",
+        "value": "~$2.6B (Jul 2024)"
        },
        {
         "label": "H1 2024 revenue",
         "value": "$212.7M"
        },
        {
-        "label": "US App Store rating · 2.8M ratings, Dec 2026",
-        "value": "4.72★"
+        "label": "US App Store rating",
+        "value": "4.72 from ~2.8M ratings (Dec 2026)"
        }
       ],
       "shots": [
@@ -4661,16 +4669,16 @@
       ],
       "stats": [
        {
-        "label": "Downloads · Aug 2019",
-        "value": "~100M"
+        "label": "Downloads",
+        "value": "~100M (Aug 2019)"
        },
        {
-        "label": "Revenue run rate · 2019",
-        "value": "$100M+/yr"
+        "label": "Revenue run rate",
+        "value": "$100M+/yr (2019)"
        },
        {
-        "label": "Playtika acquisition · 2019, reported",
-        "value": "~$275M"
+        "label": "Acquisition",
+        "value": "~$275M by Playtika (2019, reported)"
        }
       ],
       "shots": [
@@ -5055,16 +5063,16 @@
       ],
       "stats": [
        {
-        "label": "Paid app, no IAP listed",
-        "value": "$0.99"
+        "label": "Price",
+        "value": "$0.99 paid, no IAP listed"
        },
        {
-        "label": "App Store · 12 US ratings",
-        "value": "3.7★"
+        "label": "App Store ratings",
+        "value": "12 ratings, 3.7 avg (US)"
        },
        {
-        "label": "Last update (v1.0)",
-        "value": "Mar 2019"
+        "label": "Last update",
+        "value": "v1.0, Mar 2019"
        }
       ],
       "shots": [
@@ -5428,16 +5436,16 @@
       ],
       "stats": [
        {
-        "label": "Lifetime revenue · Metacore, Sep 2025",
-        "value": ">$700M"
+        "label": "Lifetime revenue",
+        "value": ">$700M (Metacore, Sep 2025)"
        },
        {
-        "label": "Downloads · Sep 2025",
-        "value": ">60M"
+        "label": "Downloads",
+        "value": ">60M (Sep 2025)"
        },
        {
-        "label": "US rating · 203K ratings · Oct 2026",
-        "value": "4.56★"
+        "label": "App Store rating",
+        "value": "4.56 from ~203K US ratings (Oct 2026)"
        }
       ],
       "shots": [
@@ -5849,16 +5857,16 @@
       ],
       "stats": [
        {
-        "label": "Audience · avg age 32 (Naavik, 2025)",
-        "value": "79% female"
+        "label": "Audience",
+        "value": "79% female, avg age 32 (Naavik, 2025)"
        },
        {
-        "label": "ARPDAU · Naavik, 2025",
-        "value": "$0.26"
+        "label": "ARPDAU",
+        "value": "$0.26 (Naavik, 2025)"
        },
        {
-        "label": "US rating · 213K ratings · Nov 2026",
-        "value": "4.62★"
+        "label": "App Store rating",
+        "value": "4.62 from ~213K US ratings (Nov 2026)"
        }
       ],
       "shots": [
@@ -6265,16 +6273,16 @@
       ],
       "stats": [
        {
-        "label": "US rating · 54K ratings · Oct 2026",
-        "value": "4.70★"
+        "label": "App Store rating",
+        "value": "4.70 from ~54K US ratings (Oct 2026)"
        },
        {
-        "label": "Supercell majority stake + investment (2022)",
-        "value": "$60M"
+        "label": "Supercell investment",
+        "value": "Majority stake + $60M (2022)"
        },
        {
-        "label": "Of live ops (Sep 2026)",
-        "value": "6th year"
+        "label": "Live years",
+        "value": "6th year of live ops (Sep 2026)"
        }
       ],
       "shots": [
@@ -6830,28 +6838,28 @@
       ],
       "stats": [
        {
-        "label": "Lifetime revenue · Udonis / AppMagic, 2026",
-        "value": "$308M–432M+"
+        "label": "Lifetime revenue",
+        "value": "~$308M (Udonis/AppMagic, Jun 2026) – $432M+ (AppMagic via Mobidictum, Apr 2026)"
        },
        {
-        "label": "Monthly revenue · 2025–26",
-        "value": "$15–17M"
+        "label": "Monthly revenue",
+        "value": "$15–17M (2025–26)"
        },
        {
-        "label": "Downloads · Jun 2026",
-        "value": "43M+"
+        "label": "Downloads",
+        "value": "43M+ (Jun 2026)"
        },
        {
-        "label": "MAU (~500K DAU)",
-        "value": "~2.3M"
+        "label": "MAU / DAU",
+        "value": "~2.3M / ~500K"
        },
        {
-        "label": "US iOS rating · 798,598 ratings, Dec 2026",
-        "value": "4.8★"
+        "label": "US iOS rating",
+        "value": "4.8★ · 798,598 ratings (Dec 2026)"
        },
        {
-        "label": "Ads · IAP-only",
-        "value": "None"
+        "label": "Ads",
+        "value": "None (IAP-only)"
        }
       ],
       "shots": [
@@ -7011,80 +7019,6 @@
      "new": true
     }
    ]
-  },
-  {
-   "id": "ours",
-   "label": "Our merge game",
-   "blurb": "Elementals, the GameDevelopHer 2-week merge game: Travel Town's loop with Match Masters' move budget and charge-up booster. An original game, not a market title.",
-   "games": [
-    {
-     "key": "ours",
-     "tab": "Elementals",
-     "studio": "our game · solo merge",
-     "scene": "merge",
-     "custom": "elementals",
-     "title": "Our 2-week game, X-rayed",
-     "intro": "Solo merge puzzle with a move budget, a charge-up booster and orders as level goals. Flip the skin: same rules, Botanics.",
-     "takes": [
-      "Limited moves",
-      "Charge-up booster",
-      "Bonus move",
-      "Tap source",
-      "Merge-2 chains",
-      "Orders as goals"
-     ],
-     "vidsLabel": "Our artifacts",
-     "vids": [
-      {
-       "t": "Playable prototype",
-       "s": "ours",
-       "u": "https://claude.ai/artifact/Ufukm3rJqvAWYBNiYMpQJs",
-       "doc": true
-      },
-      {
-       "t": "Elementals GDD",
-       "s": "ours",
-       "u": "https://claude.ai/artifact/P4gkzacwAhrdemCHKgmLh7",
-       "doc": true
-      },
-      {
-       "t": "Flows whiteboard",
-       "s": "ours",
-       "u": "https://claude.ai/artifact/K9GXtgKij7f3AC7Z2K6she",
-       "doc": true
-      }
-     ],
-     "glance": {
-      "stores": {
-       "ios": null,
-       "android": null
-      },
-      "studio": null,
-      "launched": null,
-      "why": [],
-      "stats": [],
-      "shots": [],
-      "gif": null,
-      "video": null
-     },
-     "details": {
-      "rules": [],
-      "screens": [],
-      "monetization": {
-       "currencies": [],
-       "iap": [],
-       "ads": null,
-       "sinks": [],
-       "liveops": [],
-       "social": []
-      },
-      "flow": []
-     },
-     "sources": [],
-     "concept": true
-    }
-   ],
-   "concept": true
   },
   {
    "id": "concepts",

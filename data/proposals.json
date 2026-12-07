@@ -44,7 +44,7 @@
     },
     {
      "scale": "Level",
-     "challenge": "Fledge the goal number of birds before moves run out",
+     "challenge": "Hatch the goal number of eggs before moves run out",
      "action": "Plan specials and the Owl",
      "reward": "Stars by moves left; leftover moves fly off as bonus birds"
     },

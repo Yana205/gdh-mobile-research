@@ -1,216 +1,253 @@
-# Egg Watch: GDD and 3-level progression
+# Egg Watch: GDD + TDD
 
-*Focus proposal · updated Dec 7, 2026 (v3 rules) · [▶ Play the prototype](play/egg-watch/) · editable version: [Concept Studio](studio.html)*
+*Updated Dec 7, 2026 · [▶ Play the prototype](play/egg-watch/) · [What to steal](steal.html)*
 
-## Overview
+## At a glance
 
-Egg Watch is a swipe match-3 in the Candy Crush mould. The tiles are birds; the eggs are fixed stones on the board. Match birds next to an egg to crack it, match next to it again to hatch it, and the new bird flies away. Three levels, three mechanics, playable in 2 to 4 minutes a level.
+A swipe match-3 like Candy Crush. **Birds are the tiles. Eggs are fixed stones.** A match next to an egg cracks it; a second match next to it hatches it and the bird flies away. Hatch the goal number of eggs before moves run out.
 
-**Pitch:** Swipe birds into lines of 3 around speckled eggs. Two matches crack and hatch each egg, and every hatchling flies off to join the flock.
-
-**Fantasy:** a gentle nest-sitter. You are not fighting anything; you are helping a clutch of eggs become a flock.
-
-**Why it is easy to build:** the egg is a standard multi-hit blocker (the Royal Match box or Candy Crush jelly pattern): it never moves, it only counts hits. There are no chicks, no flying targets and no meter, so the whole game is one match-3 loop plus a hit counter.
-
-| Brief requirement | How Egg Watch meets it |
-| --- | --- |
-| 3 levels | Hatchery (tutorial), Meadow (normal), Storm Ridge (hard) |
-| 3 mechanics | Swipe match · Eggs that crack and hatch · Feather special (4 in a line) |
-| Win and lose states | Win: hatch the goal number of eggs. Lose: out of moves |
-| Menu | Splash, Nest Map, Pause |
-| Pop-ups | Level goal, Win, Out of moves, Starter pack, Pause |
-| Sound | 9 events, listed under Screens, pop-ups and sound |
-| Square board, reflows | 6×6 and 7×7 boards; the HUD moves to a side column in landscape |
-
-**Design pillars**
-
-1. **Read at a glance.** Birds are birds, eggs are eggs. Eggs are the only piece that never moves.
-2. **Every hatch is a party.** Crack and hatch each get their own sound and animation; the hatch, with the bird flying off, is the biggest one.
-3. **Few elements, clear rules.** 4 to 5 bird types, 1 to 2 egg types, 1 special.
-4. **Fail close, retry fast.** A lost level should usually end one egg short, and retry has no loading screen.
-
-## Core rules
-
-The player swipes to swap two neighbouring birds; a swap that makes a line of 3 or more is kept and costs one move, any other swap slides back for free. Eggs can't be swiped: trying it shakes the egg and, in level 1, shows the tip "Eggs don't move: match birds next to them".
-
-**Board:** square, gravity down, refill from the top. Eggs stay in their cell; birds above an egg fall past it into the free cells below. When an egg hatches its cell becomes free and birds fall into it.
-
-**Mechanic 1: Swipe match.** 3 or more birds of one type in a row or column clear. Cascades from refills are free.
-
-**Mechanic 2: Eggs (the goal)**
-
-| Stage | What the player sees | Trigger |
-| --- | --- | --- |
-| Whole egg | Speckled egg, counter 0/2 | Level start |
-| Stage 1: cracked | One crack line, wobble, counter 1/2 | A match in a cell next to it (up, down, left or right) |
-| Stage 2: hatched | Shell bursts, a chick flies off the top of the board, the cell frees | A second match next to it |
-
-An egg takes at most 1 hit per cascade step, so one big match can't hatch it alone. The HUD shows two requirements: moves left and eggs left to hatch.
-
-**Mechanic 3: Feather (from level 2).** A line of 4 leaves a Feather bird on the swapped cell. When that bird is matched, the Feather clears its whole row (or column) and hits every egg on that line once. This is the answer to eggs that are hard to reach.
-
-**New egg in level 3: Big golden egg.** Needs 3 matches next to it (0/3 → 1/3 → 2/3 → hatch) and releases a bigger bird. Same rule as the normal egg, one more hit, so it adds difficulty without new code.
-
-**Win:** the goal number of eggs hatched. **Lose:** moves reach 0 with the goal unmet; the Out of moves pop-up offers +5 moves.
-
-## How many bird types?
-
-The bird count is the main difficulty dial. A simulation of 400 random boards per case (tools/egg-watch-bird-count-sim.py) measured how many swaps are available and how often the board plays itself through free cascades:
-
-| Board | Bird types | Valid swaps on a fresh board | Swipes that trigger a free cascade | Boards with no move |
-| --- | --- | --- | --- | --- |
-| 6×6 | 3 | 19.9 | 72% | 0% |
-| 6×6 | **4** | **13.3** | **56%** | **0%** |
-| 6×6 | 5 | 9.1 | 38% | 0% |
-| 7×7 | 4 | 19.4 | 61% | 0% |
-| 7×7 | **5** | **13.6** | **40%** | **0%** |
-| 7×7 | 6 | 10.4 | 32% | 0% |
-
-**Minimum is 4 bird types.** With 3 types about three swipes in four cascade on their own, so the board plays itself and the player's choice doesn't matter. 4 types on 6×6 keeps plenty of moves for a tutorial; 5 types on 7×7 gives the same number of moves on a bigger board with fewer free cascades. 6 types starts producing dead boards on small grids, so the game never goes above 5.
-
-## Three-level progression
-
-Each level adds one thing: level 2 a bigger board, one more bird and the Feather; level 3 the big golden egg.
-
-| | 1 Hatchery | 2 Meadow | 3 Storm Ridge |
+| | L1 Hatchery | L2 Meadow | L3 Storm Ridge |
 | --- | --- | --- | --- |
-| Difficulty | Tutorial, easy | Normal | Hard |
 | Board | 6×6 | 7×7 | 7×7 |
 | Bird types | 4 | 5 | 5 |
 | Eggs | 3 normal | 5 normal | 4 normal + 2 big golden |
-| Goal | Hatch 3 | Hatch 5 | Hatch 6 |
-| Moves | 10 | 18 | 22 |
-| New element | Egg (crack, hatch) | Feather, +1 bird, bigger board | Big golden egg (3 hits) |
-| Bot playtest | Won every run, 8 to 10 moves left | Won 6 of 8 | Won 5 of 8 |
-| Mood | Morning | Midday | Dusk |
+| Goal · moves | Hatch 3 · 10 | Hatch 5 · 18 | Hatch 6 · 22 |
+| New this level | Swipe, crack, hatch | Bigger board, +1 bird, Feather (4 in a line clears its row or column) | Big golden egg (3 hits) |
 
-The playtest bot plays the first move it finds next to any egg and does not aim; real players aim, so expect slightly better results than the bot. Rule found while tuning: never put an egg in a corner. A corner egg has only 2 neighbours and was the egg left unhatched in almost every lost run.
+**Brief check:** 3 levels · 3 mechanics (swipe match, eggs, Feather) · win and lose · menu (Splash, Nest Map, Pause) · pop-ups (Level goal, Win, Out of moves, Starter pack, Pause) · sound · square board that reflows in landscape.
 
-**Level 1: Hatchery (tutorial).** A hand shows the first swap next to an egg. Tips, one at a time: "Swipe birds to make 3 next to the egg" → "Cracked! One more match next to it" → "It hatched! The bird flies away. Hatch them all". Almost unloseable; lock it once it tests well.
+**Every level is fixed:** the same start board and the same refill order every time, so a level plays the same on every playtest and is easy to code and tune (see TDD).
 
-**Level 2: Meadow.** Bigger board, a fifth bird type, five eggs spread across the board. The goal pop-up introduces the Feather: match 4 in a line.
+## Level 1 deconstructed
 
-**Level 3: Storm Ridge.** Two big golden eggs among four normal ones; the golden eggs are where the moves run out.
+Level 1 is the template. Levels 2 and 3 reuse the same components, behaviours and animation library; only the numbers in the table above change.
 
-**What to borrow, with references**
+### 1. Layout
 
-- Max 3 to 4 element types per level, new ideas early: [Playrix level design rules](https://gameworldobserver.com/2019/09/27/playrix-levels-elements-match-3)
-- Multi-hit blockers as the difficulty lever: [Royal Match obstacle breakdown](https://pranaysarepaka.substack.com/p/royal-match-breakdown-part-3)
-- Level 1 as a scripted, unloseable tutorial: [Toon Blast Level 1](https://www.youtube.com/watch?v=Np6E8kFnzz0) and [Gardenscapes Level 1](https://www.youtube.com/watch?v=cqS_iKKShtM)
-- Freeze the first levels once they test well: [Royal Kingdom analysis](https://www.deconstructoroffun.com/blog/2024/07/01/royal-kingdom-will-it-outgrow-its-big-brothers-influence)
+![Level 1 idle board](play/egg-watch/wireframes/01-idle-board.png)
 
-## Screens, pop-ups and sound
+| Item | Where | Value |
+| --- | --- | --- |
+| Board | Centre, square, as wide as the screen allows | 6×6 cells |
+| Eggs (fixed, never move) | Row 3 col 3 · row 4 col 5 · row 5 col 2 | 3 eggs, 2 hits each |
+| Birds | Every other cell | 4 types: yellow, blue, green, pink |
+| Rule | No egg in a corner (only 2 neighbours, too hard to reach) | |
 
-| Screen | What is on it |
+### 2. UI components
+
+| Component | Shows | Behaviour | Steal |
+| --- | --- | --- | --- |
+| Pause button | ⏸ | Opens Pause: Resume, Restart, Nest Map, Sound | |
+| Moves counter | "10 moves left" | −1 per kept swap; pulses on change; turns red at 3 | [ccs-01](steal.html#item=ccs-01) |
+| Goal counter | "3 eggs to hatch" | −1 per hatch; pulses on change | |
+| Level tag | "L1 Hatchery" | Static | |
+| Egg hit counter | "0/2" on each egg | 0/2 → 1/2 → hatch | [rm-08](steal.html#item=rm-08) |
+| Tip bar | One line under the board | L1 tutorial lines, then hidden | [tb-02](steal.html#item=tb-02) |
+| Tutorial hand | 👆 sliding between 2 birds | Shows the first swap next to an egg; repeats until the player swipes | [tb-02](steal.html#item=tb-02) |
+| Mascot (planned) | Mother bird by the HUD | Idle blink; cheers on a hatch; looks worried at 3 moves left. Cosmetic only, no rules | [rm-03](steal.html#item=rm-03) |
+
+### 3. Touch flow
+
+![What happens when a finger touches the board](play/egg-watch/gdd/touch-flow.svg)
+
+| Input | Rule | What the player sees and hears | Steal |
+| --- | --- | --- | --- |
+| Touch an egg | Eggs can't move | Egg shakes 300 ms, dull knock; L1 tip "Eggs don't move: match birds next to them" | |
+| Drag a bird ≥ 30% of a cell (or tap two neighbours) | Swap with the neighbour | Bird lifts ×1.12, swaps in 170 ms, leaf rustle | [rm-02](steal.html#item=rm-02) |
+| Swap makes no line | Swap refused, no move spent | Slides back in 180 ms, wooden knock | |
+| Swap makes 3+ in a line | Moves −1, birds clear | Birds pop in 160 ms, feather puff in their colour, pluck sound | [rm-01](steal.html#item=rm-01) |
+| Cleared bird was next to a whole egg | 1st hit | Egg wobbles, crack line, 0/2 → 1/2, shell flecks, tick | [rm-08](steal.html#item=rm-08) |
+| Cleared bird was next to a cracked egg | 2nd hit: hatch | Shell bursts 450 ms, ring of light, bird flies off the top 700 ms, cell frees, goal −1, cheep | [rm-01](steal.html#item=rm-01) |
+| Gaps on the board | Gravity | Birds fall past eggs, new birds drop in from the top 260 ms | |
+| New line after the fall | Cascade, free | Same pop; pitch rises each step; "Nice!" / "Great!" text | |
+| Input during a cascade | Ignored in the prototype; accept it in Unity | | [rm-02](steal.html#item=rm-02) |
+| No touch for 3.5 s | Hint | Two birds of a good swap pulse | |
+| No valid swap left | Shuffle | Birds reshuffle with a shake, eggs stay | [rm-11](steal.html#item=rm-11) |
+
+One egg takes at most 1 hit per cascade step, so a big match can't hatch it alone.
+
+### 4. Tutorial beats (L1 only)
+
+| Beat | Tip line | Wireframe |
+| --- | --- | --- |
+| Start | "Swipe birds to make 3 next to the egg" + hand | 01 above |
+| First crack | "Cracked! One more match next to it" | 02 below |
+| First hatch | "It hatched! The bird flies away. Hatch them all" | 03 below |
+
+| 02 First match → crack | 03 Second match → hatch |
+| --- | --- |
+| ![Crack wireframe](play/egg-watch/wireframes/02-hatch-by-swipe.png) | ![Hatch wireframe](play/egg-watch/wireframes/03-swipe-bird-fledge.png) |
+
+### 5. Animation and sound library (shared by all 3 levels)
+
+| Moment | Animation | Time | Sound | Steal |
+| --- | --- | --- | --- | --- |
+| Select | Bird scales ×1.12 | instant | soft pop | |
+| Swap | Birds trade places | 170 ms | leaf rustle | |
+| Swap back | Slide back + small shake | 180 ms | wooden knock | |
+| Pop | Bird scales up and fades, 5 puffs | 160 ms | pluck, pitch up per cascade | [rm-01](steal.html#item=rm-01) |
+| Crack | Wobble + crack line + 3 flecks | 320 ms | shell tick | |
+| Hatch | Shell bursts, ring, bird flies off with a trail | 450 + 700 ms | pop, cheep, flutter | |
+| Fall | Drop with a small bounce | 260 ms | none | |
+| Egg refuses | Shake | 300 ms | dull knock | |
+| Feather (L2+) | Light sweeps the row or column | 400 ms | whoosh | |
+| Big golden egg (L3) | Same as crack and hatch, gold flecks, big bird | same | deeper tick | |
+| Win | Stars pop in, coins count up | about 1 s | rising jingle | |
+| Lose | Pop-up drops in | 280 ms | two falling notes | |
+
+Keep everything short, keep debris "just enough", make pieces fill about 80% of a cell, and use a few saturated colours with distinct shapes ([rm-01](steal.html#item=rm-01), [tb-04](steal.html#item=tb-04)).
+
+## Levels 2 and 3
+
+Same layout, components, touch flow and animation library as level 1. What changes:
+
+| | L2 Meadow | L3 Storm Ridge |
+| --- | --- | --- |
+| Board | 7×7 | 7×7 |
+| Eggs | 5: r2c2, r2c6, r4c4, r6c2, r6c6 | 4 normal: r2c4, r3c2, r3c6, r6c2 · 2 big golden: r5c4, r6c6 |
+| New input result | A 4-in-a-line leaves a Feather bird; matching it clears its line and hits every egg on it | A big golden egg needs 3 hits (0/3 → 1/3 → 2/3 → hatch) |
+| Goal pop-up teaches | "Match 4 in a row to make a Feather" | "The big golden egg needs 3 matches" |
+| Mood | Midday | Dusk |
+
+One new idea per level, at most 3 to 4 element types per level ([gs-01](steal.html#item=gs-01)). Freeze level 1 once it tests well ([rk-03](steal.html#item=rk-03)).
+
+**Bird count:** 4 types is the minimum. With 3, about 3 swipes in 4 set off free matches on their own and the game plays itself; with 4 on 6×6 there are about 13 valid swaps on a fresh board and 56% of swipes cascade; 5 on 7×7 gives the same number of swaps with 40% cascades.
+
+## Screens and pop-ups
+
+| Screen or pop-up | Content |
 | --- | --- |
 | Splash | Logo, an egg, Tap to start |
-| Nest Map | 3 nests along a branch (one per level) with stars, coins, Sources and Sound buttons |
-| Board + HUD | Board; pause; moves left; eggs left to hatch; level name. Portrait: HUD on top. Landscape: HUD beside the board |
+| Nest Map | 3 nests on a branch, stars, coins, sound |
+| Board + HUD | As in level 1 above |
+| Level goal | "Hatch 3 eggs · 10 moves" and what the level teaches |
+| Win | 1 to 3 stars by moves left, coins, Next nest |
+| Out of moves | +5 moves for a mock ad or 900 coins, or Give up; shows eggs missing ([gs-05](steal.html#item=gs-05), [ccs-01](steal.html#item=ccs-01)) |
+| Starter pack | After L1: 2 Feathers on the L2 board, mock price |
+| Pause | Resume, Restart, Nest Map, Sound |
 
-| Pop-up | When | Offer or content |
-| --- | --- | --- |
-| Level goal | Level start | "Hatch 5 eggs · 18 moves" and what the level teaches |
-| Win | Goal met | 1 to 3 stars by moves left, coins, Next nest |
-| Out of moves | Moves reach 0 | Watch an ad (mock, 3 seconds) for +5 moves, 900 coins for +5 moves, or Give up. Shows how many eggs were missing |
-| Starter pack | After winning level 1 | 2 Feathers placed on the level 2 board, one mock price, close button visible |
-| Pause | Pause button | Resume, Restart level, Nest Map, Sound on/off |
+## Art
 
-**Mock monetization:** the Out of moves pop-up is the main sink, as in every top match-3; [about 95% of match-3 revenue comes from extra moves after a fail](https://naavik.co/deep-dives/candy-crush-10-year-reign/), and [Gardenscapes prices +5 moves at 900 coins](https://www.talkandroid.com/460356-gardenscapes-new-acres-tips-strategies/). Buying is mocked: tapping a price grants the item.
+The earlier generated concepts used the old rules (food tiles, chicks), so they are removed. New concepts are pending; paste these into Gemini (one image each) and the results go here.
 
-| Sound event | Sound |
+**Shared style line (add to every prompt):** *Casual mobile puzzle game art, chunky round soft-shaded 2D, thick clean outlines, bright saturated colours on a soft desaturated background, every piece readable at 48 px, no text except the numbers given, no watermark.*
+
+1. **Idle board (portrait phone screen, 9:19.5):** A match-3 game screen. Top HUD bar with four rounded panels: a pause button, a counter "10", a counter "3" with a small egg icon, a level tag "L1". Below it a square 6×6 grid of rounded cells on a morning meadow background with grass and soft clouds. 33 cells hold cute round bird heads in four types: yellow round chick, blue songbird, green parrot, pink flamingo. 3 cells hold large cream speckled eggs sitting in small straw nests; the eggs look heavier and bigger than the birds. A small mother-bird mascot sits on a branch beside the HUD.
+2. **Crack moment (same screen):** The same board mid-move. Three yellow chicks in a row have just popped into soft yellow feather puffs right next to one egg. That egg is wobbling with one zigzag crack line and a few shell flecks; its small badge reads "1/2". A thin pink arrow shows the swipe that made the line.
+3. **Hatch moment (same screen):** The same board. A second match next to the cracked egg: the shell bursts into pieces with a white ring of light, and a tiny fluffy blue bird flies up out of the board toward the top of the screen with a short sparkle trail. The goal counter reads "2". The mascot cheers.
+4. **Asset sheet (white background, grid layout):** Five bird tiles front-facing in rounded squares: yellow round chick, blue songbird, green parrot, pink flamingo, grey penguin. Egg in 3 states: whole, cracked, bursting. Big golden egg in 4 states: whole, 1 crack, 2 cracks, bursting. A hatchling bird in flight and a bigger golden bird in flight. A feather overlay icon. A mother-bird mascot in 3 poses: idle, cheering, worried.
+
+## TDD: technical design
+
+Structure follows the [Game Design Skills TDD guide](https://gamedesignskills.com/game-design/technical-design-document/) (overview, scope, architecture, technical solution, testing, risks, conventions), cut down to what this 2-week build needs.
+
+### Overview and scope
+
+| | |
 | --- | --- |
-| Swap | Soft leaf rustle |
-| Swap back | Short wooden knock |
-| Tap an egg | Dull knock (it doesn't move) |
-| Match | Light pluck, pitch rises with cascade depth |
-| Crack | Small eggshell tick |
-| Hatch | Shell pop, a cheep, wing flutter |
-| Feather | Whoosh along the line |
-| Win | Rising dawn-chorus jingle |
-| Lose | Two falling notes, no harsh buzz |
+| Engine | Unity 2D (URP), C#, Android APK, portrait + landscape |
+| In scope | 3 fixed levels, swipe match, eggs (2 and 3 hits), Feather, the pop-ups above, sound, Nest Map |
+| Out of scope | Random levels, other specials (bomb, colour bomb), boosters, Mother Owl meter, real purchases or ads, saving beyond stars and coins |
+| Main rule for code | No `Random` in gameplay. Every level is data; the same swipes always give the same board |
 
-## Wireframes and art
+### Architecture
 
-Three moments from the playable build (Level 1, 390×844), as greybox wireframes. Pink labels name each UI element; dashed ovals are eggs with their hit counter; the pink arrow is the player's swipe.
-
-| Moment | Wireframe | Generated art |
+| Script | Job | Knows about |
 | --- | --- | --- |
-| **01 Idle board, no player input** | ![Idle board wireframe](play/egg-watch/wireframes/01-idle-board.png) | ![Idle board generated art](play/egg-watch/art/01-idle-board-art.png) |
-| **02 First match next to an egg → it cracks (stage 1)** | ![Crack wireframe](play/egg-watch/wireframes/02-hatch-by-swipe.png) | ![Hatch by swipe generated art](play/egg-watch/art/02-hatch-by-swipe-art.png) |
-| **03 Second match next to the cracked egg → it hatches and the bird flies away** | ![Hatch wireframe](play/egg-watch/wireframes/03-swipe-bird-fledge.png) | ![Hatch generated art](play/egg-watch/art/03-swipe-bird-fledge-art.png) |
+| `LevelData` (ScriptableObject) | Size, moves, goal, grid, refill, flags | nothing |
+| `Board` | Plain C# grid of `Piece` (Bird or Egg): find lines, apply hits, gravity, refill. No Unity code | `LevelData` |
+| `GameController` | State machine: Idle → Swapping → Resolving → Idle / Won / Lost; counts moves and hatches | `Board`, `GameEvents` |
+| `InputController` | Touch → cell; drag ≥ 30% of a cell or tap-tap → swap request | `GameController` |
+| `BoardView` | Spawns and tweens piece sprites from board changes | `GameEvents` |
+| `GameEvents` | C# events: `Swapped`, `SwapRefused`, `Cleared(cells)`, `EggCracked(cell)`, `EggHatched(cell)`, `Fell(moves)`, `Cascade(depth)`, `Won`, `Lost` | nothing |
+| `Fx` / `Sfx` | Listen to `GameEvents`; play the animation and sound library | `GameEvents` |
+| `HUD`, `Popups`, `NestMap` | UI | `GameEvents`, `GameController` |
 
-**Art status:** the two generated concepts were made for the earlier rules (food tiles, chicks that move). Keep their style, logo, HUD frame and egg look; the board tiles need to be redrawn as 5 birds. A third concept is still to come.
+Art and tech art only touch `BoardView`, `Fx` and `Sfx`; they can change any animation without touching rules.
 
-**Concept sheets** from the earlier round (style reference only):
+### Level data (fixed)
 
-| 01 Idle board sheet | 02 Hatch by swipe sheet |
+Grid strings, one per row: digit = bird type (0 yellow, 1 blue, 2 green, 3 pink, 4 grey), `E` = egg, `G` = big golden egg. Refill is one fixed string; column *c* reads it from its own pointer (start offset `c × 5`, wraps around).
+
+```
+Level 1  6×6  moves 10  goal 3  feather off
+303020
+132332
+21E323
+1121E3
+2E0221
+112001
+refill 133213022022111111200103113201233102322032111031
+
+Level 2  7×7  moves 18  goal 5  feather on
+0230224
+4E233E4
+4314301
+110E201
+4213014
+4E442E3
+0424243
+refill 333113033304211344132313304123332010032011102111
+
+Level 3  7×7  moves 22  goal 6  feather on
+1443241
+411E342
+1E103E4
+3131201
+144G023
+2E133G1
+4401133
+refill 341241334044020444223130424044222321344240324214
+```
+
+Each grid was checked: no line at the start, 10 to 13 valid swaps, at least 5 of them next to an egg. The web prototype still picks bird colours at random around the same egg positions; the Unity build uses these grids. Move counts come from the prototype and should be re-checked in the first playtest of the fixed grids.
+
+### Core loop (Board)
+
+1. **Swap request** (a, b): refuse if either is an egg or they are not neighbours. Swap; if `FindLines()` is empty, swap back and raise `SwapRefused` (no move spent).
+2. **Resolve**, repeat while lines exist:
+   - `FindLines()`: one horizontal scan and one vertical scan; a run of 3+ of the same bird type; eggs break runs.
+   - Feather (L2+): a run of 4+ keeps one bird as a Feather (the swapped cell, else the middle). A Feather in a cleared run clears its row or column too.
+   - Collect eggs next to (up, down, left, right) any cleared cell, or on a Feather line; each takes 1 hit this step (a set, so never 2).
+   - Clear the birds; raise `Cleared`. Apply hits: `hp − 1`; `hp > 0` → `EggCracked`; `hp = 0` → remove the egg, `EggHatched`, hatched + 1.
+   - **Gravity:** per column, from the bottom, list the non-egg cells; move the remaining birds down into them in order; fill the top ones from the refill string. Eggs never move.
+3. **End of turn:** hatched ≥ goal → Won; moves = 0 → Lost; no valid swap → shuffle bird types with a fixed seed until there is a swap and no line.
+
+### Testing
+
+| Test | How |
 | --- | --- |
-| ![Idle board concept sheet](play/egg-watch/art/01-idle-board-sheet.png) | ![Hatch by swipe concept sheet](play/egg-watch/art/02-hatch-by-swipe-sheet.png) |
+| Rules | Edit-mode unit tests on `Board`: a match next to an egg cracks it; two hatch it; a refused swap costs nothing; eggs never move; the same input list gives the same final board |
+| Levels | A test plays a fixed list of swaps per level and checks the result never changes (replay test) |
+| Balance | Designers play each level 5 times; target L1 always won, L2 about 3 in 4, L3 about half |
+| Device | 1 low-end Android phone, portrait and landscape, 60 fps during a 5-step cascade |
 
-## Art concept brief
+### Risks
 
-Chunky, round, soft-shaded 2D with one strong silhouette per bird and a palette that shifts from morning to dusk across the levels. About 20 sprites in total.
+| Risk | Fallback |
+| --- | --- |
+| Fixed refill creates a dead board | Fixed-seed shuffle (step 3) |
+| Cascades feel slow | Accept input during cascades; keep every tween to the times above |
+| Big golden egg in a hard spot | Move it one cell inward; no corners |
+| Art late | Ship with greybox sprites like the wireframes |
 
-- Birds: 5 types that differ in both colour and shape (round chick, small songbird, parrot, long-legged flamingo, penguin), so colour-blind players can tell them apart. Each fills about 80% of its cell.
-- Eggs: tall speckled ovals on a nest base, clearly different from every bird. They must look heavy and fixed.
-- The hatch is the hero moment: shell bursts, a small bird pops out and flies off the top.
+### Conventions and code management
 
-**Three concept questions for the artists to answer first**
+C# PascalCase for types and methods, camelCase for fields; one class per file; no logic in `Update` except input. Git with `main` always building; one branch per feature, merged after a quick review; level data changes go in their own commits.
 
-1. A 6×6 board mock-up at phone size with 4 birds and 1 egg in each stage: does every piece read at 48 px?
-2. Egg whole → cracked → hatching → bird flying off, as a 4-frame strip: does it feel like a reward?
-3. The Nest Map in three moods (morning, midday, dusk): does it read as one journey?
+### Two-week plan
 
-| Asset group | Items | Count |
-| --- | --- | --- |
-| Bird tiles | Yellow chick, blue songbird, green parrot, pink flamingo, grey penguin | 5 |
-| Feather overlay | Row and column versions | 2 |
-| Normal egg | Whole, cracked | 2 |
-| Big golden egg | Whole, 1 crack, 2 cracks | 3 |
-| Hatchlings in flight | Small bird, big golden bird | 2 |
-| Backgrounds | Morning, midday, dusk | 3 |
-| Screens | Splash art, Nest Map | 2 |
-| UI kit | Buttons, pop-up panel, counters, stars, coin, icons | 1 kit |
-
-| Moment | Animation | VFX |
-| --- | --- | --- |
-| Match | Birds squash and pop | Feather puff in the bird's colour |
-| Crack | Egg wobbles, crack line appears | 2 to 3 shell flecks |
-| Hatch | Shell bursts, bird pops out and flies off the top | Shell pieces, a ring of light, a trail behind the bird |
-| Tap an egg | Short shake | none |
-| Feather | Line sweeps the row or column | Wind streak |
-| Win | Leftover moves become birds flying off | Confetti feathers |
-
-Keep every animation short and don't make the player wait ([5 UX lessons from Royal Match](https://thisweekinliveops.substack.com/p/5-simple-ux-lessons-from-royal-match)).
-
-## Removed: Mother Owl
-
-The Mother Owl meter (charge with matches, tap to hit every egg) is cut. It isn't needed: the Feather already solves hard-to-reach eggs, and level tuning plus not placing eggs in corners does the rest. Cutting it removes a meter, a tap target, 4 sprites and a tutorial step, and keeps the screen to board + HUD.
-
-## Two-week plan
-
-| Days | Producer and game designer | Developer and tech art | 2D artists |
+| Days | Design | Code and tech art | Art |
 | --- | --- | --- | --- |
-| 1 to 2 | Lock rules and level table, pop-up copy | Swap, match, cascade with grey squares | Concept round: the 3 questions above |
-| 3 to 4 | Level 1 layout and tutorial script | Fixed eggs, hit counter, gravity past eggs, hatch | Lock style; 5 birds and the egg |
-| 5 to 7 | Levels 2 and 3 layouts, first playtests | Feather, big egg, goal and moves | Golden egg, hatchlings, Feather |
-| 8 to 10 | Tune moves from playtests | Pop-ups, Nest Map, shop mock, landscape layout | Backgrounds, map, UI kit |
-| 11 to 12 | Bug triage, sound list final | Juice: VFX, sound hookup | Animation frames, polish |
-| 13 to 14 | Record win and lose video, slides | APK build, device test | Key art for the slides |
+| 1 to 3 | Lock this doc and the 3 grids | `Board` + unit tests, greybox swap and match | Gemini concepts → style lock |
+| 4 to 7 | Tutorial script, pop-up copy | Eggs, gravity past eggs, events, HUD; L1 playable | 5 birds, eggs, hatch strip |
+| 8 to 10 | Playtest and tune moves | Feather, golden egg, pop-ups, Nest Map, landscape | Backgrounds, UI kit, mascot |
+| 11 to 14 | Record win and lose video | Fx and Sfx polish, APK, device test | Animation polish, key art |
 
 ## Sources
 
-**Coding the match-3 and feel (used in the prototype):** [How to make a game like Candy Crush, part 3 (Kodeco)](https://www.raywenderlich.com/?p=132117) · [The logic behind match-3 games (Azumo)](https://azumo.com/insights/the-logic-behind-match-3-games) · [Phaser match-3 tutorial](https://generalistprogrammer.com/tutorials/phaser-match-3-puzzle-tutorial) · [Six Match postmortem: junction matches](https://gamedeveloper.com/design/six-match-or-how-i-learned-to-stop-worrying-and-finish-the-game) · [CS50 Games match-3 notes](https://cs50.harvard.edu/games/notes/3/) · [Juice it or lose it (video)](https://www.youtube.com/watch?v=Fy0aCDmgnxg) · [Angry Birds Match hatchlings (App Store story)](https://apps.apple.com/us/story/id1293104353)
-
-
-- [Playrix level design rules](https://gameworldobserver.com/2019/09/27/playrix-levels-elements-match-3), Game World Observer
-- [Royal Match: the new king from Turkey](https://www.deconstructoroffun.com/blog/2021/3/21/royal-match-the-new-king-from-turkey), Deconstructor of Fun
-- [5 simple UX lessons from Royal Match](https://thisweekinliveops.substack.com/p/5-simple-ux-lessons-from-royal-match)
-- [Royal Match deep dive](https://naavik.co/deep-dives/royal-match/), Naavik
-- [Royal Kingdom: will it outgrow its big brother](https://www.deconstructoroffun.com/blog/2024/07/01/royal-kingdom-will-it-outgrow-its-big-brothers-influence), Deconstructor of Fun
-- [Royal Match obstacle breakdown](https://pranaysarepaka.substack.com/p/royal-match-breakdown-part-3)
-- [Candy Crush's 10-year reign](https://naavik.co/deep-dives/candy-crush-10-year-reign/), Naavik
-- [Homescapes power-up combinations](https://playrix.helpshift.com/hc/a/14-homescapes/faq/16363-what-power-up-combinations-are-available-in-the-game), Playrix FAQ
-- [Gardenscapes tips: moves and leftover moves](https://www.talkandroid.com/460356-gardenscapes-new-acres-tips-strategies/), TalkAndroid
-- [Time Blast and blast readability](https://www.deconstructoroffun.com/blog/2024/9/2/time-blast-will-it-revive-the-blast-subgenre), Deconstructor of Fun
-- [Toon Blast Level 1](https://www.youtube.com/watch?v=Np6E8kFnzz0) and [Gardenscapes Level 1](https://www.youtube.com/watch?v=cqS_iKKShtM), YouTube
+- Match-3 coding: [Kodeco: how to make a game like Candy Crush, part 3](https://www.raywenderlich.com/?p=132117) · [Azumo: the logic behind match-3 games](https://azumo.com/insights/the-logic-behind-match-3-games) · [Phaser match-3 tutorial](https://generalistprogrammer.com/tutorials/phaser-match-3-puzzle-tutorial) · [CS50 Games match-3 notes](https://cs50.harvard.edu/games/notes/3/)
+- Feel: [Juice it or lose it (video)](https://www.youtube.com/watch?v=Fy0aCDmgnxg) · [Royal Match, Deconstructor of Fun](https://www.deconstructoroffun.com/blog/2021/3/21/royal-match-the-new-king-from-turkey) · [5 UX lessons from Royal Match](https://thisweekinliveops.substack.com/p/5-simple-ux-lessons-from-royal-match) · [Time Blast and board readability, Deconstructor of Fun](https://www.deconstructoroffun.com/blog/2024/9/2/time-blast-will-it-revive-the-blast-subgenre)
+- Levels: [Playrix level design rules](https://gameworldobserver.com/2019/09/27/playrix-levels-elements-match-3) · [Royal Match obstacle breakdown](https://pranaysarepaka.substack.com/p/royal-match-breakdown-part-3) · [Royal Kingdom, Deconstructor of Fun](https://www.deconstructoroffun.com/blog/2024/07/01/royal-kingdom-will-it-outgrow-its-big-brothers-influence) · [Toon Blast Level 1](https://www.youtube.com/watch?v=Np6E8kFnzz0)
+- Monetization: [Candy Crush's 10-year reign, Naavik](https://naavik.co/deep-dives/candy-crush-10-year-reign/) · [Gardenscapes moves pricing](https://www.talkandroid.com/460356-gardenscapes-new-acres-tips-strategies/) · [Royal Match deep dive, Naavik](https://naavik.co/deep-dives/royal-match/)
+- Documents: [Technical Design Document guide, Game Design Skills](https://gamedesignskills.com/game-design/technical-design-document/)

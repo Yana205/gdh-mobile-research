@@ -9,9 +9,9 @@ GameDevelopHer's public site for a 2-week Unity Android game project (brief: 3 l
 
 | Nav group | Page | What |
 |---|---|---|
-| **Our game · Egg Watch** | `egg-watch.html` | Proposal hub: renders `data/egg-watch.md` with an auto table of contents (anchors = slugified `##` headings, e.g. `#wireframes-and-art`), big ▶ Play button |
+| **Our game · Egg Watch** | `egg-watch.html` | Proposal hub: renders `data/egg-watch.md` with an auto table of contents (anchors = slugified `##` headings, e.g. `#level-1-deconstructed`, was `#wireframes-and-art`), big ▶ Play button |
 | | `play/egg-watch/` | Playable prototype (owned by the coordinator; see the section below) |
-| | `egg-watch.html#wireframes-and-art` | Wireframes & art section of the GDD |
+| | `egg-watch.html#level-1-deconstructed` · `#tdd-technical-design` | Level 1 deconstructed (layout, UI, touch flow, animation library) and the TDD |
 | | `studio.html` | Concept Studio: edit Egg Watch's structured design (`data/proposals.json`), live X-ray preview, brief checklist, steal library, GDD/JSON/share-link export |
 | **Market research** | `index.html` | Egg Watch banner on top, then 15 hit games: glance cards + X-ray detail (tabs: Core loop flow, Rules, Screens, Monetization, What to steal, Sources) |
 | | `steal.html` | What to steal: 199 ideas with checkable references, filters (category, game, "useful for Egg Watch") |
@@ -45,7 +45,7 @@ GameDevelopHer's public site for a 2-week Unity Android game project (brief: 3 l
 |---|---|---|
 | `data/games.json` | research passes, engine edits | **Hand-edited source of truth.** Never regenerate it from old build scripts (a regeneration once reverted other people's stat edits). |
 | `data/proposals.json` | the team, via the Studio's "Submit to repo" | Keep it in sync with `data/egg-watch.md` (levels, mechanics). |
-| `data/egg-watch.md` | coordinator / design | The definitive Egg Watch GDD. Keep a `## Wireframes and art` heading so the nav link `#wireframes-and-art` lands. |
+| `data/egg-watch.md` | coordinator / design | The definitive Egg Watch GDD. Short GDD + TDD (Dec 7 rewrite). Keep the `## Level 1 deconstructed` and `## TDD: technical design` headings so the nav links land. Steal references use `steal.html#item=<id>` deep links. Old generated art (play/egg-watch/art/) was for the pre-v3 rules and is no longer shown; Gemini prompts for new art are in the Art section. Fixed-level grids for Unity live in the TDD; an unapplied prototype version is in `git stash` (user asked not to change the prototype). |
 | `data/steal.json` | research pass | Every item needs `ref.verified`; `unverified` shows in amber. |
 
 ## How to

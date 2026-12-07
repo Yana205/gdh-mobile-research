@@ -5,9 +5,10 @@
 'use strict';
 const NAV = [
   { label: 'Our game · Egg Watch', links: [
-    { href: 'egg-watch.html', text: 'Overview & GDD' },
+    { href: 'egg-watch.html', text: 'GDD overview' },
     { href: 'play/egg-watch/', text: '▶ Play', cls: 'play' },
-    { href: 'egg-watch.html#wireframes-and-art', text: 'Wireframes & art', sub: true },
+    { href: 'egg-watch.html#level-1-deconstructed', text: 'Level 1 deconstructed', sub: true },
+    { href: 'egg-watch.html#tdd-technical-design', text: 'TDD (tech design)', sub: true },
     { href: 'studio.html', text: 'Edit in Studio' }] },
   { label: 'Market research', links: [
     { href: 'index.html', text: 'Game X-rays', count: true },

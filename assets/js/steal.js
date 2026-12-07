@@ -16,18 +16,19 @@ async function boot() {
   catsBox.append(chip('all', 'All'), ...cats.map(c => chip(c.id, c.label)));
   [...new Set(items.map(i => i.game))].forEach(k => fGame.append(new Option(names[k] || k, k)));
   const hg = (location.hash.match(/game=([\w-]+)/) || [])[1]; if (hg) { if (![...fGame.options].some(o => o.value === hg)) fGame.append(new Option(names[hg] || hg, hg)); fGame.value = hg; }
+  let hi = (location.hash.match(/item=([\w-]+)/) || [])[1] || '';
   fGame.onchange = fFor.onchange = render;
   function render() {
     catsBox.querySelectorAll('.chip-f').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === cat)));
-    const list = items.filter(i => (cat === 'all' || i.cat === cat) && (!fGame.value || i.game === fGame.value) && (!fFor.value || (i.forUs && String(i.forUs[fFor.value] || '').trim())));
-    count.textContent = `${list.length} of ${items.length} ideas`;
+    const list = items.filter(i => (!hi || i.id === hi) && (cat === 'all' || i.cat === cat) && (!fGame.value || i.game === fGame.value) && (!fFor.value || (i.forUs && String(i.forUs[fFor.value] || '').trim())));
+    count.replaceChildren(`${list.length} of ${items.length} ideas`, hi ? ' · ' : '', hi ? el('a', { href: 'steal.html', onclick: e => { e.preventDefault(); hi = ''; history.replaceState(null, '', 'steal.html'); render(); } }, 'Show all') : '');
     board.replaceChildren();
     if (!items.length) { board.append(el('div', { class: 'empty' }, el('p', null, el('b', null, 'No steal items yet.')), el('p', null, 'The research pass that fills data/steal.json is still running. Each item will link to a video timestamp, level, screenshot or article.'))); return; }
     if (!list.length) { board.append(el('div', { class: 'empty' }, 'Nothing matches these filters.')); return; }
     const grid = el('div', { class: 'grid' });
     list.forEach(i => {
       const msg = el('span', { class: 'muted', role: 'status' });
-      grid.append(el('article', { class: 'gcard stealcard' },
+      grid.append(el('article', { class: 'gcard stealcard', id: i.id },
         el('div', { class: 'meta' }, el('i', { class: 'cdot', style: `background:${CAT_COLORS[i.cat] || 'var(--muted)'}` }), (cats.find(c => c.id === i.cat) || {}).label || i.cat, ' · ', el('a', { href: './#' + i.game }, names[i.game] || i.game)),
         el('h3', null, i.steal), i.why ? el('p', null, i.why) : null,
         i.forUs ? el('dl', { class: 'pitchbox' }, Object.entries(i.forUs).filter(([k, v]) => v && k === 'D').map(([, v]) => [el('dt', null, 'For Egg Watch'), el('dd', null, v)])) : null,

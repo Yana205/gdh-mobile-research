@@ -20,7 +20,7 @@ async def run():
             for i in range(60):
                 st=await page.evaluate('({over:EW.state.over,moves:EW.state.moves,h:EW.state.hatched,owl:EW.state.owl})')
                 if st['over']: break
-                if st['owl']>=10 and lv>1:
+                if st['owl']>=10 and lv>1 and await page.evaluate('!document.getElementById("owl").hidden'):
                     await page.evaluate('EW.owlFire()'); await page.wait_for_timeout(900); continue
                 m=await page.evaluate('(()=>{const m=EW.findMove(true);return m&&[m.a,m.b]})()')
                 if not m: await page.wait_for_timeout(300); continue

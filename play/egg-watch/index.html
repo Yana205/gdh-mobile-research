@@ -245,14 +245,17 @@ const LEVELS = [
   { id: 1, name: 'Hatchery', mood: 'morning', colors: 4, moves: 15, goal: 3, owl: false, specials: ['feather'], tutorial: true,
     teaches: 'Crack an egg twice to hatch it. Match the chick to send a bird.',
     eggs: [{ r: 3, c: 3, col: 1 }, { r: 2, c: 1, col: 1 }, { r: 5, c: 5, col: 1 }] },          // one egg type (blue), tutorial
-  { id: 2, name: 'Meadow', mood: 'midday', colors: 5, moves: 14, goal: 7, owl: true, specials: ['feather', 'bomb'],
-    teaches: 'Two egg colours, eggs in the corners: reach them with Feathers, Nest Bombs and the Mother Owl.',
+  { id: 2, name: 'Meadow', mood: 'midday', colors: 5, moves: 16, goal: 6, owl: true, specials: ['feather', 'bomb'],
+    teaches: 'Hatch 6 of the 7 eggs. Two colours, some in the corners: reach them with Feathers and the new Nest Bomb.',
     eggs: [{ r: 3, c: 3, col: 1 }, { r: 2, c: 1, col: 3 }, { r: 2, c: 5, col: 3 }, { r: 4, c: 1, col: 1 }, { r: 4, c: 5, col: 1 }, { r: 6, c: 0, col: 3 }, { r: 6, c: 6, col: 3 }] },
-  { id: 3, name: 'Storm Ridge', mood: 'dusk', colors: 5, moves: 12, goal: 8, owl: true, specials: ['feather', 'bomb', 'sun'],
+  { id: 3, name: 'Storm Ridge', mood: 'dusk', colors: 5, moves: 13, goal: 8, owl: true, specials: ['feather', 'bomb', 'sun'],
     teaches: 'New: Golden eggs take 3 hits, and their golden bird cracks two eggs.',
     eggs: [{ r: 0, c: 0, col: 0 }, { r: 0, c: 6, col: 4 }, { r: 2, c: 3, col: 2, gold: true }, { r: 3, c: 0, col: 4 }, { r: 3, c: 6, col: 0 }, { r: 5, c: 2, col: 2 }, { r: 5, c: 4, col: 0 }, { r: 6, c: 3, col: 4, gold: true }] },
 ];
 const OWL_MAX = 10;
+// Mother Owl is a side suggestion, off by default. Try it with ?owl=1 (levels 2–3).
+const OWL_ON = new URLSearchParams(location.search).get('owl') === '1';
+const owlOn = () => !!(L && L.owl && OWL_ON);
 const qs = new URLSearchParams(location.search);
 const WIRE = qs.get('wire') === '1';
 if (WIRE) document.body.classList.add('wire');
@@ -353,7 +356,7 @@ function startLevel(i, opts = {}) {
   S = { moves: L.moves, hatched: 0, owl: opts.owl ?? 0, birds: 0, over: false, owlTaught: false, combo: 0 };
   document.body.dataset.mood = L.mood;
   $('#lvlName').innerHTML = `L${L.id}<br>${L.name}`;
-  $('#owl').hidden = !L.owl;
+  $('#owl').hidden = !owlOn();
   show('game');
   buildBoard(L, opts.preset);
   hud();
@@ -606,7 +609,7 @@ async function gravity() {
 $('#owl').addEventListener('click', owlFire);
 $('#owl').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') owlFire(); });
 async function owlFire() {
-  if (busy || S.over || !L.owl || S.owl < OWL_MAX || $('#overlay').classList.contains('on')) { if (L?.owl && S.owl < OWL_MAX) { $('#owl').classList.remove('flash'); void $('#owl').offsetWidth; $('#owl').classList.add('flash'); } return; }
+  if (busy || S.over || !owlOn() || S.owl < OWL_MAX || $('#overlay').classList.contains('on')) { if (owlOn() && S.owl < OWL_MAX) { $('#owl').classList.remove('flash'); void $('#owl').offsetWidth; $('#owl').classList.add('flash'); } return; }
   busy = true; stopHint(); SFX.owl(); S.owl = 0; hud();
   fxAt('ripple', 1, 1, 5, 5);
   await wait(300);
@@ -624,7 +627,7 @@ function afterTurn() {
   if (S.hatched >= L.goal) return win();
   if (S.moves <= 0) return outOfMoves();
   if (!findMove()) reshuffle();
-  if (L.owl && S.owl >= OWL_MAX && !S.owlTaught && L.id === 2) { S.owlTaught = true; popup(`<div class="big">🦉</div><h2>Mother Owl is ready!</h2><p>Tap her to crack <b>every egg</b> on the board once. It doesn't cost a move.</p><div class="row"><button class="btn" data-act="ok">Got it</button></div>`, { ok: closePopup }); }
+  if (owlOn() && S.owl >= OWL_MAX && !S.owlTaught && L.id === 2) { S.owlTaught = true; popup(`<div class="big">🦉</div><h2>Mother Owl is ready!</h2><p>Tap her to crack <b>every egg</b> on the board once. It doesn't cost a move.</p><div class="row"><button class="btn" data-act="ok">Got it</button></div>`, { ok: closePopup }); }
   idleHint();
 }
 async function win() {
@@ -643,9 +646,9 @@ async function win() {
 }
 function starterPack() {
   progress.starter = true; store.set('progress', progress);
-  popup(`<div class="big">🎁</div><h2>Starter Pack</h2><p>Full Mother Owl + 2 Feathers to start Level 2.</p>
+  popup(`<div class="big">🎁</div><h2>Starter Pack</h2><p>${OWL_ON ? 'Full Mother Owl + 2 Feathers' : '2 Feathers + 1 Nest Bomb'} to start Level 2.</p>
     <div class="row"><button class="btn" data-act="buy">Get it <span class="price">$1.99 · mock, nothing is charged</span></button><button class="btn alt" data-act="skip">No thanks</button></div>`,
-  { buy: () => { closePopup(); startLevel(1, { owl: OWL_MAX, preset: b => { let n = 0; for (let r = 5; r < 7 && n < 2; r++) for (let c = 1; c < 6 && n < 2; c += 4) if (b[r][c].kind === 'tile') { b[r][c].sp = 'fh'; n++; } } }); }, skip: () => { closePopup(); startLevel(1); } });
+  { buy: () => { closePopup(); startLevel(1, { owl: OWL_ON ? OWL_MAX : 0, preset: b => { let n = 0; for (let r = 5; r < 7 && n < 2; r++) for (let c = 1; c < 6 && n < 2; c += 4) if (b[r][c].kind === 'tile') { b[r][c].sp = 'fh'; n++; } if (!OWL_ON && b[5][3].kind === 'tile') b[5][3].sp = 'bomb'; } }); }, skip: () => { closePopup(); startLevel(1); } });
 }
 function outOfMoves() {
   S.over = true; stopHint(); SFX.lose();

@@ -172,6 +172,14 @@ Three moments from the playable build (Level 2, 390×844), each as a greybox wir
 | **02 Swipe next to an egg → it hatches** | ![Hatch by swipe wireframe](play/egg-watch/wireframes/02-hatch-by-swipe.png) | ![Hatch by swipe generated art](play/egg-watch/art/02-hatch-by-swipe-art.png) |
 | **03 Swipe a chick into a match → a regular bird flies to the next egg** | ![Chick to bird wireframe](play/egg-watch/wireframes/03-swipe-bird-fledge.png) | ![Chick to bird generated art](play/egg-watch/art/03-swipe-bird-fledge-art.png) |
 
+**Concept sheets** (the full generated sheets, with the element set and the egg → cracking → hatching → bird animation strip):
+
+| 01 Idle board sheet | 02 Hatch by swipe sheet |
+| --- | --- |
+| ![Idle board concept sheet](play/egg-watch/art/01-idle-board-sheet.png) | ![Hatch by swipe concept sheet](play/egg-watch/art/02-hatch-by-swipe-sheet.png) |
+
+**Art notes for the art director:** sheet 01 has the cleanest board: tiles read clearly at phone size and each egg shows its "0/2" hit counter. Sheet 02 has the stronger logo and HUD frame, but several of its board tiles carry garbled text and mixed shapes, so use its layout, not its tiles. Both use a blue bird as the result of a hatch, which matches the colour rule (a blue egg makes a blue chick and a blue bird). Art for moment 03 is still to come.
+
 ## Art concept brief
 
 The art goal is instant readability at phone size: chunky, round, soft-shaded 2D with one strong silhouette per element and a palette that shifts from morning to dusk across the three levels. About 41 sprites in total.

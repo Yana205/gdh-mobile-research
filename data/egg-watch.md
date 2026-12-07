@@ -164,13 +164,11 @@ Six screens and five pop-ups cover the brief; the board screen is the only one t
 
 ## Art concept brief
 
-**Wireframes to start from** (greybox, 390×844, captured from the playable build). Pink labels name each UI element; dashed ovals are eggs, thick circles are chicks, thick squares are specials.
+**Wireframes to start from** (greybox, 390×844, captured from the playable build, Level 2). Pink labels name each UI element; dashed ovals are eggs, thick circles are chicks, thick squares are specials; the pink arrow is the player's swipe.
 
-| 01 Nest Map | 02 Gameplay, every object | 03 Out of moves pop-up |
+| 01 Idle board, no input | 02 Swipe next to an egg → hatch | 03 Swipe a chick → regular bird |
 | --- | --- | --- |
-| ![Nest Map wireframe](play/egg-watch/wireframes/01-nest-map.png) | ![Gameplay wireframe](play/egg-watch/wireframes/02-gameplay-board.png) | ![Out of moves wireframe](play/egg-watch/wireframes/03-out-of-moves-popup.png) |
-
-The art goal is instant readability at phone size: chunky, round, soft-shaded 2D with one strong silhouette per element and a palette that shifts from morning to dusk across the three levels. About 45 sprites in total.
+| ![Idle board wireframe](play/egg-watch/wireframes/01-idle-board.png) | ![Hatch by swipe wireframe](play/egg-watch/wireframes/02-hatch-by-swipe.png) | ![Bird fledge wireframe](play/egg-watch/wireframes/03-swipe-bird-fledge.png) |
 
 **Style direction for the concept round**
 

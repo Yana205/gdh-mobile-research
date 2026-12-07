@@ -18,10 +18,8 @@ async def run():
                 await page.wait_for_timeout(900); await page.screenshot(path=f'/home/claude/site_shots/ew/l1_tutorial.png')
             moves=0
             for i in range(60):
-                st=await page.evaluate('({over:EW.state.over,moves:EW.state.moves,h:EW.state.hatched,owl:EW.state.owl})')
+                st=await page.evaluate('({over:EW.state.over,moves:EW.state.moves,h:EW.state.hatched})')
                 if st['over']: break
-                if st['owl']>=10 and lv>1 and await page.evaluate('!document.getElementById("owl").hidden'):
-                    await page.evaluate('EW.owlFire()'); await page.wait_for_timeout(900); continue
                 m=await page.evaluate('(()=>{const m=EW.findMove(true);return m&&[m.a,m.b]})()')
                 if not m: await page.wait_for_timeout(300); continue
                 await page.evaluate(f'EW.trySwap({m[0]},{m[1]})')
@@ -32,7 +30,7 @@ async def run():
                 await page.wait_for_timeout(250)
                 moves+=1
                 if lv>1 and trial==0 and moves==6: await page.screenshot(path=f'/home/claude/site_shots/ew/l{lv}_mid.png')
-            st=await page.evaluate('({over:EW.state.over,moves:EW.state.moves,h:EW.state.hatched,birds:EW.state.birds})')
+            st=await page.evaluate('({over:EW.state.over,moves:EW.state.moves,h:EW.state.hatched})')
             pop=await page.evaluate('document.querySelector("#popup h2")?.textContent')
             if trial==0: await page.screenshot(path=f'/home/claude/site_shots/ew/l{lv}_end.png')
             results.append((lv,trial,st,pop))

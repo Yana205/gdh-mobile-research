@@ -5,7 +5,7 @@ Repo: https://github.com/Yana205/gdh-mobile-research
 
 ## What the site is
 
-GameDevelopHer's public site for a 2-week Unity Android game project (brief: 3 levels or endless, 3 mechanics, win + lose states, menu, pop-ups, sound, square board that reflows for portrait and landscape). **We chose Egg Watch** (swipe match-3, egg → chick → bird). The site has two halves, mirrored in the shared top navigation (`assets/js/nav.js`):
+GameDevelopHer's public site for a 2-week Unity Android game project (brief: 3 levels or endless, 3 mechanics, win + lose states, menu, pop-ups, sound, square board that reflows for portrait and landscape). **We chose Egg Watch** (swipe match-3: birds are the tiles, eggs are fixed blockers that crack on the 1st adjacent match and hatch on the 2nd). The site has two halves, mirrored in the shared top navigation (`assets/js/nav.js`):
 
 | Nav group | Page | What |
 |---|---|---|
@@ -68,13 +68,13 @@ Playwright suites live outside the repo in the build sessions (`/home/claude/too
 
 ## Open TODOs
 
-- Egg Watch's site X-ray (Studio preview) is a data-driven stand-in on a 6×6 grid: eggs, chicks and birds are counters plus icon effects. The real thing is `play/egg-watch/`.
+- Egg Watch's site X-ray (Studio preview) is a data-driven stand-in on a 6×6 grid: eggs, cracks and hatches are counters plus icon effects. The real thing is `play/egg-watch/`.
 - `data/egg-watch.md` needs a `## Wireframes and art` heading for the nav anchor (owned by the coordinator).
 - 42 steal items are about 6 reference games that were picked for the removed proposals (Triple Town 9, Tile Busters 8, Triple Match 3D 7, Little Alchemy 2 7, 2048 6, Zen Match 5; listed in `steal.json` `refGames`). They stay on the Steal board as market ideas; their A/B/C `forUs` notes and `refGames[].for` tags were removed. Decide whether to keep them.
 - Screenshot URLs from mzstatic could not be checked from the build sandbox; broken ones hide themselves.
 
 ## Egg Watch playable prototype (play/egg-watch/)
-- One self-contained file: `play/egg-watch/index.html` (no libraries). Levels are the `LEVELS` array at the top of the script: colours, moves, goal, eggs (row, col, colour, gold), enabled specials, Owl on/off.
+- One self-contained file: `play/egg-watch/index.html` (no libraries). Levels are the `LEVELS` array at the top of the script: board size `n`, bird types `birds`, moves, goal, `feather` on/off, eggs (row, col, `big`). v3 rules (Dec 7): eggs never move or fall, birds fall past them; 1 hit per cascade step; no chicks, no Owl. Never place an egg in a corner (bot playtest: corner eggs were the one left unhatched in almost every loss). Tune with `python3 tools/egg-watch-playtest.py 1,2,3 8` and recapture art-director wireframes with `tools/egg-watch-wireframes.py` (both need `python3 -m http.server 8799` at the repo root). Bird-count reasoning: `tools/egg-watch-bird-count-sim.py`.
 - HUD requirements: moves left + eggs left to hatch. Win = all goal eggs hatched; lose = 0 moves → Out of moves pop-up (mock ad / 900 coins / give up).
 - Sources (mechanic, animation, match-3 code) are in the game's Sources screen and in `data/egg-watch.md`.
 - URL flags: `?level=1..3` start a level · `?seed=N` repeatable board · `?wire=1` greybox mode · `?wire=1&screen=map|board|lose&level=N&title=...` wireframe captures.

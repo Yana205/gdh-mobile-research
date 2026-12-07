@@ -22,9 +22,9 @@
    "name": "Egg Watch",
    "status": "focus",
    "gddUrl": "egg-watch.html",
-   "core": "Swipe match-3 with an egg → chick → bird lifecycle",
-   "pitch": "A Candy-Crush-style swipe match-3 on a 7×7 board: match berries and seeds next to eggs to crack and hatch them, then match the chicks so they fledge into birds that crack the next egg.",
-   "fantasy": "Guardian of a meadow nest: every egg you hatch grows into a bird that helps hatch the next one.",
+   "core": "Swipe match-3 where birds are the tiles and eggs are fixed blockers that crack, then hatch",
+   "pitch": "A Candy-Crush-style swipe match-3: swipe birds into lines of 3 next to speckled eggs. The first match cracks an egg, the second hatches it, and the new bird flies away.",
+   "fantasy": "Nest-sitter: every match helps a clutch of eggs become a flock.",
    "verbs": [
     "Swipe to swap"
    ],
@@ -32,86 +32,83 @@
     {
      "scale": "Seconds",
      "challenge": "Find a match next to an egg",
-     "action": "Swipe two neighbours",
-     "reward": "Egg cracks; specials when the shape is bigger"
+     "action": "Swipe two neighbouring birds",
+     "reward": "Egg cracks; a line of 4 makes a Feather"
     },
     {
      "scale": "Minutes",
-     "challenge": "Cracked eggs and chicks on the board",
-     "action": "Hit eggs twice, match chicks",
-     "reward": "Birds fledge and crack the next egg (chain moments)"
+     "challenge": "Cracked eggs waiting for a second hit",
+     "action": "Match next to them again",
+     "reward": "Egg hatches and the bird flies away"
     },
     {
      "scale": "Level",
      "challenge": "Hatch the goal number of eggs before moves run out",
-     "action": "Plan specials and bird chains",
-     "reward": "Stars by moves left; leftover moves fly off as bonus birds"
+     "action": "Plan Feathers for hard-to-reach eggs",
+     "reward": "Stars by moves left"
     },
     {
      "scale": "Days",
-     "challenge": "Empty Aviary pages, 3 nests on the map",
+     "challenge": "3 nests on the map",
      "action": "Replay nests for stars",
-     "reward": "Aviary album fills; the final bird unlocks a page"
+     "reward": "Next nest unlocks"
     }
    ],
    "mechanics": [
     {
-     "name": "Swipe match & specials",
-     "desc": "Swipe two neighbours to match 3+. 4 in a line makes a Feather (clears its row or column), an L or T makes a Nest Bomb (3×3), 5 in a line makes a Sunburst (clears one colour). A no-match swap slides back and costs no move."
+     "name": "Swipe match",
+     "desc": "Swipe two neighbouring birds to make 3+ of one type in a line. A no-match swap slides back and costs no move. Eggs can't be swiped."
     },
     {
-     "name": "Egg → Chick → Bird lifecycle",
-     "desc": "2 hits from adjacent matches or specials hatch an egg into a chick of its colour (hit 1 cracks it). Matching a chick fledges it into a bird that flies to the nearest egg and cracks it."
+     "name": "Eggs crack and hatch",
+     "desc": "Eggs are fixed blockers. A match next to an egg cracks it (stage 1); a second match next to it hatches it: the bird flies away and the cell frees. Max 1 hit per cascade step."
     },
     {
-     "name": "Golden eggs",
-     "desc": "Golden eggs take 3 hits. They hatch into a golden chick whose bird cracks two eggs."
+     "name": "Feather special (L2+)",
+     "desc": "4 in a line leaves a Feather bird. Matching it clears its row or column and hits every egg on the line once. L3 adds the big golden egg (3 hits) using the same hit rule."
     }
    ],
-   "twist": "The obstacle is the goal and the helper: eggs block the board, hatch into chicks you match, and the birds they become crack the next egg, so one good match can start a hatching chain.",
+   "twist": "The goal pieces are the obstacles: eggs never move, so the player has to bring matches to them.",
    "interactions": {
     "elements": [
-     "Tile",
-     "Special",
+     "Bird",
+     "Feather",
      "Egg",
-     "Chick",
-     "Golden egg"
+     "Big golden egg"
     ],
     "cells": {
-     "Tile|Tile": "match 3+ clears",
-     "Tile|Special": "4 → Feather · L/T → Nest Bomb · 5 → Sunburst",
-     "Tile|Egg": "crack (1 of 2 hits)",
-     "Special|Egg": "crack each egg in the area",
-     "Tile|Chick": "chick in a match fledges → bird",
-     "Special|Chick": "fledge",
-     "Egg|Chick": "the bird flies to the nearest egg and cracks it",
-     "Tile|Golden egg": "1 hit of 3",
-     "Special|Golden egg": "1 hit",
-     "Chick|Golden egg": "its bird cracks 2 eggs",
-     "Egg|Golden egg": "none",
-     "Golden egg|Golden egg": "none"
+     "Bird|Bird": "match 3+ clears",
+     "Bird|Feather": "4 in a line makes one; matching it fires it",
+     "Bird|Egg": "match next to it = 1 hit (crack, then hatch)",
+     "Feather|Egg": "1 hit to every egg on its line",
+     "Bird|Big golden egg": "1 hit of 3",
+     "Feather|Big golden egg": "1 hit of 3",
+     "Egg|Egg": "none",
+     "Egg|Big golden egg": "none",
+     "Feather|Feather": "each fires its line",
+     "Big golden egg|Big golden egg": "none"
     }
    },
    "levels": [
     {
      "name": "L1 · Hatchery",
-     "desc": "Tutorial: 3 blue eggs, 4 tile colours, 15 moves, Feather only.",
-     "teaches": "Match next to an egg → crack → hatch → match the chick → bird",
+     "desc": "Tutorial: 6×6, 4 bird types, 3 eggs, 10 moves, no specials.",
+     "teaches": "Match next to an egg → crack → match again → hatch",
      "winCondition": "Hatch 3 eggs before moves run out",
      "loseCondition": "Out of moves (out-of-moves pop-up)"
     },
     {
      "name": "L2 · Meadow",
-     "desc": "Normal: 7 eggs in two colours incl. corners, 5 tile colours, 16 moves, Feather + Nest Bomb.",
-     "teaches": "Specials and bird chains reach corner eggs",
-     "winCondition": "Hatch 6 of 7 eggs before moves run out",
+     "desc": "Normal: 7×7, 5 bird types, 5 eggs, 18 moves, Feather on.",
+     "teaches": "Bigger board, one more bird; 4 in a line makes a Feather",
+     "winCondition": "Hatch 5 eggs before moves run out",
      "loseCondition": "Out of moves"
     },
     {
      "name": "L3 · Storm Ridge",
-     "desc": "Hard: 8 eggs incl. 2 golden, 13 moves, all specials.",
-     "teaches": "Golden eggs (3 hits; golden bird cracks 2 eggs)",
-     "winCondition": "Hatch 8 eggs before moves run out",
+     "desc": "Hard: 7×7, 5 bird types, 4 eggs + 2 big golden eggs, 22 moves.",
+     "teaches": "New egg: the big golden egg needs 3 hits",
+     "winCondition": "Hatch 6 eggs before moves run out",
      "loseCondition": "Out of moves"
     }
    ],
@@ -125,37 +122,19 @@
    "tools": [
     {
      "name": "Feather",
-     "desc": "Clears a row or column (special from a 4-match)"
-    },
-    {
-     "name": "Nest Bomb",
-     "desc": "Clears 3×3 (special from an L/T match)"
-    },
-    {
-     "name": "Sunburst",
-     "desc": "Clears one colour (special from a 5-match, L3)"
+     "desc": "Clears a row or column (special from a 4-match, L2+)"
     }
    ],
    "obstacles": [
     "Eggs (2 hits)",
-    "Edge/corner eggs",
-    "Golden Eggs (3 hits)"
+    "Big golden eggs (3 hits)"
    ],
    "obstacleToolMatrix": {
     "Eggs (2 hits)": {
-     "Feather": "hits eggs in its line",
-     "Nest Bomb": "hits eggs in 3×3",
-     "Sunburst": "hits eggs next to the cleared colour"
+     "Feather": "1 hit to every egg on its line"
     },
-    "Edge/corner eggs": {
-     "Feather": "best tool for edges",
-     "Nest Bomb": "if placed near",
-     "Sunburst": "-"
-    },
-    "Golden Eggs (3 hits)": {
-     "Feather": "1 hit",
-     "Nest Bomb": "1 hit",
-     "Sunburst": "1 hit"
+    "Big golden eggs (3 hits)": {
+     "Feather": "1 hit of 3"
     }
    },
    "screens": [
@@ -167,7 +146,7 @@
     },
     {
      "name": "Nest Map",
-     "desc": "Main menu: 3 nests with stars and locks, Aviary, Shop, Settings",
+     "desc": "Main menu: 3 nests with stars and locks, coins, Sources, Sound",
      "isMenu": true,
      "isPopup": false
     },
@@ -179,31 +158,13 @@
     },
     {
      "name": "Win",
-     "desc": "Stars by moves left, leftover moves fly off as bonus birds",
+     "desc": "1 to 3 stars by moves left, coins, Next nest",
      "isMenu": false,
      "isPopup": true
     },
     {
      "name": "Out of moves",
      "desc": "Fake ad +5 moves / 900 coins +5 moves / give up",
-     "isMenu": false,
-     "isPopup": true
-    },
-    {
-     "name": "Aviary",
-     "desc": "Album of the birds collected",
-     "isMenu": false,
-     "isPopup": false
-    },
-    {
-     "name": "Shop",
-     "desc": "Mock shop: 3 coin packs at fake prices",
-     "isMenu": false,
-     "isPopup": false
-    },
-    {
-     "name": "Settings",
-     "desc": "Music, sound, credits",
      "isMenu": false,
      "isPopup": true
     }
@@ -226,6 +187,10 @@
      "desc": "Soft leaf rustle"
     },
     {
+     "event": "Tap an egg",
+     "desc": "Dull knock: it doesn't move"
+    },
+    {
      "event": "Match",
      "desc": "Light pluck, pitch rises with cascade depth"
     },
@@ -235,11 +200,11 @@
     },
     {
      "event": "Hatch",
-     "desc": "Shell pop and a single cheep"
+     "desc": "Shell pop, a cheep, wing flutter"
     },
     {
-     "event": "Fledge / bird call",
-     "desc": "Wing flutter and a bird call per colour"
+     "event": "Feather",
+     "desc": "Whoosh along the line"
     },
     {
      "event": "Win jingle",
@@ -268,10 +233,6 @@
      {
       "moment": "After L1",
       "offer": "Starter pack: 2 Feathers"
-     },
-     {
-      "moment": "Shop",
-      "offer": "3 coin packs at fake prices"
      }
     ],
     "notes": "All purchases and ads are simulated."
@@ -289,49 +250,51 @@
     "novelty": 4
    },
    "artList": [
-    "5 tiles: red berry, blue berry, green seed, yellow corn, purple plum",
-    "Egg (whole + cracked), Golden Egg",
-    "Chick (per egg colour), Golden Chick",
-    "Bird (fledge + fly), Golden Bird",
-    "3 specials: Feather, Nest Bomb, Sunburst",
-    "Nest Map + 3 nest backgrounds",
-    "Aviary album cards",
+    "5 bird tiles: yellow chick, blue songbird, green parrot, pink flamingo, grey penguin",
+    "Feather overlay (row, column)",
+    "Egg: whole, cracked",
+    "Big golden egg: whole, 1 crack, 2 cracks",
+    "Hatchling in flight: small bird, big golden bird",
+    "Nest Map + 3 mood backgrounds",
     "UI kit"
    ],
    "cutForScope": [
-    "Mother Owl booster (moved to side suggestions)"
+    "Mother Owl booster: removed (the Feather covers hard-to-reach eggs)",
+    "Chick stage and birds flying to eggs: removed to keep eggs a simple hit counter",
+    "Nest Bomb and Sunburst specials",
+    "Aviary and Shop screens"
    ],
    "references": [
     {
      "gameKey": "ccs",
      "name": "Candy Crush Saga",
-     "borrow": "Swipe match-3, shape → special mapping, out-of-moves offer",
-     "change": "Eggs and chicks are the goal pieces"
+     "borrow": "Swipe match-3, 4 in a line → striped special, out-of-moves offer",
+     "change": "Tiles are birds; the goal is hatching eggs"
     },
     {
      "gameKey": "rm",
      "name": "Royal Match",
-     "borrow": "Specials that chase goals; free failed swaps",
-     "change": "Birds fly to the nearest egg"
+     "borrow": "Fixed multi-hit blockers hit by adjacent matches; free failed swaps",
+     "change": "The blocker is the goal piece and hatches a bird"
     }
    ],
    "steals": [],
    "vids": [],
    "xray": {
     "scene": "swap",
-    "title": "Crack, hatch, fledge",
+    "title": "Crack, hatch, fly away",
     "skin": {
-     "r": "🍓",
-     "b": "🫐",
-     "g": "🫛",
-     "y": "🌽",
-     "p": "🍇"
+     "r": "🐦",
+     "b": "🦜",
+     "g": "🐤",
+     "y": "🦩",
+     "p": "🐧"
     },
     "counters": [
      {
       "k": "moves",
       "label": "moves left",
-      "v": 15
+      "v": 10
      },
      {
       "k": "eggs",
@@ -344,16 +307,6 @@
       "v": 0
      },
      {
-      "k": "chicks",
-      "label": "chicks",
-      "v": 0
-     },
-     {
-      "k": "birds",
-      "label": "birds fledged",
-      "v": 0
-     },
-     {
       "k": "gold",
       "label": "golden egg hits",
       "v": 0
@@ -362,7 +315,7 @@
     "rows": [
      {
       "id": "swipe",
-      "input": "Swipe tile",
+      "input": "Swipe bird",
       "ctx": "match shape?",
       "branches": [
        {
@@ -378,7 +331,7 @@
         "delta": {
          "moves": -1
         },
-        "say": "Three in a line clear and hit any egg beside them."
+        "say": "Three birds in a line clear and hit any egg beside them."
        },
        {
         "key": "m4",
@@ -392,37 +345,17 @@
         "delta": {
          "moves": -1
         },
-        "say": "Four in a line leave a Feather that clears its row or column.",
+        "say": "Four in a line leave a Feather that clears its row or column (from L2).",
         "from": "from Candy Crush (striped)"
        },
        {
-        "key": "mL",
-        "action": "L or T → Nest Bomb",
-        "mech": "Spawn special",
-        "recv": "Board · Specials",
-        "sys": [
-         "Clears 3×3"
-        ],
-        "fx": "matchL",
-        "delta": {
-         "moves": -1
-        },
-        "say": "An L or T leaves a Nest Bomb: a 3×3 blast that hits every egg inside.",
-        "from": "from Royal Match (TNT)"
-       },
-       {
-        "key": "m5",
-        "action": "5 in a line → Sunburst",
-        "mech": "Spawn special",
-        "recv": "Board · Specials",
-        "sys": [
-         "Clears one colour"
-        ],
-        "fx": "match5",
-        "delta": {
-         "moves": -1
-        },
-        "say": "Five in a line make a Sunburst that clears one colour (from L3)."
+        "key": "egg",
+        "action": "Swipe an egg: refused",
+        "blocked": true,
+        "button": true,
+        "fx": "nope",
+        "say": "Eggs are fixed: they shake and stay put. Match the birds around them.",
+        "sys": []
        },
        {
         "key": "none",
@@ -458,23 +391,22 @@
        },
        {
         "key": "hatch",
-        "action": "Hit 2: hatches → chick",
-        "mech": "Egg becomes a Chick tile",
-        "recv": "Board · Chicks",
+        "action": "Hit 2: hatches, bird flies away",
+        "mech": "Egg removed, cell frees",
+        "recv": "Board · Goal",
         "sys": [
-         "Chick of the egg's colour",
-         "Matchable like a tile"
+         "Bird flies off the top",
+         "Birds fall into the free cell"
         ],
         "fx": "hatch",
         "delta": {
          "cracked": -1,
-         "eggs": -1,
-         "chicks": 1
+         "eggs": -1
         },
         "needs": {
          "cracked": 1
         },
-        "say": "The second hit hatches it into a chick of the egg's colour.",
+        "say": "The second hit hatches it: the bird flies away and the cell frees.",
         "from": "twist"
        },
        {
@@ -487,63 +419,8 @@
       ]
      },
      {
-      "id": "chick",
-      "input": "Chick in a match",
-      "ctx": "eggs left?",
-      "branches": [
-       {
-        "key": "fledge",
-        "action": "Fledges → bird",
-        "mech": "Bird flies to nearest egg",
-        "recv": "Egg · Goal",
-        "sys": [
-         "Cracks that egg (1 hit)",
-         "Birds +1"
-        ],
-        "fx": "fledge",
-        "delta": {
-         "chicks": -1,
-         "birds": 1,
-         "cracked": 1
-        },
-        "needs": {
-         "chicks": 1,
-         "eggs": 1
-        },
-        "say": "The chick fledges into a bird that flies to the nearest egg and cracks it: hatching helps hatching.",
-        "from": "twist"
-       },
-       {
-        "key": "row",
-        "action": "No eggs: bird clears its row",
-        "mech": "Row clear",
-        "recv": "Board · Goal",
-        "sys": [
-         "Birds +1"
-        ],
-        "fx": "rowclear",
-        "delta": {
-         "chicks": -1,
-         "birds": 1
-        },
-        "needs": {
-         "chicks": 1,
-         "eggs": "=0"
-        },
-        "say": "With no eggs left, the bird clears its row instead."
-       },
-       {
-        "key": "nochick",
-        "action": "No chick on the board",
-        "blocked": true,
-        "fx": "nope",
-        "say": "Hatch an egg first."
-       }
-      ]
-     },
-     {
       "id": "golden",
-      "input": "Hit a golden egg",
+      "input": "Hit a big golden egg",
       "ctx": "hits so far?",
       "branches": [
        {
@@ -559,47 +436,26 @@
         "delta": {
          "gold": 1
         },
-        "say": "Golden eggs take 3 hits; the first two crack it twice.",
+        "say": "Big golden eggs take 3 hits; each match next to it adds a crack.",
         "from": "twist"
        },
        {
         "key": "third",
-        "action": "Hit 3: golden chick",
-        "mech": "Golden egg hatches",
-        "recv": "Board · Chicks",
+        "action": "Hit 3: hatches, big bird flies away",
+        "mech": "Big egg removed",
+        "recv": "Board · Goal",
         "sys": [
-         "Golden chick"
+         "Big bird flies off"
         ],
         "fx": "hatch",
         "delta": {
          "gold": "=0",
-         "chicks": 1,
          "eggs": -1
         },
         "needs": {
          "gold": 2
         },
-        "say": "The third hit hatches a golden chick."
-       },
-       {
-        "key": "gbird",
-        "action": "Golden bird: 2 eggs cracked",
-        "mech": "Golden chick fledges",
-        "recv": "2 nearest eggs",
-        "sys": [
-         "Cracks 2 eggs",
-         "Birds +1"
-        ],
-        "fx": "fledge",
-        "delta": {
-         "chicks": -1,
-         "birds": 1,
-         "cracked": 2
-        },
-        "needs": {
-         "chicks": 1
-        },
-        "say": "Match the golden chick: its bird cracks two eggs."
+        "say": "The third hit hatches it: a big golden bird flies away."
        },
        {
         "key": "solid",
@@ -619,16 +475,16 @@
         "key": "win",
         "action": "Level won",
         "mech": "Stars by moves left",
-        "recv": "Nest Map · Aviary",
+        "recv": "Nest Map",
         "sys": [
-         "Leftover moves → bonus birds",
+         "Stars by moves left",
          "Next nest unlocks"
         ],
         "fx": "win",
         "needs": {
          "eggs": "=0"
         },
-        "say": "Every goal egg hatched: leftover moves fly off as bonus birds."
+        "say": "Every goal egg hatched: stars by moves left."
        },
        {
         "key": "out",
@@ -642,9 +498,9 @@
     ],
     "tour": [
      [
+      "swipe",
       "egg",
-      "hatch",
-      "Egg still whole: needs 2 hits"
+      "Eggs can't be swiped"
      ],
      [
       "swipe",
@@ -659,14 +515,8 @@
      [
       "egg",
       "hatch",
-      "Hit 2: it hatches into a chick",
+      "Hit 2: it hatches and flies away",
       400
-     ],
-     [
-      "chick",
-      "fledge",
-      "Chick in a match → bird cracks the next egg",
-      500
      ],
      [
       "swipe",
@@ -674,36 +524,20 @@
       "4 in a line: Feather"
      ],
      [
-      "swipe",
-      "mL",
-      "L or T: Nest Bomb"
-     ],
-     [
-      "swipe",
-      "m5",
-      "5 in a line: Sunburst"
+      "golden",
+      "hit",
+      "Big golden egg: hit 1"
      ],
      [
       "golden",
       "hit",
-      "Golden egg: hit 1"
-     ],
-     [
-      "golden",
-      "hit",
-      "Hit 2: cracked twice"
+      "Hit 2"
      ],
      [
       "golden",
       "third",
-      "Hit 3: golden chick",
+      "Hit 3: big bird flies away",
       400
-     ],
-     [
-      "golden",
-      "gbird",
-      "Golden bird cracks 2 eggs",
-      500
      ],
      [
       "end",
@@ -712,14 +546,7 @@
      ]
     ]
    },
-   "playUrl": "play/egg-watch/",
-   "sideSuggestions": [
-    {
-     "name": "Mother Owl booster",
-     "desc": "Optional meter: matches charge it (+1, specials +2, full at 10); tap to crack every egg once, no move cost. Comeback tool for corner eggs. Off in the prototype; try it with ?owl=1.",
-     "status": "not in scope"
-    }
-   ]
+   "playUrl": "play/egg-watch/"
   }
  ]
 }

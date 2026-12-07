@@ -234,6 +234,7 @@ function renderForm() {
     S('verbs', 'Touch verbs (≤3)', () => strList(['verbs'], 'Verb', { max: 3 })),
     S('mechanics', 'Mechanics (exactly 3)', () => objList(['mechanics'], 'Mechanic', [{ k: 'name', label: 'Name' }, { k: 'desc', label: 'How it works', t: 'area' }])),
     S('uniq', 'Uniqueness: twist + interaction matrix', () => el('div', null, input(['twist'], 'Twist: what makes it unique', 'area', { rows: 3 }), interactionsEditor())),
+    S('side', 'Side suggestions (not in the 3 mechanics)', () => objList(['sideSuggestions'], 'Suggestion', [{ k: 'name', label: 'Name' }, { k: 'desc', label: 'Idea', t: 'area' }, { k: 'status', label: 'Status' }]), false),
     S('loops', 'Loops (seconds → minutes → level → days)', () => objList(['loops'], 'Loop', [{ k: 'scale', label: 'Scale' }, { k: 'challenge', label: 'Challenge' }, { k: 'action', label: 'Action' }, { k: 'reward', label: 'Reward' }]), false),
     S('levels', 'Levels', () => el('div', null, input(['endless'], 'Endless mode', 'checkbox'), objList(['levels'], 'Level', [{ k: 'name', label: 'Name' }, { k: 'desc', label: 'Description', t: 'area' }, { k: 'teaches', label: 'Teaches' }, { k: 'winCondition', label: 'Win condition' }, { k: 'loseCondition', label: 'Lose condition' }]))),
     S('board', 'Board', () => el('div', { class: 'grid2' }, input(['board', 'cols'], 'Columns', 'number'), input(['board', 'rows'], 'Rows', 'number'), input(['board', 'square'], 'Square board', 'checkbox'), input(['board', 'reflow'], 'Reflows for portrait + landscape', 'checkbox')), false),
@@ -323,6 +324,7 @@ function toMarkdown(p) {
   out.push('## 15. Analytics and KPIs\n', 'Playtest metrics: first-try win rate per level, average energy/moves left, where players quit.\n');
   out.push('## 16. Art and audio direction\n', '**Art list:**\n\n', ul(p.artList), '\n**Sound events:**\n\n', tbl(['Event', 'Sound'], (p.sound || []).map(s => [s.event, s.desc])));
   out.push('## 17. Scope and milestones\n', '**Cut for scope (in order):**\n\n', ul(p.cutForScope));
+  out.push('## Side suggestions (not in scope)\n', tbl(['Idea', 'Description', 'Status'], (p.sideSuggestions || []).map(x => [x.name, x.desc, x.status])));
   out.push('## Brief checklist\n', cl.map(c => `- [${c.ok ? 'x' : ' '}] ${c.label}${c.ok ? '' : ' — ' + c.hint}`).join('\n') + '\n');
   out.push('## Uniqueness: interaction matrix\n', E.length ? tbl(['×', ...E], E.map((a, i) => [a, ...E.map((bb, j) => j < i ? '·' : ((I.cells || {})[`${a}|${bb}`] ?? (I.cells || {})[`${bb}|${a}`] ?? '') || 'none')])) + `\n${interactionCount(p)} distinct interactions.\n` : '_No elements yet._\n');
   out.push('## What we steal\n', steals.length ? steals.map(s => `- **${s.steal}** (${s.game}, ${s.cat})${s.forUs?.[p.id] ? ': ' + s.forUs[p.id] : ''}. Reference: ${s.ref?.label || s.ref?.type || ''} ${refLink(s.ref) || ''} _(verified: ${s.ref?.verified || 'unverified'})_`).join('\n') + '\n' : '_Nothing attached yet._\n');
@@ -381,7 +383,7 @@ async function boot() {
   $('#stealCat').onchange = renderStealList;
   const shared = fromHash();
   if (shared) { const nid = 'S' + Date.now().toString(36); shared.id = nid; shared.key = 'concept-' + nid; shared.name = (shared.name || 'Shared concept'); store.set(KEY(nid), shared); remember(shared); load(nid, shared); status('Loaded from a share link (saved as a new concept)'); return; }
-  const first = PROPS.proposals.find(p => p.status === 'focus')?.id || PROPS.proposals[0]?.id || 'A';
+  const first = PROPS.proposals.find(p => p.status === 'focus')?.id || PROPS.proposals[0]?.id || 'D';
   const want = decodeURIComponent((location.hash.match(/p=([^&]+)/) || [])[1] || first);
   load(ORIG[want] || customs().some(c => c.id === want) ? want : first);
 }
@@ -396,7 +398,7 @@ $('#pick').onchange = e => {
 $('#btnReset').onclick = () => {
   if (!confirm(ORIG[id] ? `Reset ${P.name} to the original proposal? Your edits in this browser are lost.` : `Delete "${P.name}" from this browser?`)) return;
   store.del(KEY(id));
-  if (ORIG[id]) load(id, clone(ORIG[id])); else { store.set(CUSTOM_LIST, customs().filter(c => c.id !== id)); load(PROPS.proposals.find(p => p.status === 'focus')?.id || 'A'); }
+  if (ORIG[id]) load(id, clone(ORIG[id])); else { store.set(CUSTOM_LIST, customs().filter(c => c.id !== id)); load(PROPS.proposals.find(p => p.status === 'focus')?.id || PROPS.proposals[0]?.id || 'D'); }
   status('Reset');
 };
 $('#btnMd').onclick = () => { download(`${slug(P.name)}-gdd.md`, toMarkdown(P), 'text/markdown'); status('GDD downloaded'); };

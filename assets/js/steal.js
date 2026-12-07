@@ -26,14 +26,13 @@ async function boot() {
     if (!list.length) { board.append(el('div', { class: 'empty' }, 'Nothing matches these filters.')); return; }
     const grid = el('div', { class: 'grid' });
     list.forEach(i => {
-      const sel = el('select', { 'aria-label': 'Proposal to add to' }, ['D', 'A', 'B', 'C'].map(x => new Option('Concept ' + x, x)));
       const msg = el('span', { class: 'muted', role: 'status' });
       grid.append(el('article', { class: 'gcard stealcard' },
         el('div', { class: 'meta' }, el('i', { class: 'cdot', style: `background:${CAT_COLORS[i.cat] || 'var(--muted)'}` }), (cats.find(c => c.id === i.cat) || {}).label || i.cat, ' · ', el('a', { href: './#' + i.game }, names[i.game] || i.game)),
         el('h3', null, i.steal), i.why ? el('p', null, i.why) : null,
-        i.forUs ? el('dl', { class: 'pitchbox' }, Object.entries(i.forUs).filter(([, v]) => v).map(([k, v]) => [el('dt', null, k), el('dd', null, v)])) : null,
+        i.forUs ? el('dl', { class: 'pitchbox' }, Object.entries(i.forUs).filter(([k, v]) => v && k === 'D').map(([, v]) => [el('dt', null, 'For Egg Watch'), el('dd', null, v)])) : null,
         refChip(i.ref, { onShot: showShot }),
-        el('div', { class: 'addrow' }, sel, el('button', { class: 'btn primary', type: 'button', onclick: () => { const n = inbox.add(sel.value, i.id); msg.textContent = `Added. ${n} waiting for concept ${sel.value} in the Studio.`; } }, '＋ Add to Studio concept'), msg)));
+        el('div', { class: 'addrow' }, el('button', { class: 'btn primary', type: 'button', onclick: () => { const n = inbox.add('D', i.id); msg.textContent = `Added. ${n} waiting for Egg Watch in the Studio.`; } }, '＋ Add to Egg Watch'), msg)));
     });
     board.append(grid);
   }

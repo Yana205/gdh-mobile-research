@@ -8,29 +8,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261207b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261207c">
+<script src="assets/js/nav.js?v=20261207c" defer></script>
 </head>
 <body>
 <header class="site-head wrap">
   <div class="eyebrow">GameDevelopHer · mobile research</div>
   <h1 style="font:700 clamp(24px,4vw,34px)/1.1 var(--f-display);margin:4px 0">What to steal</h1>
   <p class="intro">Concrete ideas to copy from each game, for tech art, level progression, monetization and pop-ups, each with a reference you can check: a video timestamp, a level number, a screenshot or an article.</p>
-  <nav class="toplinks" aria-label="Site"><a href="./">← All games</a><a href="report.html">📊 Full report</a><a href="gdd.html">📄 GDD template</a><a href="sources.html">🔗 Sources</a><a href="studio.html">🛠 Concept Studio</a></nav>
 </header>
 <nav class="filters" aria-label="Filters">
   <div class="wrap">
     <div class="chips" id="cats" role="toolbar" aria-label="Category"></div>
     <div class="selrow">
       <label>Game <select id="fGame"><option value="">All games</option></select></label>
-      <label>Useful for <select id="fFor"><option value="">Any proposal</option><option value="D">D · Egg Watch (focus)</option><option value="A">A · Elementals</option><option value="B">B · Potion Pop</option><option value="C">C · Bloom Bed</option></select></label>
+      <label>Useful for <select id="fFor"><option value="">Any idea</option><option value="D">Egg Watch (our game)</option></select></label>
       <span class="muted" id="count"></span>
     </div>
   </div>
 </nav>
 <main class="wrap" id="board" tabindex="-1"><p class="muted">Loading…</p></main>
-<footer class="site-foot wrap">Data: <code>data/steal.json</code> (schema in <code>data/SCHEMA.md</code>). "＋ Add to Studio" saves the idea in this browser for the Concept Studio.</footer>
+<footer class="site-foot wrap">Data: <code>data/steal.json</code> (schema in <code>data/SCHEMA.md</code>). "＋ Add to Egg Watch" saves the idea in this browser; the Concept Studio attaches it to Egg Watch.</footer>
 <dialog class="lightbox" id="lightbox" aria-label="Screenshot"><button class="closebtn" type="button" id="lbClose" aria-label="Close">✕</button><img id="lbImg" alt=""></dialog>
-<script src="assets/js/shared.js?v=20261207b" defer></script>
-<script src="assets/js/steal.js?v=20261207b" defer></script>
+<script src="assets/js/shared.js?v=20261207c" defer></script>
+<script src="assets/js/steal.js?v=20261207c" defer></script>
 </body>
 </html>

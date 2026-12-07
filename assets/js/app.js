@@ -19,13 +19,8 @@ const ICON = {
   android: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v19l10-9.5zM15.3 13.2l2.6 2.5-11 6.3zM15.3 10.8 6.9 2l11 6.3zM19 9.1l2.4 1.4c.8.5.8 1.6 0 2l-2.4 1.4-2.8-2.4z"/></svg>',
 };
 
-let DATA, GAMES = [], open = null, filter = 'all', STEAL = { categories: [], items: [] }, PROPS = null;
+let DATA, GAMES = [], open = null, filter = 'all', STEAL = { categories: [], items: [] };
 
-/* ---------- theme ---------- */
-const themeBtn = $('#themeBtn'), THEMES = ['auto', 'light', 'dark'];
-function applyTheme(t) { if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t; themeBtn.textContent = '◐ Theme: ' + t; }
-let theme = localStorage.getItem('gdh-theme') || 'auto'; applyTheme(theme);
-themeBtn.onclick = () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % 3]; localStorage.setItem('gdh-theme', theme); applyTheme(theme); };
 
 /* ---------- lightbox ---------- */
 const lb = $('#lightbox'), lbImg = $('#lbImg');
@@ -69,45 +64,38 @@ function storeButtons(g) {
   const one = (k, label) => { const u = safeUrl(st[k]); return u ? h('a', { class: 'store', href: u, target: '_blank', rel: 'noopener', html: `${ICON[k]}<span>${label}</span>` }) : h('span', { class: 'store off', title: 'Store link not added yet', html: `${ICON[k]}<span>${label}</span>` }); };
   return h('div', { class: 'stores' }, one('ios', 'App Store'), one('android', 'Google Play'));
 }
-function pitchList(p) {
-  const dl = h('dl', { class: 'pitchbox' });
-  [['Idea', 'oneLiner'], ['Twist', 'twist'], ['Booster', 'booster'], ['Goal', 'goal'], ['Art', 'art']].forEach(([l, k]) => { if (p[k]) dl.append(h('dt', null, l), h('dd', null, p[k])); });
-  return dl;
-}
 function glanceView(g, grp) {
   const gl = g.glance || {};
   const box = h('div', { class: 'glance' });
-  if (!g.concept) box.append(storeButtons(g));
+  box.append(storeButtons(g));
   const why = gl.why?.length ? gl.why : g.takes || [];
-  if (g.concept && g.pitch) box.append(h('div', null, h('p', { class: 'subh' }, 'The pitch'), pitchList(g.pitch)));
-  else if (why.length) box.append(h('div', null, h('p', { class: 'subh' }, gl.why?.length ? 'Why it works' : 'Why it works · mechanics we take'), h('ul', { class: 'why' }, why.slice(0, 3).map(w => h('li', null, w)))));
-  if (!g.concept) {
+  if (why.length) box.append(h('div', null, h('p', { class: 'subh' }, gl.why?.length ? 'Why it works' : 'Why it works · mechanics we take'), h('ul', { class: 'why' }, why.slice(0, 3).map(w => h('li', null, w)))));
+  {
     const stats = (gl.stats || []).slice(0, 3);
     box.append(stats.length ? h('div', { class: 'stats' }, stats.map(s => h('div', { class: 'stat' }, h('b', null, s.value), h('span', null, s.label)))) : h('p', { class: 'muted', style: 'margin:0;font-size:13px' }, 'Key stats: research in progress.'));
     box.append(shotStrip(g));
   }
   box.append(mediaBlock(g));
-  const vids = vidList(g); if (vids.length) box.append(h('div', null, h('p', { class: 'subh' }, g.vidsLabel || (g.concept ? 'Inspired by' : 'Watch it played')), vidLinks(vids)));
+  const vids = vidList(g); if (vids.length) box.append(h('div', null, h('p', { class: 'subh' }, g.vidsLabel || 'Watch it played'), vidLinks(vids)));
   box.append(stealLine(g));
-  box.append(h('button', { class: 'xbtn', type: 'button', 'aria-expanded': 'false', onclick: () => go(g.key) }, g.playable ? 'Play + X-ray ▸' : 'Open X-ray ▸'));
+  box.append(h('button', { class: 'xbtn', type: 'button', 'aria-expanded': 'false', onclick: () => go(g.key) }, 'Open X-ray ▸'));
   return box;
 }
 /* ---------- what to steal ---------- */
 const catLabel = id => (STEAL.categories.find(c => c.id === id) || {}).label || id;
 function stealsFor(g) {
   const items = STEAL.items || [];
-  if (g.proposal) { const ids = new Set(g.proposal.steals || []); return items.filter(i => ids.has(i.id)); }
   return items.filter(i => i.game === g.key);
 }
 function stealLine(g) {
   const list = stealsFor(g), cats = [...new Set(list.map(i => i.cat))];
-  return h('a', { class: 'stealline' + (list.length ? '' : ' none'), href: 'steal.html' + (g.proposal ? '' : '#game=' + g.key), title: 'What to steal from this game' },
+  return h('a', { class: 'stealline' + (list.length ? '' : ' none'), href: 'steal.html#game=' + g.key, title: 'What to steal from this game' },
     h('b', null, 'Steal: '), list.length ? `${list.length} idea${list.length === 1 ? '' : 's'}` : 'no ideas yet',
     cats.map(c => h('i', { class: 'cdot', style: `background:${GDH.CAT_COLORS[c] || 'var(--muted)'}`, title: catLabel(c) })));
 }
 function stealView(g) {
   const list = stealsFor(g);
-  if (!list.length) return h('div', null, todo(g.proposal ? 'No steals attached yet. Add some in the Studio or from the Steal board.' : 'No "what to steal" items for this game yet: coming in the next research pass.'), h('a', { href: 'steal.html' }, 'Open the Steal board ↗'));
+  if (!list.length) return h('div', null, todo('No "what to steal" items for this game yet: coming in the next research pass.'), h('a', { href: 'steal.html' }, 'Open the Steal board ↗'));
   const box = h('div', { class: 'steals' });
   STEAL.categories.forEach(cat => {
     const items = list.filter(i => i.cat === cat.id); if (!items.length) return;
@@ -119,46 +107,17 @@ function stealView(g) {
   return box;
 }
 
-/* ---------- proposal cards ---------- */
-const STATUS = { recommended: 'Recommended', 'earlier-pick': 'Earlier pick', fallback: 'Low-risk fallback', 'art-light': 'Art-light option' };
-function proposalGlance(g) {
-  const p = g.proposal, box = h('div', { class: 'glance' });
-  box.append(h('p', { class: 'pitch' }, p.pitch || ''));
-  if (p.verbs?.length) box.append(h('div', null, h('p', { class: 'subh' }, `Verbs (${p.verbs.length})`), h('div', { class: 'takes' }, p.verbs.map(v => h('span', { class: 'chip verb' }, v)))));
-  if (p.mechanics?.length) box.append(h('div', null, h('p', { class: 'subh' }, `${p.mechanics.length} mechanics`), h('ol', { class: 'mechs' }, p.mechanics.map(m => h('li', null, h('b', null, m.name), ' ', h('span', { class: 'muted' }, m.desc))))));
-  if (p.twist) box.append(h('div', null, h('p', { class: 'subh' }, 'What makes it unique'), h('p', { class: 'twist' }, p.twist)));
-  if (p.loops?.length) box.append(h('div', null, h('p', { class: 'subh' }, 'Loops'), h('dl', { class: 'loops' }, p.loops.map(l => [h('dt', null, l.scale), h('dd', null, `${l.challenge} → ${l.action} → ${l.reward}`)]))));
-  const cl = GDH.checklist(p), ok = cl.filter(c => c.ok).length;
-  box.append(h('div', null, h('p', { class: 'subh' }, `Brief checklist · ${ok}/${cl.length}`), h('div', { class: 'brief' }, cl.map(c => h('span', { class: 'bc ' + (c.ok ? 'ok' : 'no'), title: c.ok ? c.label : c.hint }, (c.ok ? '✓ ' : '✗ ') + c.label)))));
-  if (p.references?.length) box.append(h('div', null, h('p', { class: 'subh' }, 'References'), h('ul', { class: 'refs' }, p.references.map(r => {
-    const onSite = r.gameKey && GAMES.some(x => x.key === r.gameKey);
-    return h('li', null, onSite ? h('a', { href: '#' + r.gameKey }, r.name) : h('b', null, r.name), r.borrow ? ` · borrow: ${r.borrow}` : '', r.change ? ` · change: ${r.change}` : '');
-  }))));
-  box.append(stealLine(g));
-  const vids = vidList(g); if (vids.length) box.append(h('div', null, h('p', { class: 'subh' }, g.vidsLabel || 'Our artifacts'), vidLinks(vids)));
-  box.append(h('div', { class: 'btnrow' },
-    h('button', { class: 'xbtn', type: 'button', 'aria-expanded': 'false', onclick: () => go(g.key) }, 'Open X-ray ▸'),
-    h('a', { class: 'xbtn alt', href: 'studio.html#p=' + encodeURIComponent(p.id) }, 'Edit in Studio ▸')));
-  if (p.gddUrl) box.lastChild.append(h('a', { class: 'xbtn alt', href: p.gddUrl }, '📄 Full GDD'));
-  if (p.playUrl) box.lastChild.append(h('a', { class: 'xbtn', href: p.playUrl }, '▶ Play prototype'));
-  return box;
-}
 
 function card(g, grp) {
   const meta = [studioOf(g), g.glance?.launched].filter(Boolean).join(' · ');
-  const c = h('article', { class: 'gcard' + (g.concept ? ' concept' : '') + (g.proposal?.status === 'focus' ? ' focus' : ''), id: g.key, 'data-key': g.key, 'aria-labelledby': 't-' + g.key },
+  const c = h('article', { class: 'gcard', id: g.key, 'data-key': g.key, 'aria-labelledby': 't-' + g.key },
     h('div', { class: 'ghead' },
       h('div', { class: 'tt' },
         h('h3', { id: 't-' + g.key, tabindex: '-1' }, g.tab),
-        h('div', { class: 'meta' }, g.proposal ? `GameDevelopHer · ${g.proposal.core || 'proposal'}` : g.concept ? 'GameDevelopHer concept' : meta),
+        h('div', { class: 'meta' }, meta),
         h('span', { class: 'genre' }, genreOf(g, grp)),
-        g.new ? h('span', { class: 'badge-new' }, 'New') : null,
-        g.playable ? h('span', { class: 'badge-play' }, 'Playable prototype') : null,
-        g.proposal ? h('span', { class: 'badge-prop' }, 'Our proposal ' + (g.proposal.id || '')) : null,
-        g.proposal?.status === 'focus' ? h('span', { class: 'badge-focus' }, '★ Focus') : null,
-        g.proposal && STATUS[g.proposal.status] ? h('span', { class: 'badge-play' }, STATUS[g.proposal.status]) : null,
-        g.concept && !g.proposal ? h('span', { class: 'badge-concept' }, 'Original idea · not a market game') : null)),
-    g.proposal ? proposalGlance(g) : glanceView(g, grp));
+        g.new ? h('span', { class: 'badge-new' }, 'New') : null)),
+    glanceView(g, grp));
   return c;
 }
 
@@ -188,8 +147,7 @@ function tabBody(id, g) {
   if (id === 'steal') return stealView(g);
   if (id === 'sources') {
     const list = [...(g.sources || []).map(s => ({ t: s.t, u: s.u, s: 'source' })), ...vidList(g)].filter(x => safeUrl(x.u));
-    const refs = g.proposal?.references?.length ? h('ul', { class: 'refs' }, g.proposal.references.map(r => h('li', null, r.gameKey && GAMES.some(x => x.key === r.gameKey) ? h('a', { href: '#' + r.gameKey }, r.name) : h('b', null, r.name), r.borrow ? ` · borrow: ${r.borrow}` : '', r.change ? ` · change: ${r.change}` : ''))) : null;
-    return list.length || refs ? h('div', null, refs, list.length ? vidLinks(list) : null) : todo('No sources yet.');
+    return list.length ? vidLinks(list) : todo('No sources yet.');
   }
 }
 function tabsView(g) {
@@ -205,12 +163,9 @@ function detailView(g) {
   const host = h('div', { class: 'player' }); d.append(host);
   return { el: d, host };
 }
-const FUN = [['Hook', 'hook'], ['Decision', 'decision'], ['Wow', 'wow'], ['Edge', 'edge'], ['Risk', 'risk']];
 function detailRest(g, d) {
   const why = g.glance?.why || [];
-  if (g.fun) { const dl = h('dl', { class: 'pitchbox' }); FUN.forEach(([l, k]) => { if (g.fun[k]) dl.append(h('dt', null, l), h('dd', { html: g.fun[k] })); }); d.append(h('div', { class: 'funbox' }, h('p', { class: 'subh' }, "Why it's fun"), dl)); }
-  if (g.concept && g.pitch) d.append(h('div', { class: 'funbox' }, h('p', { class: 'subh' }, 'Variant pitch · original idea'), pitchList(g.pitch)));
-  else if (why.length) d.append(h('div', { class: 'funbox' }, h('p', { class: 'subh' }, "Why it's fun"), h('ul', { class: 'why' }, why.map(w => h('li', null, w)))));
+  if (why.length) d.append(h('div', { class: 'funbox' }, h('p', { class: 'subh' }, "Why it's fun"), h('ul', { class: 'why' }, why.map(w => h('li', null, w)))));
   if (g.takes?.length) d.append(h('div', { class: 'takes' }, h('span', { class: 'subh', style: 'margin:0' }, 'We take →'), g.takes.map(t => h('span', { class: 'chip' }, t))));
   d.append(tabsView(g));
 }
@@ -258,22 +213,32 @@ function setFilter(id) {
   if (open && open.el.closest('.group').hidden) go('');
 }
 
+/* ---------- our game banner (data/proposals.json, first proposal) ---------- */
+function ourGame(p) {
+  const box = $('#ourgame'); if (!box || !p) return;
+  const pitch = box.querySelector('[data-f=pitch]'); if (pitch && p.pitch) pitch.textContent = p.pitch;
+  const name = box.querySelector('[data-f=name]'); if (name && p.name) name.textContent = p.name;
+  const play = box.querySelector('[data-f=play]'); if (play && p.playUrl) play.href = p.playUrl;
+  const gdd = box.querySelector('[data-f=gdd]'); if (gdd && p.gddUrl) gdd.href = p.gddUrl;
+}
+
 /* ---------- boot ---------- */
 async function boot() {
   const main = $('#groups');
   try { DATA = await (await fetch('data/games.json', { cache: 'no-cache' })).json(); }
   catch (e) { console.error(e); $('#loading').textContent = 'Could not load data/games.json.'; return; }
-  [PROPS, STEAL] = await Promise.all([GDH.json('data/proposals.json', { proposals: [] }), GDH.json('data/steal.json', { categories: [], items: [] })]);
-  STEAL.categories = STEAL.categories || []; STEAL.items = STEAL.items || [];
-  DATA.groups.forEach(grp => { if (grp.source === 'proposals.json') grp.games = (PROPS.proposals || []).map(GDH.proposalToGame); });
+  const [PROPS, steal] = await Promise.all([GDH.json('data/proposals.json', { proposals: [] }), GDH.json('data/steal.json', { categories: [], items: [] })]);
+  STEAL = steal; STEAL.categories = STEAL.categories || []; STEAL.items = STEAL.items || [];
+  ourGame((PROPS.proposals || [])[0]);
+  DATA.groups = DATA.groups.filter(grp => !grp.source && grp.games);
   $('#loading').remove();
   const chips = $('#chips');
   const chip = (id, label, n) => h('button', { class: 'chip-f', type: 'button', 'data-f': id, 'aria-pressed': String(id === 'all'), onclick: () => setFilter(id) }, label, n != null ? h('small', null, String(n)) : null);
   chips.append(chip('all', 'All', null));
   DATA.groups.forEach(grp => {
-    grp.games.forEach(g => { if (grp.concept) g.concept = true; GAMES.push(g); });
+    grp.games.forEach(g => GAMES.push(g));
     chips.append(chip(grp.id, grp.label, grp.games.length));
-    const sec = h('section', { class: 'group' + (grp.concept ? ' concept' : ''), 'data-group': grp.id, 'aria-labelledby': 'g-' + grp.id },
+    const sec = h('section', { class: 'group', 'data-group': grp.id, 'aria-labelledby': 'g-' + grp.id },
       h('header', null, h('h2', { id: 'g-' + grp.id }, grp.label), grp.blurb ? h('p', null, grp.blurb) : null));
     const grid = h('div', { class: 'grid' });
     if (!grp.games.length) grid.append(h('div', { class: 'empty' }, 'No games here yet. Research in progress.'));

@@ -9,8 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261207b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261207c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235a43e0'/%3E%3Cpath d='M9 9l14 14M23 9L9 23' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/js/nav.js?v=20261207c" defer></script>
 </head>
 <body>
 <a class="skip" href="#groups">Skip to games</a>
@@ -18,13 +19,17 @@
   <div class="eyebrow">GameDevelopHer · mobile research</div>
   <h1>Match &amp; Merge <em>X-ray</em><small>GameDevelopHer mobile research</small></h1>
   <p class="intro">Hit mobile match and merge games, understood at a glance, then X-rayed slowly: what the player taps, what the game looks up, and which systems fire.</p>
-  <nav class="toplinks" aria-label="Site">
-    <a href="gdd.html">📄 GDD template</a>
-    <a href="report.html">📊 Full report</a>
-    <a href="sources.html">🔗 Sources</a><a href="studio.html">🛠 Concept Studio</a><a href="steal.html">🧲 What to steal</a>
-    <button class="lnk" type="button" id="themeBtn" aria-label="Switch colour theme">◐ Theme: auto</button>
-  </nav>
 </header>
+<section class="wrap" aria-labelledby="og-title"><div class="ourgame" id="ourgame">
+  <div>
+    <div class="eyebrow">Our game · chosen for the 2-week brief</div>
+    <h2 id="og-title"><span data-f="name">Egg Watch</span></h2>
+    <p data-f="pitch">A Candy-Crush-style swipe match-3: crack and hatch eggs, match the chicks so they fledge into birds that crack the next egg.</p>
+    <div class="btns"><a class="primary" data-f="play" href="play/egg-watch/">▶ Play</a><a data-f="gdd" href="egg-watch.html">Overview &amp; GDD</a></div>
+  </div>
+  <a class="thumb" href="play/egg-watch/" aria-label="Play Egg Watch"><img src="play/egg-watch/wireframes/01-idle-board.png" alt="Egg Watch board wireframe" loading="lazy" width="110" height="238"></a>
+</div></section>
+<div class="wrap markethead"><h2>Market research · game X-rays</h2></div>
 <nav class="filters" aria-label="Filter by genre">
   <div class="wrap"><div class="chips" id="chips" role="toolbar" aria-label="Genre filter"></div></div>
 </nav>
@@ -39,8 +44,8 @@
   <button class="closebtn" type="button" id="lbClose" aria-label="Close">✕</button>
   <img id="lbImg" alt="">
 </dialog>
-<script src="assets/js/xray.js?v=20261207b" defer></script>
-<script src="assets/js/shared.js?v=20261207b" defer></script>
-<script src="assets/js/app.js?v=20261207b" defer></script>
+<script src="assets/js/xray.js?v=20261207c" defer></script>
+<script src="assets/js/shared.js?v=20261207c" defer></script>
+<script src="assets/js/app.js?v=20261207c" defer></script>
 </body>
 </html>

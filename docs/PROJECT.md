@@ -5,66 +5,73 @@ Repo: https://github.com/Yana205/gdh-mobile-research
 
 ## What the site is
 
-GameDevelopHer's public research site for a 2-week Unity Android game project (brief: 3 levels or endless, 3 mechanics, win + lose states, menu, pop-ups, sound, square board that reflows for portrait and landscape).
+GameDevelopHer's public site for a 2-week Unity Android game project (brief: 3 levels or endless, 3 mechanics, win + lose states, menu, pop-ups, sound, square board that reflows for portrait and landscape). **We chose Egg Watch** (swipe match-3, egg → chick → bird). The site has two halves, mirrored in the shared top navigation (`assets/js/nav.js`):
 
-1. **Market games, X-rayed** (`index.html`): each hit match/merge game has a glance card (stores, why it works, stats, screenshots, video) and an X-ray: a board stand-in where every player input sends a signal through *input → lookup → action → mechanic → receivers → systems*.
-2. **Our proposals** (top of `index.html`): **D Egg Watch (current focus: swipe match-3, egg → chick → bird, 3-level progression, art concepts in progress)**, A Elementals (earlier pick), B Potion Pop (low-risk fallback), C Bloom Bed (art-light). Built from `data/proposals.json`. Egg Watch's full GDD page is `egg-watch.html` ← `data/egg-watch.md`.
-3. **Concept Studio** (`studio.html`): edit a proposal into a full game, with a live X-ray preview, brief checklist, uniqueness matrix and steal library; export GDD Markdown, JSON or a share link.
-4. **What to steal** (`steal.html` + a tab in every X-ray): concrete ideas to copy, each with a checkable reference (video timestamp, level, screenshot, article).
-5. **Report / GDD / Sources** pages render Markdown from `data/`.
+| Nav group | Page | What |
+|---|---|---|
+| **Our game · Egg Watch** | `egg-watch.html` | Proposal hub: renders `data/egg-watch.md` with an auto table of contents (anchors = slugified `##` headings, e.g. `#wireframes-and-art`), big ▶ Play button |
+| | `play/egg-watch/` | Playable prototype (owned by the coordinator; see the section below) |
+| | `egg-watch.html#wireframes-and-art` | Wireframes & art section of the GDD |
+| | `studio.html` | Concept Studio: edit Egg Watch's structured design (`data/proposals.json`), live X-ray preview, brief checklist, steal library, GDD/JSON/share-link export |
+| **Market research** | `index.html` | Egg Watch banner on top, then 15 hit games: glance cards + X-ray detail (tabs: Core loop flow, Rules, Screens, Monetization, What to steal, Sources) |
+| | `steal.html` | What to steal: 199 ideas with checkable references, filters (category, game, "useful for Egg Watch") |
+| | `report.html` | Research report (`data/report.md`) |
+| | `gdd.html` | Match-3 GDD template (`data/gdd.md`) |
+| | `sources.html` | Every source from games.json, the report and the GDD guide |
+
+**Removed on Dec 7** (decision: "we chose the GDD game"): proposals A Elementals, B Potion Pop, C Bloom Bed, the "Our merge game" and "Our concepts" groups (b1–b4 idea cards, v1–v4 playable bird variants incl. Rising Flock) and their engine code (Elementals demo, PlayGrid, bird variants). **There is no archive page: git history is the archive** (last commit with them: `ce9e10c`).
 
 ## File map
 
 | path | what |
 |---|---|
-| `index.html`, `assets/js/app.js` | Home: genre filter, glance cards, proposal cards, in-place X-ray detail with tabs (Core loop flow, Rules, Screens, Monetization, What to steal, Sources), deep links `#key`, lightbox |
-| `assets/js/xray.js` | Engine (`window.XR`): X-ray diagram, scenes (grid, merge, tray, place, playable grid), hand-coded demos (Match Masters, Travel Town, Elementals, 4 bird variants), player controller |
-| `assets/js/shared.js` | `window.GDH`: proposal → card, brief checklist, X-ray validation, steal reference chips, steal inbox (localStorage) |
+| `assets/js/nav.js` | The one shared top navigation (edit the `NAV` list) + colour-theme toggle; injected on every page except `play/` |
+| `index.html`, `assets/js/app.js` | Home: Egg Watch banner (from `data/proposals.json`), genre filter, glance cards, X-ray detail, deep links `#key`, lightbox |
+| `assets/js/xray.js` | Engine (`window.XR`): X-ray diagram, scenes (grid, merge, tray, place), hand-coded demos (Match Masters, Travel Town), player controller |
+| `assets/js/shared.js` | `window.GDH`: proposal → game, brief checklist, X-ray validation, steal reference chips, steal inbox (localStorage) |
 | `studio.html`, `assets/js/studio.js`, `assets/css/studio.css` | Concept Studio |
 | `steal.html`, `assets/js/steal.js` | Steal board |
-| `report.html`, `gdd.html`, `egg-watch.html`, `sources.html` | Markdown pages (marked from jsDelivr) and the sources list |
-| `assets/css/site.css` | All shared styles, light/dark |
-| `data/games.json` | Market games + concept X-rays (schema: `data/SCHEMA.md`) |
-| `data/proposals.json` | Proposals A/B/C |
-| `data/steal.json` | What-to-steal items (empty until the research pass fills it) |
-| `data/report.md`, `data/gdd.md`, `data/egg-watch.md`, `data/sources-extra.md` | Markdown content (`egg-watch.md` is a placeholder until the coordinator adds the definitive GDD) |
+| `egg-watch.html`, `report.html`, `gdd.html`, `sources.html` | Markdown pages (marked from jsDelivr) and the sources list |
+| `assets/css/site.css` | Shared styles, light/dark, nav, banner, hub |
+| `data/games.json` | 15 market games (schema: `data/SCHEMA.md`) |
+| `data/proposals.json` | Our game: one proposal, D · Egg Watch (incl. `sideSuggestions`) |
+| `data/steal.json` | What-to-steal items; `forUs` only has `D` |
+| `data/egg-watch.md`, `data/report.md`, `data/gdd.md`, `data/sources-extra.md` | Markdown content |
+| `play/egg-watch/`, `tools/egg-watch-*.py` | Playable prototype, wireframes and its tools (coordinator-owned) |
 
 ## Data files and who fills them
 
 | file | filled by | notes |
 |---|---|---|
-| `data/games.json` | research passes (glance/details/sources), engine edits (rows/tour) | **Hand-edited source of truth.** It was first generated by build scripts outside the repo; never regenerate it (a regeneration once reverted other people's stat edits). Edit in place and run the checks below. |
-| `data/proposals.json` | the team, via the Studio's "Submit to repo" | B and C sound lists, levels' win/lose text and art lists were drafted from the 3-concept summary; review them. |
-| `data/steal.json` | research pass (YouTube timestamps, level numbers, screenshots) | Every item needs a `ref.verified` value; `unverified` shows in amber. |
-| `data/report.md`, `data/gdd.md` | research report and GDD guide | |
+| `data/games.json` | research passes, engine edits | **Hand-edited source of truth.** Never regenerate it from old build scripts (a regeneration once reverted other people's stat edits). |
+| `data/proposals.json` | the team, via the Studio's "Submit to repo" | Keep it in sync with `data/egg-watch.md` (levels, mechanics). |
+| `data/egg-watch.md` | coordinator / design | The definitive Egg Watch GDD. Keep a `## Wireframes and art` heading so the nav link `#wireframes-and-art` lands. |
+| `data/steal.json` | research pass | Every item needs `ref.verified`; `unverified` shows in amber. |
 
 ## How to
 
+- **Change the menu**: edit `NAV` in `assets/js/nav.js` (all pages update).
 - **Add a market game**: copy a game of the same `scene` in `data/games.json`, follow `data/SCHEMA.md` (valid `fx` per scene, tour keys, counters declared). Fill `glance`, `details`, `sources`.
-- **Add a steal item**: append to `items` in `data/steal.json` with an `id` like `rm-07`, `game` = games.json key, `cat`, `steal` (≤90 chars), `why`, `forUs` {A,B,C}, `ref`. It shows up in the game's "What to steal" tab, the glance card count, the Steal board and the Studio library.
-- **Edit a proposal**: Studio → edit → "⇪ Submit to repo" (copies the full proposals.json, opens GitHub's editor) or "⬇ JSON". New proposals need a unique `id` and `key`.
-- **Add a scene / fx**: implement it in `xray.js` (scene function + `runFx` case + `FX` list), document in `SCHEMA.md`; the Studio's fx dropdowns read `XR.FX` automatically.
+- **Add a steal item**: append to `items` in `data/steal.json` (`id` like `rm-07`, `game`, `cat`, `steal` ≤90 chars, `why`, `forUs: {"D": "..."}` or `{}`, `ref`).
+- **Edit Egg Watch's structured design**: Studio → edit → "⇪ Submit to repo" or "⬇ JSON".
+- **Release**: bump the `?v=` cache-bust tags on every page: `sed -i 's/v=20261207c/v=NEW/g' *.html`.
 
 ## Test commands
 
 ```bash
-python3 -m json.tool data/games.json > /dev/null && python3 -m json.tool data/proposals.json > /dev/null && python3 -m json.tool data/steal.json > /dev/null
-node --check assets/js/xray.js assets/js/app.js assets/js/shared.js assets/js/studio.js assets/js/steal.js
+for f in data/*.json; do python3 -m json.tool "$f" > /dev/null || echo "BAD $f"; done
+for f in assets/js/*.js; do node --check "$f"; done
 python3 -m http.server 8765   # then open http://localhost:8765/
 ```
 
-Playwright suites used so far live outside the repo (`/home/claude/tools/test_site_v2.py`, `test_v3.py` in the build session). They open every game, run each walk-through at speed 0.12, check console errors, test 360/375/1280 px overflow, and test the Studio (edit → preview, checklist, MD export, share link round trip, steal inbox). External CDNs (fonts, jsDelivr, ytimg, mzstatic) were blocked in that sandbox and routed to local copies or aborted.
+Playwright suites live outside the repo in the build sessions (`/home/claude/tools/test_v4.py` this round): every page at 375 and 1280 px with 0 console errors and no horizontal scroll, nav highlight and mobile menu, every market game's walk-through, Studio opens D with 9/9, Steal filter. External CDNs (fonts, jsDelivr, ytimg, mzstatic) were blocked in that sandbox and routed to local copies or aborted.
 
 ## Open TODOs
 
-- **Egg Watch (focus)**: replace the `data/egg-watch.md` placeholder with the definitive GDD; art concepts; tune the 3-level progression (L1 Hatchery 25 moves / 4 eggs, L2 Meadow 22 / 6, L3 Storm Ridge 20 / 8 incl. 2 Golden Eggs). The site's X-ray is a data-driven stand-in: eggs, chicks and birds are counters plus icon effects, not real tiles. A faithful playable needs a PlayGrid variant (`assets/js/xray.js`, see `VARIANT_DEFS.v2`, which already has 2-hit eggs that hatch) extended with matchable chicks, birds that seek the nearest egg, and the Owl meter.
-
-- Fill `data/steal.json` (research pass). The UI is ready and shows empty states.
-- Screenshot URLs from mzstatic could not be checked from the build sandbox; broken ones hide themselves. Check them on the live site.
-- Elementals' board is 5×6, so the Studio checklist flags "square board" ✗ for proposal A. Decide: switch to 6×6, or confirm a non-square board is acceptable.
-- Proposals B and C: X-ray rows, levels and sound lists were written from the 3-concept summary; the team should review them in the Studio.
-- The Elementals card uses the hand-coded demo; its data rows in proposals.json are a simplified mirror for the Studio preview. Keep them in sync if the design changes.
-- Script/style links carry ?v=<date> cache-bust tags; bump them on every release (sed one-liner in this file's history).
+- Egg Watch's site X-ray (Studio preview) is a data-driven stand-in on a 6×6 grid: eggs, chicks and birds are counters plus icon effects. The real thing is `play/egg-watch/`.
+- `data/egg-watch.md` needs a `## Wireframes and art` heading for the nav anchor (owned by the coordinator).
+- 42 steal items are about 6 reference games that were picked for the removed proposals (Triple Town 9, Tile Busters 8, Triple Match 3D 7, Little Alchemy 2 7, 2048 6, Zen Match 5; listed in `steal.json` `refGames`). They stay on the Steal board as market ideas; their A/B/C `forUs` notes and `refGames[].for` tags were removed. Decide whether to keep them.
+- Screenshot URLs from mzstatic could not be checked from the build sandbox; broken ones hide themselves.
 
 ## Egg Watch playable prototype (play/egg-watch/)
 - One self-contained file: `play/egg-watch/index.html` (no libraries). Levels are the `LEVELS` array at the top of the script: colours, moves, goal, eggs (row, col, colour, gold), enabled specials, Owl on/off.

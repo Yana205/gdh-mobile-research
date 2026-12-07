@@ -367,7 +367,7 @@ function TrayScene(root, opt = {}) {
   return T;
 }
 
-/* ---------- place & merge-3 garden (Bloom Bed, Triple Town style): grid + 2-seed queue + snails ---------- */
+/* ---------- place & merge-3 garden (Triple Town style; no game uses it now, kept for Studio concepts): grid + 2-seed queue + snails ---------- */
 function PlaceScene(root, opt = {}) {
   const N = Math.max(4, Math.min(7, +opt.size || 5)), P = 100 / N, TIERS = opt.tiers || ['🌱', '🌿', '🌷', '🌳', '🏡'], SNAIL = '🐌', STONE = '🪨';
   const col = h('div', 'placecol'); root.append(col);
@@ -691,532 +691,7 @@ function travelTown(sp) {
   };
 }
 
-/* =====================================================================
-   ELEMENTALS: our 2-week solo merge game (hand-tuned, restored from the artifact)
-   ===================================================================== */
-function elementals(sp) {
-  let S, B, hud, root, skinKey = 'A';
-  const SKINS = {
-    A: { name: 'Elementals', src: { e: '💎', color: '#7a5cf0' }, boost: { n: 'Storm' }, fuse: 'Steam', orderer: '⛩️', chains: {
-      a: { color: '#ef6b3a', items: [{ e: '✨', n: 'Spark' }, { e: '🔥', n: 'Flame' }, { e: '☄️', n: 'Blaze' }, { e: '🌋', n: 'Inferno' }] },
-      b: { color: '#3b8fe8', items: [{ e: '💧', n: 'Drop' }, { e: '💦', n: 'Stream' }, { e: '🌊', n: 'Wave' }, { e: '🌀', n: 'Whirlpool' }] },
-      c: { color: '#a27a4c', items: [{ e: '🪨', n: 'Pebble' }, { e: '🧱', n: 'Rock' }, { e: '⛰️', n: 'Boulder' }, { e: '🏔️', n: 'Mountain' }] },
-      fx: { color: '#d14fc0', items: [{ e: '♨️', n: 'Steam' }] } } },
-    B: { name: 'Botanics', src: { e: '👝', color: '#4caf6a' }, boost: { n: 'Rain' }, fuse: 'Blossom tree', orderer: '🐝', chains: {
-      a: { color: '#e86aa0', items: [{ e: '🌰', n: 'Seed' }, { e: '🌱', n: 'Sprout' }, { e: '🌷', n: 'Bud' }, { e: '🌸', n: 'Bloom' }] },
-      b: { color: '#47a85a', items: [{ e: '☘️', n: 'Sprig' }, { e: '🌿', n: 'Fern' }, { e: '🪴', n: 'Bush' }, { e: '🌳', n: 'Tree' }] },
-      c: { color: '#c77c3c', items: [{ e: '🟤', n: 'Spore' }, { e: '🍄', n: 'Button' }, { e: '⛱️', n: 'Cap' }, { e: '💫', n: 'Fairy ring' }] },
-      fx: { color: '#d14fc0', items: [{ e: '🎋', n: 'Blossom tree' }] } } },
-  };
-  const FULL = 6, MOVES = 20;
-  const rows = [
-    { id: 'src', input: 'Tap source', ctx: 'moves? free cell?', branches: [
-      { key: 'spawn', from: 'from Travel Town', action: 'Spawn', mech: 'Generate item', recv: 'Board · Moves', sys: ['Moves −1 per tap', 'Drop: 3 chains, level 1'] },
-      { key: 'no', blocked: true, action: 'Blocked: board full' }] },
-    { id: 'drag', input: 'Drag item', ctx: "what's under it?", branches: [
-      { key: 'twin', from: 'from Travel Town', action: 'Onto twin', mech: 'Merge 2 → next level', recv: 'Item · Booster meter', sys: ['Chain: 4 levels', 'Charge +1 per merge'] },
-      { key: 'big', from: 'from Match Masters', action: 'Twin makes top level', mech: 'Big merge', recv: 'Moves', sys: ['Bonus +1 move', 'Juice: burst + shake'] },
-      { key: 'fuse', from: 'stretch', action: 'Top + other top', mech: 'Fusion', recv: 'New item', sys: ['2 tops → 1 fusion', 'Big order needs a fusion'] },
-      { key: 'none', blocked: true, action: 'No twin: snaps back' }] },
-    { id: 'boost', input: 'Tap booster', ctx: 'meter full?', branches: [
-      { key: 'ok', from: 'from Match Masters', action: 'Unleash', mech: 'Theme power', recv: 'Board', sys: ['Free action, no move', 'Effect: level up 3 items'] },
-      { key: 'no', blocked: true, action: 'Blocked: not charged' }] },
-    { id: 'order', input: 'Tap order', ctx: 'item on board?', branches: [
-      { key: 'ok', from: 'from Travel Town', action: 'Deliver', mech: 'Complete order', recv: 'Order · Level goal', sys: ['Orders: 3 per level', 'Win: all done → stars'] },
-      { key: 'no', blocked: true, action: 'Missing: keep merging' }] },
-  ];
-  const ORD = [{ chain: 'a', lvl: 2 }, { chain: 'c', lvl: 2 }, { chain: 'fx', lvl: 1 }];
-  const sk = () => SKINS[skinKey];
-  function sync() {
-    hud.moves.set(S.moves); hud.meter.set(S.charge); hud.meter.label.textContent = sk().boost.n + ' · +1 per merge';
-    hud.orders.forEach((o, i) => { const it = sk().chains[ORD[i].chain].items[ORD[i].lvl - 1]; o.children[0].textContent = sk().orderer; o.children[1].textContent = it.e; o.title = it.n; o.classList.toggle('done', S.done[i]); });
-  }
-  const findOrder = () => { for (let i = 0; i < ORD.length; i++) { if (S.done[i]) continue; const it = B.items.find(x => x.chain === ORD[i].chain && x.lvl === ORD[i].lvl); if (it) return [i, it]; } return null; };
-  const juice = it => { const [x, y] = centerIn(root, it.el); burst(root, x, y); shake(root); };
-  const big = top => ({ key: 'big', say: 'Level-3 twins make a <b>top-level</b> item: big merge, <b>+1 bonus move</b> and a juicy burst.', fx: async () => { const it = await B.merge(pick(top)); juice(it); S.moves++; S.charge++; sync(); } });
-  const inputs = [
-    { row: 'src', name: 'Tap source', choices: [{ label: 'Tap', key: 'spawn', go: () => S.moves > 0 && B.empty().length
-      ? { key: 'spawn', say: 'Energy becomes a <b>move budget</b>: each tap costs 1 of 20 moves and drops a level-1 item.', fx: async () => { S.moves--; sync(); await B.spawn(1); } }
-      : { key: 'no', say: 'Board full or out of moves.', fx: async () => {} } }] },
-    { row: 'drag', name: 'Drag item', choices: [
-      { label: 'onto twin', key: 'twin', go: () => { const p = B.pairs(a => a.chain !== 'fx' && a.lvl < 3), top = B.pairs(a => a.chain !== 'fx' && a.lvl === 3);
-        if (p.length) return { key: 'twin', say: 'Merge twins up a 4-level chain. Every merge adds <b>+1 charge</b> to the booster.', fx: async () => { await B.merge(pick(p)); S.charge++; sync(); } };
-        if (top.length) return big(top);
-        return { key: 'none', say: 'No twins on the board. Tap the source.', fx: async () => {} }; } },
-      { label: 'makes top', key: 'big', go: () => { const top = B.pairs(a => a.chain !== 'fx' && a.lvl === 3); return top.length ? big(top) : { key: 'none', say: 'No level-3 twins right now, so it snaps back.', fx: async () => {} }; } },
-      { label: 'top + top', key: 'fuse', go: () => { const tops = B.items.filter(x => x.lvl === 4 && x.chain !== 'fx'); const a = tops[0], b = tops.find(x => x.chain !== a?.chain); return a && b
-        ? { key: 'fuse', say: `Stretch: two different top items <b>fuse</b> into ${sk().fuse}. The big order needs it.`, fx: async () => { a.el.classList.add('lifted'); a.el.style.left = b.el.style.left; a.el.style.top = b.el.style.top; await wait(320); B.remove(a); b.chain = 'fx'; b.lvl = 1; B.paint(b); b.el.classList.add('bump'); juice(b); } }
-        : { key: 'none', say: 'Fusion needs two different top-level items.', fx: async () => {} }; } },
-      { label: 'onto other', key: 'none', go: () => { const a = B.items[0], b = B.items.find(x => x.chain !== a.chain || x.lvl !== a.lvl); return { key: 'none', say: 'Not a twin: it <b>snaps back</b>. No move spent.', fx: () => B.snap(a, b) }; } }] },
-    { row: 'boost', name: 'Tap booster', choices: [{ label: 'Unleash', key: 'ok', go: () => S.charge >= FULL
-      ? { key: 'ok', say: `The meter is full: <b>${sk().boost.n}</b> levels up 3 items. Free action.`, fx: async () => { B.zap(3); S.charge = 0; sync(); await wait(500); } }
-      : { key: 'no', say: `Not charged (${S.charge}/${FULL}). Every merge adds one.`, fx: async () => shake(hud.meter) } }] },
-    { row: 'order', name: 'Tap order', choices: [{ label: 'Deliver', key: 'ok', go: () => { const f = findOrder(); return f
-      ? { key: 'ok', say: 'The altar takes the item. <b>3 orders per level</b>: finish before moves run out.', fx: async () => { const [i, it] = f; await B.fly(it, hud.orders[i]); S.done[i] = true; hud.orders[i].classList.add('hit'); sync(); if (S.done.every(Boolean)) { const st = S.moves >= 14 ? 3 : S.moves >= 8 ? 2 : 1; await banner(root, `Level clear ${'★'.repeat(st)}${'☆'.repeat(3 - st)}<small>${S.moves} moves left → stars</small>`, 1600); } } }
-      : { key: 'no', say: 'No order item on the board yet. Keep merging.', fx: async () => {} }; } }] },
-  ];
-  const tour = [['src', 0, 'Tap source → costs 1 move, drops an item'], ['drag', 0, 'Merge twins → next level, booster +1'], ['boost', 0, 'Meter not full yet → blocked', 300], ['drag', 1, 'Level-3 twins → top level: bonus move + juice', 500], ['drag', 1, 'Another big merge'], ['boost', 0, 'Meter full → Storm levels up 3 items', 400], ['drag', 2, 'Stretch: two tops fuse', 400], ['order', 0, 'Deliver to the altar'], ['drag', 3, 'Not a twin → snaps back']];
-  return {
-    key: sp.key, rows, inputs, tour: resolveTour(tour, inputs), title: 'Our 2-week game, X-rayed',
-    intro: 'Solo merge puzzle with a move budget, a charge-up booster and orders as level goals. Flip the skin: same rules, Botanics.',
-    mount(r) {
-      root = r; S = { moves: MOVES, charge: 4, done: ORD.map(() => false) };
-      B = MergeBoard(r, { cols: 6, rows: 5, max: 4, drop: ['a', 'b', 'c'], skin: sk });
-      [['a', 3, 1, 1], ['a', 3, 2, 3], ['b', 3, 4, 1], ['b', 3, 5, 3], ['c', 1, 1, 3], ['c', 1, 3, 4], ['a', 1, 3, 0], ['b', 2, 2, 0], ['b', 2, 4, 4]].forEach(([c, l, x, y]) => B.add(c, l, x, y));
-      const H = h('div', 'hud');
-      const skin = h('div', 'skin'); ['A', 'B'].forEach(k => { const b = h('button', k === skinKey ? 'on' : '', SKINS[k].name); b.type = 'button'; b.setAttribute('aria-pressed', String(k === skinKey)); b.onclick = () => { skinKey = k; skin.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }); B.skin(); sync(); }; skin.append(b); });
-      hud = { moves: pill('moves left', MOVES), meter: meter('', FULL) };
-      const ol = h('div', 'orders'); hud.orders = ORD.map(() => { const d = h('div', 'order'); d.append(h('span'), h('span')); ol.append(d); return d; });
-      H.append(skin, hud.moves, hud.meter, h('span', 'tiny', 'orders · 3 per level'), ol); r.append(H); sync();
-    },
-  };
-}
-
-/* =====================================================================
-   PLAYABLE GRID: real swap match-3 / tap-blast with specials, eggs, chicks (restored)
-   ===================================================================== */
-function PlayGrid(root, cfg) {
-  const N = cfg.N || 7, COL = ['r', 'b', 'g', 'y', 'p'], P = 100 / N, up = cfg.gravity === 'up', blast = cfg.mode === 'blast';
-  const board = h('div', 'board play skinned' + (blast ? ' cube' : '') + (cfg.rising ? ' rising' : '')); board.style.aspectRatio = '1'; root.append(board);
-  let grid = [], sel = null, drag = null, suppress = false;
-  const byEl = new WeakMap();
-  const G = { board, busy: false };
-  const at = (c, r) => (c >= 0 && c < N && r >= 0 && r < N) ? grid[c][r] : null;
-  const nb = t => [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dc, dr]) => at(t.col + dc, t.row + dr)).filter(Boolean);
-  const matchable = t => t && (t.t === 'n' || (t.t === 'sp' && t.sp !== 'rainbow'));
-  const swappable = t => t && (t.t === 'n' || t.t === 'sp');
-  const SPM = { row: blast ? '➶' : '⇆', bomb: '✸' };
-  const newEv = () => ({ kind: null, cleared: {}, cracked: 0, hatched: 0, freed: 0, specials: 0, cascades: 0, size: 0 });
-  function paint(t) {
-    const e = t.el; e.className = 'gem' + (t.t === 'egg' ? ' blk' + (t.hp < 2 ? ' cracked' : '') : t.t === 'chick' ? ' chick' : ' g-' + (t.c || 'p')) + (t === sel ? ' sel' : '');
-    let s = e.querySelector('.e'); if (!s) { s = h('span', 'e'); e.append(s); }
-    s.textContent = t.t === 'egg' ? '🥚' : t.t === 'chick' ? '🐣' : t.sp === 'rainbow' ? '🌈' : cfg.skin[t.c];
-    if (t.t === 'sp' && t.sp !== 'rainbow') e.dataset.sp = SPM[t.sp]; else if (t.t === 'egg' && t.hp < 2) e.dataset.sp = '✕'; else delete e.dataset.sp;
-  }
-  const pos = (t, r = t.row) => { t.el.style.left = t.col * P + '%'; t.el.style.top = r * P + '%'; };
-  function make(t, fromRow) { const e = h('div'); e.style.width = e.style.height = P + '%'; t.el = e; byEl.set(e, t); paint(t); pos(t, fromRow ?? t.row); board.append(e); return t; }
-  const tile = (c, r, color) => ({ t: 'n', c: color, col: c, row: r });
-  function swapArr(a, b) { grid[a.col][a.row] = b; grid[b.col][b.row] = a; [a.col, b.col] = [b.col, a.col]; [a.row, b.row] = [b.row, a.row]; }
-  function runs() {
-    const out = [];
-    for (let pass = 0; pass < 2; pass++) for (let a = 0; a < N; a++) {
-      let i = 0;
-      while (i < N) {
-        const t = pass ? at(a, i) : at(i, a); if (!matchable(t)) { i++; continue; }
-        let j = i + 1; while (j < N) { const u = pass ? at(a, j) : at(j, a); if (!matchable(u) || u.c !== t.c) break; j++; }
-        if (j - i >= 3) { const cells = []; for (let k = i; k < j; k++) cells.push(pass ? at(a, k) : at(k, a)); out.push({ cells, dir: pass ? 'v' : 'h' }); }
-        i = j;
-      }
-    }
-    return out;
-  }
-  G.options = () => {
-    const out = [];
-    for (let c = 0; c < N; c++) for (let r = 0; r < N; r++) for (const [dc, dr] of [[1, 0], [0, 1]]) {
-      const a = at(c, r), b = at(c + dc, r + dr); if (!swappable(a) || !swappable(b)) continue;
-      if (a.t === 'sp' || b.t === 'sp') { out.push({ a, b, s: 6 }); continue; }
-      swapArr(a, b); const s = runs().reduce((m, x) => Math.max(m, x.cells.length), 0); swapArr(a, b); out.push({ a, b, s });
-    }
-    return out;
-  };
-  const hasMove = () => G.options().some(o => o.s > 0);
-  function flood(t) { const out = [t], seen = new Set(out); for (let i = 0; i < out.length; i++) nb(out[i]).forEach(n => { if (!seen.has(n) && n.t === 'n' && n.c === t.c) { seen.add(n); out.push(n); } }); return out; }
-  G.groups = () => { const seen = new Set(), out = []; grid.flat().forEach(t => { if (t && t.t === 'n' && !seen.has(t)) { const g = flood(t); g.forEach(x => seen.add(x)); out.push(g); } }); return out; };
-  const commonColor = () => { const n = {}; grid.flat().forEach(t => { if (t?.t === 'n') n[t.c] = (n[t.c] || 0) + 1; }); return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] || 'r'; };
-  G.init = blockers => {
-    board.querySelectorAll('.gem').forEach(e => e.remove());
-    for (let tries = 0; tries < 30; tries++) {
-      grid = [...Array(N)].map(() => Array(N).fill(null));
-      (blockers || []).forEach(b => { grid[b.col][b.row] = { ...b }; });
-      for (let c = 0; c < N; c++) for (let r = cfg.rising ? N - cfg.rising : 0; r < N; r++) if (!grid[c][r]) {
-        let col, k = 0; do { col = pick(COL); k++; } while (k < 20 && !blast && ((at(c - 1, r)?.c === col && at(c - 2, r)?.c === col) || (at(c, r - 1)?.c === col && at(c, r - 2)?.c === col)));
-        grid[c][r] = tile(c, r, col);
-      }
-      if (blast || hasMove()) break;
-    }
-    grid.flat().filter(Boolean).forEach(t => make(t));
-  };
-  // what a special clears
-  function area(t) {
-    const out = [];
-    if (t.sp === 'row') { const b = h('div', 'beam'); Object.assign(b.style, { left: 0, right: 0, top: t.row * P + '%', height: P + '%' }); board.append(b); setTimeout(() => b.remove(), 600); for (let c = 0; c < N; c++) out.push(at(c, t.row)); }
-    else if (t.sp === 'bomb') { const b = h('div', 'ring'); Object.assign(b.style, { left: (t.col - 1) * P + '%', top: (t.row - 1) * P + '%', width: 3 * P + '%', height: 3 * P + '%' }); board.append(b); setTimeout(() => b.remove(), 600); for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) out.push(at(t.col + i, t.row + j)); }
-    else if (t.sp === 'rainbow') { const c = t.rc || commonColor(); grid.flat().forEach(x => { if (x && x.t === 'n' && x.c === c) { x.el.classList.add('sel'); out.push(x); } }); }
-    return out.filter(Boolean);
-  }
-  async function clearStep(set, spm, ev) {
-    const all = new Set(set), q = [...set];
-    while (q.length) { const t = q.pop(); if (t.t === 'sp' && !t.fired && !(spm && spm.has(t))) { t.fired = true; ev.specials++; for (const x of area(t)) if (!all.has(x)) { all.add(x); q.push(x); } } }
-    const hits = new Set();
-    all.forEach(t => { if (t.t === 'egg') { hits.add(t); return; } if (t.t === 'chick') return; nb(t).forEach(n => { if (n.t === 'egg') hits.add(n); }); });
-    const gone = [...all].filter(t => (t.t === 'n' || t.t === 'sp') && !(spm && spm.has(t)));
-    gone.forEach(t => { if (t.c) ev.cleared[t.c] = (ev.cleared[t.c] || 0) + 1; t.el.classList.add('pop'); });
-    if (spm) spm.forEach((sp, t) => { t.t = 'sp'; t.sp = sp; if (sp === 'rainbow') t.c = null; paint(t); });
-    await wait(240);
-    gone.forEach(t => { t.el.remove(); grid[t.col][t.row] = null; });
-    const next = new Set(), hatched = [];
-    hits.forEach(e => { if (grid[e.col][e.row] !== e) return; e.hp--; if (e.hp <= 0) { ev.hatched++; hatched.push(e); } else { ev.cracked++; paint(e); shake(e.el); } });
-    if (hatched.length) {
-      hatched.forEach(e => { e.el.querySelector('.e').textContent = '🐣'; e.el.classList.add('chick'); const [x, y] = centerIn(root, e.el); burst(root, x, y, ['#ffd43b', '#fff3bf', '#f08c00']); });
-      await wait(380);
-      hatched.forEach(e => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const x = at(e.col + i, e.row + j); if (x && x !== e && (x.t === 'n' || x.t === 'sp')) next.add(x); } e.el.classList.add('pop'); grid[e.col][e.row] = null; setTimeout(() => e.el.remove(), 250); });
-    }
-    return next;
-  }
-  async function gravity() {
-    let moved = false;
-    if (cfg.rising) { // no refill: the stack only grows from the bottom
-      for (let c = 0; c < N; c++) { const keep = grid[c].filter(Boolean), miss = N - keep.length; keep.forEach((t, i) => { if (t.row !== miss + i) moved = true; t.row = miss + i; }); grid[c] = [...Array(miss).fill(null), ...keep]; }
-      if (moved) { await frame(); grid.forEach(col => col.forEach(t => t && pos(t))); await wait(300); }
-      return;
-    }
-    for (let c = 0; c < N; c++) {
-      const keep = grid[c].filter(Boolean), miss = N - keep.length; if (!miss) continue; moved = true;
-      const add = []; for (let i = 0; i < miss; i++) { const r = up ? keep.length + i : i; add.push(make(tile(c, r, pick(COL)), up ? N + i : i - miss)); }
-      grid[c] = up ? [...keep, ...add] : [...add, ...keep];
-      grid[c].forEach((t, r) => { t.row = r; });
-    }
-    if (!moved) return; await frame(); grid.forEach(col => col.forEach(t => pos(t))); await wait(330);
-  }
-  async function settle(ev) {
-    for (let guard = 0; guard < 8; guard++) {
-      await gravity(); if (!up) return;
-      const free = []; for (let c = 0; c < N; c++) { const t = grid[c][0]; if (t && t.t === 'chick') free.push(t); }
-      if (!free.length) return;
-      free.forEach(t => { const [x, y] = centerIn(root, t.el); burst(root, x, y, ['#ffd43b', '#74c0fc', '#fff']); t.el.classList.add('free'); grid[t.col][0] = null; ev.freed++; });
-      await wait(500); free.forEach(t => t.el.remove());
-    }
-  }
-  async function clearLoop(set, spm, ev) {
-    let pending = set, first = true;
-    for (let guard = 0; pending && pending.size && guard < 25; guard++) {
-      const next = await clearStep(pending, first ? spm : null, ev); first = false;
-      if (next.size) { pending = next; continue; }
-      await settle(ev);
-      if (blast) break;
-      const rs = runs(); if (rs.length) { ev.cascades++; pending = new Set(rs.flatMap(r => r.cells)); } else pending = null;
-    }
-  }
-  G.shuffle = async () => {
-    for (let k = 0; k < 20; k++) {
-      grid.flat().forEach(t => { if (t && t.t === 'n') t.c = pick(COL); });
-      if (blast ? G.groups().some(g => g.length >= 2) : (hasMove() && !runs().length)) break;
-    }
-    grid.flat().filter(Boolean).forEach(t => { t.el.classList.add('flip'); paint(t); t.el.classList.add('flip'); }); await wait(200);
-    grid.flat().filter(Boolean).forEach(t => t.el.classList.remove('flip')); await wait(200);
-  };
-  async function tidy() { if (cfg.rising) return; if (blast ? !G.groups().some(g => g.length >= 2) : !hasMove()) await G.shuffle(); }
-  G.trySwap = async (a, b) => {
-    if (G.busy) return null; G.busy = true; sel = null; paint(a); paint(b);
-    const ev = newEv(), doSwap = async () => { swapArr(a, b); pos(a); pos(b); await wait(200); };
-    try {
-      await doSwap();
-      if (a.t === 'sp' || b.t === 'sp') {
-        ev.kind = 'special'; cfg.onStart?.(ev);
-        const sps = [a, b].filter(x => x.t === 'sp'); sps.forEach(s => { if (s.sp === 'rainbow') s.rc = (s === a ? b : a).c || commonColor(); });
-        await clearLoop(new Set(sps), null, ev);
-      } else {
-        const rs = runs();
-        if (!rs.length) { ev.kind = 'none'; cfg.onStart?.(ev); a.el.classList.add('sel'); b.el.classList.add('sel'); await wait(120); await doSwap(); paint(a); paint(b); return ev; }
-        const mine = rs.filter(r => r.cells.includes(a) || r.cells.includes(b)), use = mine.length ? mine : rs;
-        const max = Math.max(...use.map(r => r.cells.length));
-        const inH = new Set(use.filter(r => r.dir === 'h').flatMap(r => r.cells)), cross = use.filter(r => r.dir === 'v').flatMap(r => r.cells).find(t => inH.has(t));
-        ev.kind = max >= 5 ? 'm5' : cross ? 'mL' : max === 4 ? 'm4' : 'm3'; ev.size = max;
-        cfg.onStart?.(ev);
-        const spm = new Map();
-        if (ev.kind !== 'm3') { const host = cross || [a, b].find(t => use.some(r => r.cells.includes(t) && r.cells.length === max)) || use[0].cells[1]; spm.set(host, ev.kind === 'm5' ? 'rainbow' : ev.kind === 'mL' ? 'bomb' : 'row'); }
-        await clearLoop(new Set(rs.flatMap(r => r.cells)), spm, ev);
-      }
-      await tidy(); return ev;
-    } finally { G.busy = false; }
-  };
-  G.tap = async t => {
-    if (G.busy) return null; const ev = newEv();
-    if (t.t === 'sp') { G.busy = true; try { ev.kind = 'special'; cfg.onStart?.(ev); if (t.sp === 'rainbow') t.rc = commonColor(); await clearLoop(new Set([t]), null, ev); await tidy(); } finally { G.busy = false; } return ev; }
-    if (t.t !== 'n') { shake(t.el); return null; }
-    const grp = flood(t);
-    if (grp.length < (cfg.minGroup || 2)) { ev.kind = 'single'; cfg.onStart?.(ev); shake(t.el); return ev; }
-    G.busy = true;
-    try {
-      const n = grp.length; ev.size = n; ev.kind = n >= 9 ? 'g9' : n >= 7 ? 'g7' : n >= 5 ? 'g5' : 'g2'; cfg.onStart?.(ev);
-      grp.forEach(x => x.el.classList.add('sel')); await wait(220);
-      const spm = new Map(); if (n >= 5) spm.set(t, n >= 9 ? 'rainbow' : n >= 7 ? 'bomb' : 'row');
-      await clearLoop(new Set(grp), spm, ev); await tidy();
-    } finally { G.busy = false; }
-    return ev;
-  };
-  // board-wide helpers for boosters
-  G.run = async fn => { if (G.busy) return null; G.busy = true; const ev = newEv(); try { await fn(ev); await tidy(); } finally { G.busy = false; } return ev; };
-  G.clear = (set, ev) => clearLoop(set, null, ev);
-  G.area3 = (c, r) => { const s = new Set(); const b = h('div', 'ring'); Object.assign(b.style, { left: (c - 1) * P + '%', top: (r - 1) * P + '%', width: 3 * P + '%', height: 3 * P + '%' }); board.append(b); setTimeout(() => b.remove(), 600); for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const x = at(c + i, r + j); if (x && x.t !== 'chick') s.add(x); } return s; };
-  G.colorSet = c => new Set(grid.flat().filter(t => t && t.t === 'n' && t.c === c).map(t => (t.el.classList.add('sel'), t)));
-  G.eggSet = () => new Set(grid.flat().filter(t => t && t.t === 'egg'));
-  G.chicks = () => grid.flat().filter(t => t && t.t === 'chick');
-  // rising stack (Cash Cow): push every column up a row, new birds enter at the bottom
-  G.rise = async () => {
-    G.busy = true;
-    try {
-      for (let c = 0; c < N; c++) { grid[c] = [...grid[c].slice(1), make(tile(c, N - 1, pick(COL)), N)]; grid[c].forEach(t => { if (t) t.row = grid[c].indexOf(t); }); }
-      await frame(); grid.forEach(col => col.forEach(t => t && pos(t))); await wait(300);
-      const top = grid.map(col => col[0]).filter(Boolean);
-      if (top.length) { top.forEach(t => shake(t.el)); return 'over'; }
-      return 'ok';
-    } finally { G.busy = false; }
-  };
-  G.headroom = () => { let m = N; grid.forEach(col => { const i = col.findIndex(Boolean); if (i >= 0) m = Math.min(m, i); }); return m; };
-  G.topSet = k => { const hr = G.headroom(); return new Set(grid.flat().filter(t => t && t.row < hr + k)); };
-  // bot: real moves on the real board
-  G.bot = async act => {
-    if (G.busy) return;
-    if (blast) {
-      const min = cfg.minGroup || 2, gs = G.groups(), big = gs.filter(g => g.length >= min), sps = grid.flat().filter(t => t && t.t === 'sp'), r = Math.random();
-      if (!big.length && !sps.length) return 'stuck';
-      let t;
-      if (r < .08 || !big.length) t = pick(gs.filter(g => g.length < min).flat()) || pick(sps);
-      else if (sps.length && r < .35) t = pick(sps);
-      else if (r < .7) t = big.sort((x, y) => y.length - x.length)[0][0];
-      else t = pick(pick(big));
-      if (!t) return;
-      return act(() => G.tap(t));
-    }
-    const o = G.options(), good = o.filter(x => x.s > 0), bad = o.filter(x => x.s === 0), r = Math.random();
-    const m = r < .08 && bad.length ? pick(bad) : r < .5 ? good.sort((x, y) => y.s - x.s)[0] : pick(good);
-    if (!m) return;
-    m.a.el.classList.add('sel'); await wait(260); m.b.el.classList.add('sel'); await wait(180);
-    return act(() => G.trySwap(m.a, m.b));
-  };
-  // input: click two neighbours, or drag
-  G.click = t => {
-    if (G.busy) return; if (blast) return cfg.act(() => G.tap(t));
-    if (!swappable(t)) { shake(t.el); return; }
-    if (!sel) { sel = t; paint(t); return; }
-    if (sel === t) { sel = null; paint(t); return; }
-    const a = sel; if (Math.abs(a.col - t.col) + Math.abs(a.row - t.row) === 1) return cfg.act(() => G.trySwap(a, t));
-    sel = t; paint(a); paint(t);
-  };
-  board.addEventListener('pointerdown', e => { const g = e.target.closest('.gem'); drag = g ? { t: byEl.get(g), x: e.clientX, y: e.clientY } : null; });
-  board.addEventListener('pointermove', e => {
-    if (!drag || blast) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.hypot(dx, dy) < 14) return;
-    const t = drag.t; drag = null; const [dc, dr] = Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)]; const u = t && at(t.col + dc, t.row + dr);
-    if (u && swappable(t) && swappable(u) && !G.busy) { suppress = true; cfg.onUser?.(); const old = sel; sel = null; if (old) paint(old); cfg.act(() => G.trySwap(t, u)); }
-  });
-  board.addEventListener('pointerup', () => { drag = null; });
-  board.addEventListener('click', e => { if (suppress) { suppress = false; return; } const g = e.target.closest('.gem'); const t = g && byEl.get(g); if (t && grid[t.col]?.[t.row] === t) { cfg.onUser?.(); G.click(t); } });
-  return G;
-}
-
-/* =====================================================================
-   THE 4 PLAYABLE BIRD VARIANTS: every real move fires the X-ray (restored)
-   ===================================================================== */
-const SWAP_ROW = (tw = {}) => ({ id: 'swipe', input: 'Swap two birds', ctx: 'match shape?', branches: [
-  { key: 'm3', from: tw.m3, action: 'Match 3', mech: tw.m3mech || 'Clear birds', recv: 'Board · Meter', sys: [tw.m3sys || 'Cascade + refill', 'Charge +1'] },
-  { key: 'm4', from: 'from Royal Match', action: 'Match 4', mech: tw.m4 || 'Gust feather ⇆', recv: 'Board · Meter', sys: ['Clears a row', 'Charge +2'] },
-  { key: 'mL', from: 'from Royal Match', action: 'L or T shape', mech: 'Nest bomb ✸', recv: 'Board · Meter', sys: ['Clears 3×3', 'Charge +2'] },
-  { key: 'm5', from: 'from Match Masters', action: 'Match 5', mech: 'Rainbow 🌈 + bonus move', recv: 'Board · Moves', sys: ['Clears one colour', 'Move refunded'] },
-  { key: 'none', blocked: true, action: 'No match: swap back' }] });
-const SPECIAL_ROW = () => ({ id: 'special', input: 'Use a special', ctx: 'which special?', branches: [
-  { key: 'fire', from: 'from Royal Match', action: 'Special fires', mech: 'Row · 3×3 · colour', recv: 'Board', sys: ['Chain reactions', 'Charge +1'] }] });
-const boostRow = (name, effect, from = 'from Match Masters') => ({ id: 'boost', input: `Tap ${name}`, ctx: 'charge full?', branches: [
-  { key: 'fire', from, action: name, mech: effect, recv: 'Board · Meter', sys: ['Free action, no move', 'Charge reset'] },
-  { key: 'wait', blocked: true, action: 'Still charging' }] });
-const SAY = {
-  m3: 'A 3-match clears birds and <b>charges the booster +1</b>. One move spent.',
-  m4: '4 in a row leaves a <b>Gust feather ⇆</b> (Royal Match rocket): swap or match it to clear a row.',
-  mL: 'An L or T shape leaves a <b>Nest bomb ✸</b>: it clears 3×3 when used.',
-  m5: '5 in a row makes a <b>Rainbow 🌈</b> and refunds the move: Match Masters’ bonus move for big plays.',
-  none: 'No match: the birds <b>swap back</b>. No move spent.',
-  special: 'A special fires: row, 3×3 or a whole colour. Specials chain into each other.',
-  g2: 'Tap a group of 2–4 to pop it. One move.', g5: '5–6 in a group leaves a <b>Rocket ➶</b> (Toon Blast).', g7: '7–8 leaves a <b>Bomb ✸</b>.', g9: '9+ leaves a <b>Rainbow 🌈</b> and refunds the move (Match Masters).', single: 'A lone bird: <b>nothing happens</b>, no move spent.',
-};
-// ctx (from the player): { XQ, narr, padSlot, setLoop(on), restart(), live() }
-function variant(v, ref, ctx) {
-  ref = ref || {};
-  const skin = v.skin || ref.skin || { r: '🐦', b: '🐧', g: '🦜', y: '🐤', p: '🦉' };
-  let S, G, hud, root, mountTok = 0;
-  const FULL = 6, charge = { m3: 1, m4: 2, mL: 2, m5: 2, special: 1, g2: 1, g5: 1, g7: 2, g9: 2 };
-  const fire = (row, key, say, capTxt) => ctx.XQ.push(row, key, say, capTxt);
-  function sync() { hud.moves.set(v.timed ? S.level : Math.max(0, S.moves)); hud.goal.set(Math.max(0, S.goal)); hud.m.set(S.charge); v.hud?.(S, hud, skin); }
-  function mapEv(ev) { return ev.kind === 'special' ? ['special', 'fire'] : v.mode === 'blast' ? ['tap', ev.kind === 'single' ? 'one' : ev.kind] : ['swipe', ev.kind]; }
-  function afterEv(ev) {
-    if (!ev || S.over || !ctx.live()) return;
-    if (!v.timed && !['none', 'single', 'boost', 'm5', 'g9'].includes(ev.kind)) S.moves--;
-    S.charge = Math.min(FULL, S.charge + (charge[ev.kind] || 0));
-    if (ev.cascades) ctx.narr.innerHTML += ` <b>+${ev.cascades} cascade${ev.cascades > 1 ? 's' : ''}</b>`;
-    v.after(ev, S, fire);
-    sync();
-    if (v.timed) { checkLevel(); return; }
-    if (S.goal <= 0 || S.moves <= 0) {
-      S.over = true; const win = S.goal <= 0, st = S.moves >= 10 ? 3 : S.moves >= 5 ? 2 : 1;
-      setTimeout(async () => { await banner(root, win ? `${v.winText} ${'★'.repeat(st)}${'☆'.repeat(3 - st)}<small>${S.moves} moves left → stars · next level</small>` : `Out of moves<small>retry · goal left: ${S.goal}</small>`, 1800); if (ctx.live()) ctx.restart(); }, 700);
-    }
-  }
-  const act = async fn => { const ev = await fn(); afterEv(ev); };
-  function checkLevel() {
-    if (S.over || S.goal > 0) return;
-    S.level++; S.goal = v.goal + 20 * (S.level - 1); S.riseMs = Math.max(2400, Math.round(S.riseMs * .8)); sync();
-    fire('level', 'next', `Seed meter full: <b>level ${S.level}</b>. The flock now rises faster.`, 'Level up!');
-    banner(root, `Level ${S.level}<small>the flock rises faster</small>`, 1200);
-  }
-  async function doRise(who, tk = mountTok) {
-    if (who === 'player') ctx.setLoop(false);
-    while (G.busy) { await new Promise(r => setTimeout(r, 120)); if (tk !== mountTok || S.over || !ctx.live()) return; }
-    if (tk !== mountTok || S.over || !ctx.live()) return;
-    const res = await G.rise();
-    const hr = G.headroom(), rowsTxt = `${hr} row${hr === 1 ? '' : 's'}`;
-    if (res === 'over') {
-      S.over = true; ctx.XQ.reset(); fire('rise', 'over', 'A bird touched the wire at the top: <b>game over</b>.', 'Game over');
-      setTimeout(async () => { await banner(root, `Touched the wire<small>level ${S.level} · try again</small>`, 1800); if (ctx.live() && tk === mountTok) ctx.restart(); }, 900);
-      return;
-    }
-    if (who !== 'timer') { ctx.XQ.reset(); S.goal -= 5; fire('call', 'call', `Called the flock early: <b>+5 seeds</b>, but only ${rowsTxt} left to the wire.`, 'Call the flock'); sync(); checkLevel(); }
-    else if (ctx.XQ.idle()) fire('rise', 'up', `The flock rises a row. <b>${rowsTxt}</b> left to the wire.`, 'Row rises');
-  }
-  async function riseLoop(tk) {
-    while (tk === mountTok) {
-      await new Promise(r => setTimeout(r, S.riseMs));
-      if (tk !== mountTok || !ctx.live() || S.over) return;
-      await doRise('timer', tk);
-    }
-  }
-  async function boost(byBot) {
-    if (!byBot) ctx.setLoop(false);
-    if (!G || G.busy || S.over) return;
-    ctx.XQ.reset();
-    if (S.charge < FULL) { fire('boost', 'wait', `Not charged yet (${S.charge}/${FULL}). Matches fill it, big plays fill it faster.`); shake(hud.m); return; }
-    fire('boost', 'fire', v.boostSay);
-    S.charge = 0; sync();
-    const ev = await G.run(e => v.boost(G, e, S)); if (ev) { ev.kind = 'boost'; afterEv(ev); }
-  }
-  const rows = v.rows();
-  return {
-    key: v.key, rows, title: v.title, intro: v.intro, play: true, inputs: [], tour: [],
-    mount(r) {
-      root = r; mountTok++; S = { moves: v.moves, goal: v.goal, charge: v.charge0, over: false, level: 1, riseMs: v.riseMs || 0, ...(v.state ? v.state() : {}) };
-      G = PlayGrid(r, { N: 7, mode: v.mode, gravity: v.gravity, rising: v.rising, minGroup: v.minGroup, skin, onUser: () => ctx.setLoop(false), act,
-        onStart: ev => { ctx.XQ.reset(); const [row, key] = mapEv(ev); fire(row, key, (v.say && v.say[ev.kind]) || SAY[ev.kind] || '', `${ev.kind === 'special' ? 'Special' : (rows.find(x => x.id === row)?.branches.find(b => b.key === key)?.action || '')}${ev.size > 3 ? ' · ' + ev.size + ' birds' : ''}`); } });
-      G.init(v.blockers ? v.blockers() : []);
-      const H = h('div', 'hud');
-      hud = { moves: pill(v.timed ? 'level' : 'moves left', v.timed ? 1 : v.moves), goal: pill(v.goalLabel, v.goal), m: meter(v.boostName + ' charge', FULL) };
-      const row = h('div', 'hud-row'); row.append(hud.moves, hud.goal); H.append(row, hud.m);
-      if (v.hudExtra) v.hudExtra(H, hud, skin);
-      H.append(h('span', 'tiny', v.specials));
-      r.append(H); sync();
-      if (v.rising) riseLoop(mountTok);
-    },
-    unmount() { mountTok++; },
-    controls() {
-      const box = h('div');
-      const tip = h('p', 'playtip'); tip.innerHTML = v.tip; box.append(tip);
-      const br = h('div', 'boostrow');
-      const b = h('button', 'btn primary', `⚡ ${v.boostName}`); b.type = 'button'; b.onclick = () => boost(false);
-      const rs = h('button', 'btn', 'New level'); rs.type = 'button'; rs.onclick = () => { ctx.setLoop(false); ctx.restart(); };
-      if (v.rising) { const c = h('button', 'btn', '🐦 Call flock +1 row'); c.type = 'button'; c.onclick = () => doRise('player'); br.append(c); }
-      br.append(b, rs);
-      ctx.padSlot.append(br); return box;
-    },
-    async auto(alive) {
-      while (alive()) {
-        await wait(650); if (!alive()) return;
-        if (!G || G.busy || !ctx.XQ.idle() || S.over) continue;
-        if (S.charge >= FULL && Math.random() < .75) { await boost(true); continue; }
-        if (v.rising && G.headroom() >= 4 && Math.random() < .15) { await doRise('bot'); continue; }
-        const res = await G.bot(act); if (res === 'stuck' && v.rising) await doRise('bot');
-      }
-    },
-  };
-}
-
-const VARIANT_DEFS = {
-  v1: { key: 'v1', mode: 'swap', gravity: 'up',
-    title: 'Birds fall upward', moves: 22, goal: 3, charge0: 2, goalLabel: 'chicks to free', boostName: 'Eagle Dive', winText: 'All chicks free',
-    intro: 'Match birds to clear them. Gravity is flipped: the board rises, so clear above a chick 🐣 and it floats up. Reach the top row to free it.',
-    tip: '<b>Play it:</b> tap a bird, then a neighbour (or drag). Clear birds <b>above a chick</b> so it rises to the top.',
-    specials: '4 → ⇆ gust · L/T → ✸ nest · 5 → 🌈 rainbow',
-    blockers: () => [{ t: 'chick', col: 1, row: 5 }, { t: 'chick', col: 3, row: 6 }, { t: 'chick', col: 5, row: 4 }],
-    rows: () => [SWAP_ROW({ m3: 'twist', m3mech: 'Birds fly off the top', m3sys: 'Refill rises from below' }), SPECIAL_ROW(),
-      { id: 'chick', input: 'Chick reaches top', ctx: 'top row?', branches: [{ key: 'free', from: 'twist · Pet Rescue goal', action: 'Chick flies free', mech: 'Rescue chick', recv: 'Goals', sys: ['Chick goal −1', 'All free → win'] }] },
-      boostRow('Eagle Dive', 'Clear 3×3 over a chick')],
-    after: (ev, S, fire) => { if (ev.freed) { S.goal -= ev.freed; fire('chick', 'free', `${ev.freed} chick${ev.freed > 1 ? 's' : ''} reached the sky. <b>${Math.max(0, S.goal)} to go.</b>`, 'Chick freed!'); } },
-    boostSay: '<b>Eagle Dive</b> clears the 3×3 above the lowest chick, so it jumps up. Free action.',
-    boost: async (G, ev) => { const ch = G.chicks().sort((a, b) => b.row - a.row)[0]; const c = ch ? Math.min(5, Math.max(1, ch.col)) : 3, r = ch ? Math.max(1, ch.row - 2) : 3; await G.clear(G.area3(c, r), ev); } },
-
-  v2: { key: 'v2', mode: 'swap', gravity: 'down',
-    title: 'Crack, hatch, peck', moves: 22, goal: 4, charge0: 3, goalLabel: 'eggs to hatch', boostName: 'Wise Owl', winText: 'All eggs hatched',
-    intro: 'Eggs 🥚 block the board. A match beside an egg cracks it; a second hatches it, and the chick pecks a 3×3 hole.',
-    tip: '<b>Play it:</b> tap a bird, then a neighbour (or drag). Match <b>next to eggs</b>: crack once, hatch on the second hit.',
-    specials: '4 → ⇆ gust · L/T → ✸ nest · 5 → 🌈 rainbow',
-    blockers: () => [{ t: 'egg', hp: 2, col: 1, row: 2 }, { t: 'egg', hp: 2, col: 5, row: 3 }, { t: 'egg', hp: 2, col: 3, row: 5 }, { t: 'egg', hp: 2, col: 2, row: 4 }],
-    rows: () => [SWAP_ROW(), SPECIAL_ROW(),
-      { id: 'egg', input: 'Match beside an egg', ctx: 'cracked already?', branches: [
-        { key: 'crack', from: 'twist · 2-hit blocker', action: 'Egg cracks', mech: 'Egg takes 1 hit', recv: 'Egg', sys: ['Shows a crack ✕', 'Needs 1 more hit'] },
-        { key: 'hatch', from: 'twist', action: 'Egg hatches', mech: 'Chick pecks 3×3', recv: 'Board · Goals', sys: ['Free 3×3 clear', 'Egg goal −1'] }] },
-      boostRow('Wise Owl', 'Hit every egg once')],
-    after: (ev, S, fire) => {
-      if (ev.cracked) fire('egg', 'crack', `${ev.cracked} egg${ev.cracked > 1 ? 's' : ''} cracked. <b>One more hit</b> hatches ${ev.cracked > 1 ? 'them' : 'it'}.`, 'Egg cracked');
-      if (ev.hatched) { S.goal -= ev.hatched; fire('egg', 'hatch', `Hatched! The chick pecks a <b>3×3 hole</b>. ${Math.max(0, S.goal)} egg${S.goal === 1 ? '' : 's'} left.`, 'Egg hatched!'); }
-    },
-    boostSay: 'The <b>Wise Owl</b> hoots: every egg takes one hit. Cracked eggs hatch. Free action.',
-    boost: async (G, ev) => { await G.clear(G.eggSet(), ev); } },
-
-  v3: { key: 'v3', mode: 'blast', gravity: 'down',
-    title: 'Feed the hungry nests', moves: 20, goal: 3, charge0: 3, goalLabel: 'nests to feed', boostName: 'Mother Bird', winText: 'All chicks fed',
-    intro: 'Tap groups of 2+ birds to pop them. Each nest wants one colour: every bird of that colour you pop is a meal.',
-    tip: '<b>Play it:</b> tap a group of 2+ matching birds. Pop the <b>colours the nests want</b>. Bigger groups make specials.',
-    specials: '5+ → ➶ rocket · 7+ → ✸ bomb · 9+ → 🌈 rainbow',
-    state: () => ({ nests: [{ c: 'r', got: 0, need: 9 }, { c: 'b', got: 0, need: 9 }, { c: 'y', got: 0, need: 9 }] }),
-    rows: () => [
-      { id: 'tap', input: 'Tap bird group', ctx: 'group size?', branches: [
-        { key: 'g2', action: 'Pop 2–4', mech: 'Clear group', recv: 'Board · Meter', sys: ['Fall + refill', 'Charge +1'] },
-        { key: 'g5', from: 'from Toon Blast', action: 'Pop 5–6', mech: 'Rocket ➶', recv: 'Board · Meter', sys: ['Clears a row', 'Charge +1'] },
-        { key: 'g7', from: 'from Toon Blast', action: 'Pop 7–8', mech: 'Bomb ✸', recv: 'Board · Meter', sys: ['Clears 3×3', 'Charge +2'] },
-        { key: 'g9', from: 'from Match Masters', action: 'Pop 9+', mech: 'Rainbow 🌈 + bonus move', recv: 'Board · Moves', sys: ['Clears a colour', 'Move refunded'] },
-        { key: 'one', blocked: true, action: 'Lone bird: nothing' }] },
-      { id: 'special', input: 'Tap a special', ctx: 'which special?', branches: [{ key: 'fire', from: 'from Toon Blast', action: 'Special fires', mech: 'Row · 3×3 · colour', recv: 'Board', sys: ['Chain reactions', 'Charge +1'] }] },
-      { id: 'nest', input: 'Birds popped', ctx: 'colour a nest wants?', branches: [
-        { key: 'feed', from: 'twist · colour requests', action: 'Chick eats', mech: 'Meals counted', recv: 'Nest · Goals', sys: ['Nest fills up', 'Full nest = fed'] },
-        { key: 'wrong', blocked: true, action: 'Not wanted: no meal' }] },
-      boostRow('Mother Bird', 'Pop a wanted colour')],
-    hudExtra: (H, hud) => { hud.nestBox = h('div', 'orders'); H.append(h('span', 'tiny', 'nests want'), hud.nestBox); },
-    hud: (S, hud, skin) => { hud.nestBox.innerHTML = ''; S.nests.forEach(n => { const d = h('div', 'order' + (n.got >= n.need ? ' done' : '')); d.append(h('span', null, '🪺'), h('span', null, skin[n.c]), h('small', null, `${Math.min(n.got, n.need)}/${n.need}`)); hud.nestBox.append(d); }); },
-    after: (ev, S, fire) => {
-      let meals = 0, fed = 0;
-      S.nests.forEach(n => { const k = ev.cleared[n.c] || 0; if (k && n.got < n.need) { const was = n.got; n.got = Math.min(n.need, n.got + k); meals += n.got - was; if (n.got >= n.need) fed++; } });
-      S.goal = S.nests.filter(n => n.got < n.need).length;
-      if (meals) fire('nest', 'feed', `<b>${meals} meal${meals > 1 ? 's' : ''}</b> served${fed ? `, ${fed} nest fed!` : '.'} ${S.goal} nest${S.goal === 1 ? '' : 's'} still hungry.`, fed ? 'Nest fed!' : 'Meal served');
-      else if (Object.keys(ev.cleared).length) fire('nest', 'wrong', 'None of those were a colour a nest wants. Moves matter: aim for the requests.');
-    },
-    boostSay: '<b>Mother Bird</b> pops every bird of the colour the next hungry nest wants. Free action.',
-    boost: async (G, ev, S) => { const n = S.nests.find(x => x.got < x.need); await G.clear(G.colorSet(n ? n.c : 'r'), ev); } },
-
-  v4: { key: 'v4', mode: 'blast', gravity: 'down', rising: 4, minGroup: 3, timed: true, riseMs: 6000,
-    skin: { r: '🐦', b: '🐧', g: '🦜', y: '🐤', p: '🦉' },
-    title: 'The flock keeps rising', moves: 0, goal: 40, charge0: 2, goalLabel: 'seeds to next level', boostName: 'Scarecrow', winText: '',
-    intro: 'Birds keep pushing up from below. Tap flocks of 3+ to send them off; bigger flocks earn more seeds. Fill the seed meter to level up, and never let a bird touch the wire at the top.',
-    tip: '<b>Play it:</b> tap a flock of <b>3+</b> matching birds. Bigger flocks pay more. <b>Call the flock</b> adds a row early for +5 seeds.',
-    specials: '3+ to pop · 5+ → ➶ rocket · 7+ → ✸ bomb · 9+ → 🌈',
-    say: { g2: 'A flock of 3–4 flies off. Seeds pay out by size.', single: 'Fewer than 3: <b>nothing happens</b> (the Cash Cow rule), and the stack keeps rising.' },
-    rows: () => [
-      { id: 'tap', input: 'Tap a flock', ctx: 'flock size?', branches: [
-        { key: 'g2', from: 'from Cash Cow', action: 'Flock of 3–4', mech: 'Birds fly off', recv: 'Board · Seeds', sys: ['Stack drops', 'Charge +1'] },
-        { key: 'g5', from: 'from Toon Blast', action: 'Flock of 5–6', mech: 'Rocket ➶', recv: 'Board · Seeds', sys: ['Clears a row', 'Charge +1'] },
-        { key: 'g7', from: 'from Toon Blast', action: 'Flock of 7–8', mech: 'Bomb ✸', recv: 'Board · Seeds', sys: ['Clears 3×3', 'Charge +2'] },
-        { key: 'g9', from: 'from Match Masters', action: 'Flock of 9+', mech: 'Rainbow 🌈', recv: 'Board · Seeds', sys: ['Clears a colour', 'Huge seed bonus'] },
-        { key: 'one', blocked: true, action: 'Under 3: stays put' }] },
-      SPECIAL_ROW(),
-      { id: 'seeds', input: 'Birds fly off', ctx: null, branches: [{ key: 'pay', from: 'from Cash Cow', action: 'Pay seeds', mech: 'n² payout', recv: 'Seed meter', sys: ['Bigger flock pays more', 'Meter → next level'] }] },
-      { id: 'level', input: 'Seed meter full', ctx: null, branches: [{ key: 'next', from: 'from Cash Cow', action: 'Next level', mech: 'Rise speeds up', recv: 'Level', sys: ['Rise 20% faster', 'Seed target +20'] }] },
-      { id: 'rise', input: 'Timer ticks', ctx: 'touching the wire?', branches: [
-        { key: 'up', from: 'from Cash Cow', action: 'Row rises', mech: 'New birds push up', recv: 'Board', sys: ['Stack +1 row', 'Faster each level'] },
-        { key: 'over', blocked: true, action: 'Touched: game over' }] },
-      { id: 'call', input: 'Tap Call the flock', ctx: null, branches: [{ key: 'call', from: 'from Cash Cow · ADD ROW', action: 'Add a row early', mech: 'Risk for reward', recv: 'Board · Seeds', sys: ['+5 seeds', 'Less room to spare'] }] },
-      boostRow('Scarecrow', 'Clear the top two rows')],
-    after: (ev, S, fire) => { const n = Object.values(ev.cleared).reduce((a, b) => a + b, 0); if (!n) return; const seeds = Math.max(1, Math.round(n * n / 3)); S.goal -= seeds; fire('seeds', 'pay', `<b>${n} birds → ${seeds} seeds</b>. Bigger flocks pay much more (n²).`, `+${seeds} seeds`); },
-    boostSay: 'The <b>Scarecrow</b> scares off the top two rows: instant breathing room. Free action.',
-    boost: async (G, ev) => { await G.clear(G.topSet(2), ev); } },
-};
-const birdVariant = (sp, ctx) => variant(VARIANT_DEFS[sp.variant] || VARIANT_DEFS.v1, sp, ctx);
-
-const CUSTOM = { matchMasters, travelTown, elementals, birdVariant };
+const CUSTOM = { matchMasters, travelTown };
 
 
 /* =====================================================================
@@ -1233,13 +708,12 @@ function mount(host, game, opts = {}) {
       <div class="padbar" role="group" aria-label="Walk-through controls">
         <button class="btn primary js-loop" type="button">▶ Walk-through</button>
         <button class="btn js-reset" type="button">↺ Restart</button>
-        <span class="padslot js-padslot"></span>
         <label class="speed">speed
           <select class="js-speed"><option value="1.6">slow</option><option value="1">normal</option><option value="0.6">fast</option></select>
         </label>
       </div>
       <section class="panel">
-        <h4 class="ph"><span class="js-inhead">Player inputs</span><span class="js-hint">press one</span></h4>
+        <h4 class="ph"><span>Player inputs</span><span class="js-hint">press one</span></h4>
         <div class="inputs js-inputs"></div>
       </section>
       <section class="panel" aria-live="polite">
@@ -1262,31 +736,11 @@ function mount(host, game, opts = {}) {
     </div>
   </div>`;
   const q = s => host.querySelector(s);
-  const scene = q('.scene'), xray = q('.js-xray'), sizer = q('.js-sizer'), fitBox = q('.js-fit'), narr = q('.js-narr'), pathEl = q('.js-path'), cap = q('.js-cap'), loopBtn = q('.js-loop'), hint = q('.js-hint'), speedSel = q('.js-speed'), padSlot = q('.js-padslot');
+  const scene = q('.scene'), xray = q('.js-xray'), sizer = q('.js-sizer'), fitBox = q('.js-fit'), narr = q('.js-narr'), pathEl = q('.js-path'), cap = q('.js-cap'), loopBtn = q('.js-loop'), hint = q('.js-hint'), speedSel = q('.js-speed');
   let runId = 0, looping = false, busy = Promise.resolve(), dead = false, demo;
   const pathText = (row, b) => [row.input, row.ctx && 'lookup: ' + row.ctx, b.action, b.mech, b.recv, b.sys && b.sys.join(' + ')].filter(Boolean).join('  →  ');
 
-  // event queue for playable demos: real moves on the board push X-ray signals
-  const XQ = {
-    q: [], running: false,
-    reset() { this.q = []; X.tok++; },
-    idle() { return !this.running && !this.q.length; },
-    push(rowId, key, say, capTxt) { if (dead) return; this.q.push({ rowId, key, say, capTxt }); if (!this.running) this.pump(); },
-    async pump() {
-      this.running = true;
-      try {
-        while (this.q.length && !dead) {
-          const it = this.q.shift(), row = demo.rows.find(r => r.id === it.rowId), b = row && row.branches.find(x => x.key === it.key);
-          if (!b) continue;
-          if (it.say) narr.innerHTML = it.say; cap.textContent = it.capTxt || b.action;
-          pathEl.textContent = pathText(row, b);
-          await X.fire(row, b, () => {});
-        }
-      } catch (e) { console.error(e); } finally { this.running = false; }
-    },
-  };
-  const ctx = { XQ, narr, padSlot, setLoop: on => setLoop(on), restart: () => mountScene(), live: () => !dead };
-  demo = (game.custom && CUSTOM[game.custom]) ? CUSTOM[game.custom](game, ctx) : fromData(game);
+  demo = (game.custom && CUSTOM[game.custom]) ? CUSTOM[game.custom](game) : fromData(game);
   q('.js-xtitle').textContent = demo.title || game.title || 'Mechanic flow';
   speedSel.value = String(SPEED);
 
@@ -1300,7 +754,7 @@ function mount(host, game, opts = {}) {
 
   function mountScene() {
     if (dead) return;
-    XQ.reset(); demo.unmount?.();
+    X.tok++;
     scene.innerHTML = ''; demo.mount(scene); scene.append(h('span', 'studio', game.studio || ''));
     X.build(xray, demo.rows); fit();
     narr.innerHTML = demo.intro || game.intro || ''; pathEl.textContent = ''; cap.textContent = '';
@@ -1322,9 +776,9 @@ function mount(host, game, opts = {}) {
   }
   function setLoop(on, quiet) {
     const was = looping; looping = on;
-    loopBtn.textContent = on ? '❚❚ Pause' : (demo.play ? '▶ Bot plays' : '▶ Walk-through'); loopBtn.classList.toggle('primary', !on); loopBtn.setAttribute('aria-pressed', String(on));
-    hint.textContent = demo.play ? (on ? 'bot is playing · tap the board to take over' : 'your turn: play on the board') : (on ? 'or press one to take over' : 'press one');
-    if (!on && was && !quiet) { runId++; busy = Promise.resolve(); if (!demo.play) cap.textContent = ''; }
+    loopBtn.textContent = on ? '❚❚ Pause' : '▶ Walk-through'; loopBtn.classList.toggle('primary', !on); loopBtn.setAttribute('aria-pressed', String(on));
+    hint.textContent = on ? 'or press one to take over' : 'press one';
+    if (!on && was && !quiet) { runId++; busy = Promise.resolve(); cap.textContent = ''; }
   }
   async function tourPass(alive) {
     for (const [rowId, k, c, hold] of demo.tour) {
@@ -1336,7 +790,6 @@ function mount(host, game, opts = {}) {
   }
   async function loop() {
     const id = runId, alive = () => looping && id === runId && !dead;
-    if (demo.play) return demo.auto(alive);
     while (alive()) {
       if (!demo.tour.length) { setLoop(false, true); return; }
       await tourPass(alive);
@@ -1346,12 +799,11 @@ function mount(host, game, opts = {}) {
       mountScene();
     }
   }
-  const play = () => { setLoop(true); runId++; if (!demo.play) mountScene(); loop(); };
+  const play = () => { setLoop(true); runId++; mountScene(); loop(); };
   const pause = () => setLoop(false);
 
   const ins = q('.js-inputs');
-  if (demo.play) { q('.js-inhead').textContent = 'Play & test'; ins.append(demo.controls()); }
-  else {
+  {
     demo.inputs.forEach(inp => {
       const box = h('div', 'inp'); box.dataset.row = inp.row; box.append(h('div', 'name', inp.name)); const row = h('div', 'row');
       inp.choices.forEach((c, k) => { const b = h('button', 'btn', c.label); b.type = 'button'; b.onclick = () => { setLoop(false); run(inp, k); }; row.append(b); });
@@ -1360,24 +812,23 @@ function mount(host, game, opts = {}) {
     if (!demo.inputs.length) ins.append(h('p', 'muted', 'No inputs defined for this game yet.'));
   }
   loopBtn.onclick = () => { if (looping) pause(); else play(); };
-  if (!demo.play && !demo.tour.length) { loopBtn.disabled = true; loopBtn.title = 'No walk-through defined yet'; }
+  if (!demo.tour.length) { loopBtn.disabled = true; loopBtn.title = 'No walk-through defined yet'; }
   q('.js-reset').onclick = () => { setLoop(false); runId++; busy = Promise.resolve(); mountScene(); };
   speedSel.onchange = e => { SPEED = +e.target.value; };
 
   mountScene(); setLoop(false, true);
-  if (opts.autoplay && (demo.play || demo.tour.length)) play();
+  if (opts.autoplay && demo.tour.length) play();
 
   return {
     demo,
     play, pause,
     restart() { q('.js-reset').click(); },
-    // one pass of the walk-through (bot play for ~ms for playable demos), resolves when done (used by tests)
-    async tourOnce(ms = 6000) {
-      if (demo.play) { play(); await new Promise(r => setTimeout(r, ms)); setLoop(false); await new Promise(r => setTimeout(r, 400)); return true; }
+    // one pass of the walk-through, resolves when done (used by tests)
+    async tourOnce() {
       setLoop(true, true); runId++; const id = runId; mountScene(); const ok = await tourPass(() => id === runId && !dead); await busy; setLoop(false, true); return ok;
     },
     async runFx(rowId, key) { const inp = demo.inputs.find(i => i.row === rowId); if (!inp) return; let k = inp.choices.findIndex(c => c.key === key); if (k < 0) k = 0; setLoop(false, true); runId++; await run(inp, k); },
-    destroy() { dead = true; looping = false; runId++; X.tok++; XQ.q = []; demo.unmount?.(); ro.disconnect(); host.innerHTML = ''; },
+    destroy() { dead = true; looping = false; runId++; X.tok++; ro.disconnect(); host.innerHTML = ''; },
   };
 }
 

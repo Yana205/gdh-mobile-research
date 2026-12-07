@@ -13,12 +13,11 @@ Validate before committing: `python3 -m json.tool data/games.json > /dev/null`.
 
 | field | type | notes |
 |---|---|---|
-| `id` | string | Stable id, used by the filter chips. Current ids: `proposals`, `swap`, `reno`, `blast`, `chain`, `rising`, `merge2`, `tray`, `concepts`. |
+| `id` | string | Stable id, used by the filter chips. Current ids: `swap`, `reno`, `blast`, `chain`, `rising`, `merge2`, `tray` (market games only; our game lives in `data/proposals.json`). |
 | `label` | string | Chip + section heading. |
 | `blurb` | string | One-line description under the heading. |
 | `games` | Game[] | Order = card order. An empty array shows a "research in progress" placeholder. |
 | `concept` | bool, optional | `true` for original GameDevelopHer ideas. Every game in the group is badged "Original idea · not a market game". |
-| `source` | `"proposals.json"`, optional | The group's cards are built at runtime from `data/proposals.json` (its `games` array stays empty). Used by the `proposals` group. |
 
 ## Game
 
@@ -30,12 +29,9 @@ Fields marked **engine** drive the X-ray demo; change them carefully.
 | `tab` | string | Game name shown on the card. |
 | `studio` | string | `"Studio · genre"`. The part before `·` is the studio, the part after is the genre chip. |
 | `scene` | string | **engine.** Board stand-in, see [Scenes](#scenes-and-fx). |
-| `custom` | string, optional | **engine.** Use a hand-coded demo in `assets/js/xray.js` instead of the data-driven one. Values: `"matchMasters"` (JS holds the input logic; `rows`/`tour` in JSON give labels and the walk-through), `"travelTown"` and `"elementals"` (rows, tour and logic all in JS), `"birdVariant"` (playable PlayGrid prototype, see `variant`). For the last three, JSON `rows`/`tour` are ignored. |
-| `variant` | `"v1"`–`"v4"` | **engine.** With `custom: "birdVariant"`: which playable bird prototype (Updraft, Egg Watch, Hungry Beaks, Rising Flock). Its `skin`, `pitch` and `vids` come from this JSON entry. |
-| `playable` | bool, optional | Card shows a "Playable prototype" badge; the Walk-through button becomes "Bot plays" and you can play on the board. |
+| `custom` | string, optional | **engine.** Use a hand-coded demo in `assets/js/xray.js` instead of the data-driven one. Values: `"matchMasters"` (JS holds the input logic; `rows`/`tour` in JSON give labels and the walk-through) and `"travelTown"` (rows, tour and logic all in JS; JSON `rows`/`tour` are ignored). |
 | `new` | bool, optional | Card shows a "New" badge. |
-| `fun` | `{hook, decision, wow, edge, risk}`, optional | "Why it's fun" box in the detail view (HTML `<b>` allowed). |
-| `vidsLabel` | string, optional | Heading above the video links (default "Watch it played", or "Inspired by" for concepts). |
+| `vidsLabel` | string, optional | Heading above the video links (default "Watch it played"). |
 | `traySlots` | number, optional | **engine.** `tray` scene: number of tray slots (4–9, default 7). `traySlotsNote` is free text. |
 | `title` | string | Heading of the X-ray diagram. |
 | `intro` | string (HTML allowed: `<b>`) | Lead paragraph in the detail view and the first narration line. |
@@ -165,7 +161,7 @@ Empty fields show a "not researched yet" note. Only `http(s)` URLs are rendered 
 
 # data/proposals.json
 
-Our game proposals (A, B, C). The `proposals` group on the home page, the Concept Studio (`studio.html`) and the Studio's GDD export all read this file.
+Our game as structured data. Since Dec 7, 2026 it holds one proposal, **D · Egg Watch** (A, B and C were removed; git history is the archive). The home-page banner, `egg-watch.html` (pitch), the Concept Studio (`studio.html`) and the Studio's GDD export read this file.
 
 ```json
 { "version": 1, "brief": {"summary": "...", "checklist": ["..."]}, "recommendation": "...", "proposals": [Proposal, ...] }
@@ -175,11 +171,13 @@ Our game proposals (A, B, C). The `proposals` group on the home page, the Concep
 
 | field | type | notes |
 |---|---|---|
-| `id` | `"A"`, `"B"`, `"C"` … | Short id; the Studio deep link is `studio.html#p=A`. |
+| `id` | `"D"` … | Short id; the Studio deep link is `studio.html#p=D`. |
 | `key` | string | Card key / deep link on the home page (`#ours`, `#pp`, `#bb`). Must not clash with a games.json key. |
 | `name`, `core`, `pitch`, `fantasy` | string | Title, core genre, 1–2 sentence pitch, player fantasy. |
-| `status` | `"focus"`, `"recommended"`, `"earlier-pick"`, `"fallback"`, `"art-light"`, optional | Badge on the card. `focus` = featured: first card, ★ Focus badge, and the Studio opens it by default. |
-| `gddUrl` | string, optional | Adds a "📄 Full GDD" button (e.g. `egg-watch.html`, which renders `data/egg-watch.md`). |
+| `status` | `"focus"`, optional | The Studio opens the `focus` proposal by default. |
+| `gddUrl` | string, optional | The banner's "Overview & GDD" link (`egg-watch.html`, which renders `data/egg-watch.md`). |
+| `playUrl` | string, optional | The banner's "▶ Play" link (`play/egg-watch/`). |
+| `sideSuggestions` | `[{name, desc, status}]`, optional | Ideas kept on the side, not in the 3 mechanics (e.g. the Mother Owl booster, `status: "not in scope"`). Shown in the Studio's export; not counted by the brief checklist. |
 | `verbs` | string[] (≤3) | Touch verbs. |
 | `loops` | `[{scale, challenge, action, reward}]` | Seconds / minutes / level / days. |
 | `mechanics` | `[{name, desc}]` | Exactly 3 for the brief. |
@@ -201,7 +199,7 @@ Our game proposals (A, B, C). The `proposals` group on the home page, the Concep
 | `references` | `[{gameKey, name, borrow, change}]` | `gameKey` links to that game's card when it is on the site, else `null`. |
 | `steals` | string[] | Ids from `data/steal.json`. |
 | `vids` | same as games | Links shown on the card (e.g. our artifacts). |
-| `xray` | object | Same fields as a game's engine fields: `scene`, `title`, `counters`, `meter`, `skin`, `items`, `traySlots`, `placeSize`, `rows`, `tour`, plus optional `custom` (hand-coded demo, e.g. `"elementals"`). When `custom` is set, the site shows the hand-coded demo and the rows are what the Studio previews when "use hand-coded demo" is unticked. |
+| `xray` | object | Same fields as a game's engine fields: `scene`, `title`, `counters`, `meter`, `skin`, `items`, `traySlots`, `placeSize`, `rows`, `tour`, plus optional `custom` (a hand-coded demo name from `XR.CUSTOM`; the Studio shows a tick-box to switch between it and the rows). |
 
 ### Brief checklist (computed, never stored)
 
@@ -229,7 +227,7 @@ Our game proposals (A, B, C). The `proposals` group on the home page, the Concep
 | `cat` | category id | |
 | `steal` | string (≤90 chars) | What to copy. |
 | `why` | string | Why it works. |
-| `forUs` | `{A, B, C}` strings | How each proposal would use it; empty string = not useful for that one. Drives the "Useful for" filter. |
+| `forUs` | `{"D": string}` or `{}` | How Egg Watch would use it. Drives the "Useful for Egg Watch" filter. (A/B/C keys were removed with those proposals.) |
 | `ref.type` | `"video"`, `"level"`, `"screenshot"`, `"article"` | |
 | `ref.url` | URL | For `video`, a YouTube URL; with `t` the chip links to `https://youtu.be/ID?t=SEC` and shows mm:ss. For `screenshot`, the image URL (opens in the lightbox). |
 | `ref.t` | seconds or `null` | Video timestamp. |

@@ -3,28 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Egg Watch GDD — Match &amp; Merge X-ray</title>
+<title>Egg Watch — our game · Match &amp; Merge X-ray</title>
+<meta name="description" content="Egg Watch: GameDevelopHer's swipe match-3 where eggs hatch into chicks and chicks fledge into birds. Overview, GDD, wireframes, playable prototype.">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261207b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261207c">
+<script src="assets/js/nav.js?v=20261207c" defer></script>
 </head>
 <body>
-<header class="site-head wrap">
-  <div class="eyebrow">GameDevelopHer · mobile research</div>
-  <nav class="toplinks" aria-label="Site"><a href="./">← All games</a><a href="studio.html#p=D">🛠 Edit Egg Watch in Studio</a><a href="gdd.html">📄 GDD template</a><a href="sources.html">🔗 Sources</a><a href="studio.html">🛠 Concept Studio</a><a href="steal.html">🧲 What to steal</a></nav>
+<header class="site-head wrap hubhead">
+  <div>
+    <div class="eyebrow">Our game · GameDevelopHer</div>
+    <h1 style="font:700 clamp(28px,5vw,42px)/1.05 var(--f-display);margin:4px 0 6px;letter-spacing:-.02em">Egg Watch</h1>
+    <p class="intro" id="pitch">Swipe match-3 on a square 7×7 board: crack and hatch eggs, then match the chicks so they fledge into birds that crack the next egg.</p>
+  </div>
+  <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <a class="playbig" href="play/egg-watch/">▶ Play Egg Watch</a>
+    <a class="lnk" href="studio.html">Edit in Studio</a>
+  </div>
 </header>
-<main class="wrap"><article class="article" id="doc"><p class="muted">Loading the Egg Watch GDD…</p></article></main>
-<footer class="site-foot wrap">Rendered from <code>data/egg-watch.md</code>. Edit that file to update this page.</footer>
+<main class="wrap hub" id="main" tabindex="-1">
+  <nav class="toc" aria-label="On this page"><details id="tocBox" open><summary>On this page</summary><ol id="toc"></ol></details></nav>
+  <article class="article" id="doc"><p class="muted">Loading the Egg Watch GDD…</p></article>
+</main>
+<footer class="site-foot wrap">Rendered from <code>data/egg-watch.md</code>. Edit that file to update this page; the contents list builds itself from its <code>##</code> headings.</footer>
+<dialog class="lightbox" id="lightbox" aria-label="Image"><button class="closebtn" type="button" id="lbClose" aria-label="Close">✕</button><img id="lbImg" alt=""></dialog>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script>
 (async () => {
-  const doc = document.getElementById('doc');
+  const doc = document.getElementById('doc'), toc = document.getElementById('toc'), tocBox = document.getElementById('tocBox');
+  const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg');
+  document.getElementById('lbClose').onclick = () => lb.close();
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  const slug = t => t.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'section';
+  if (innerWidth < 1000) tocBox.open = false;
+  try { const p = (await (await fetch('data/proposals.json', { cache: 'no-cache' })).json()).proposals?.[0]; if (p?.pitch) document.getElementById('pitch').textContent = p.pitch; } catch (e) { /* static pitch stays */ }
   try {
     const md = await (await fetch('data/egg-watch.md', { cache: 'no-cache' })).text();
     doc.innerHTML = marked.parse(md);
-    const h1 = doc.querySelector('h1'); if (h1) document.title = h1.textContent + ' — Match & Merge X-ray';
+    const h1 = doc.querySelector('h1'); if (h1) { document.title = h1.textContent + ' — Match & Merge X-ray'; h1.remove(); }
+    // ids + contents from the h2 headings
+    const used = new Set();
+    doc.querySelectorAll('h2').forEach(h => {
+      let id = slug(h.textContent), n = 2; while (used.has(id) || (document.getElementById(id) && document.getElementById(id) !== h)) id = slug(h.textContent) + '-' + n++;
+      used.add(id); h.id = id;
+      const a = document.createElement('a'); a.href = '#' + id; a.textContent = h.textContent;
+      a.onclick = () => { if (innerWidth < 1000) tocBox.open = false; };
+      const li = document.createElement('li'); li.append(a); toc.append(li);
+    });
+    if (!toc.children.length) tocBox.closest('nav').hidden = true;
+    // wide tables scroll sideways on phones
+    doc.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'tablewrap'; w.tabIndex = 0; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Table, scroll sideways'); t.replaceWith(w); w.append(t); });
+    // images open full size
+    // images that fail to load (e.g. generated art not delivered yet) become a dashed "Art pending" box
+    const pending = img => { const box = document.createElement('div'); box.className = 'artpending'; box.setAttribute('role', 'img'); box.setAttribute('aria-label', (img.alt || 'Image') + ': art pending');
+      const t = document.createElement('b'); t.textContent = img.alt || 'Image'; const s2 = document.createElement('span'); s2.textContent = 'Art pending'; box.append(t, s2); img.replaceWith(box); };
+    doc.querySelectorAll('img').forEach(img => {
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) { pending(img); return; }
+      img.addEventListener('error', () => pending(img), { once: true });
+      img.loading = 'lazy'; img.classList.add('zoom'); img.tabIndex = 0; img.setAttribute('role', 'button'); img.title = 'Open full size';
+      const open = () => { lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lb.showModal ? lb.showModal() : lb.setAttribute('open', ''); };
+      img.onclick = open; img.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
+    });
+    // current section highlight
+    const links = [...toc.querySelectorAll('a')];
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '0px 0px -70% 0px' });
+    doc.querySelectorAll('h2').forEach(h => io.observe(h));
+    if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
   } catch (e) { console.error(e); doc.textContent = 'Could not load data/egg-watch.md.'; }
 })();
 </script>

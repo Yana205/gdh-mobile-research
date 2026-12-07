@@ -91,24 +91,24 @@
    },
    "levels": [
     {
-     "name": "L1 · Hatchery",
-     "desc": "7×7, 4 colours, 4 eggs in the centre, goal: fledge 4, 25 moves. Only the Feather special is enabled; Owl meter hidden.",
-     "teaches": "Match next to an egg → crack → hatch → match the chick → bird",
-     "winCondition": "Fledge 4 birds before moves run out",
-     "loseCondition": "Out of moves (out-of-moves pop-up)"
-    },
-    {
-     "name": "L2 · Meadow",
-     "desc": "5 colours, 6 eggs incl. 2 on edges/corners, goal 6, 22 moves. Adds Nest Bomb and the Owl meter (tutorial pop-up for the Owl).",
-     "teaches": "Specials and the Owl reach hard eggs; bird-cracks-egg chains",
-     "winCondition": "Fledge 6 birds before moves run out",
+     "name": "Hatchery",
+     "desc": "Tutorial, easy: 3 blue eggs in the centre, 4 tile colours, 15 moves, Feather only, Owl hidden.",
+     "teaches": "Crack, hatch, fledge",
+     "winCondition": "Hatch 3 eggs",
      "loseCondition": "Out of moves"
     },
     {
-     "name": "L3 · Storm Ridge",
-     "desc": "5 colours, 8 eggs incl. 2 Golden Eggs (3 hits; hatch into a Golden Chick that fledges into a bird clearing a cross: row + column), goal 8, 20 moves. Sunburst enabled.",
-     "teaches": "Golden Eggs, Sunburst; the final bird unlocks the Aviary album page",
-     "winCondition": "Fledge 8 birds before moves run out",
+     "name": "Meadow",
+     "desc": "Normal: 7 eggs in two colours, 2 in corners, 5 colours, 14 moves, Feather + Nest Bomb, Owl introduced.",
+     "teaches": "Reach corner eggs",
+     "winCondition": "Hatch 7 eggs",
+     "loseCondition": "Out of moves"
+    },
+    {
+     "name": "Storm Ridge",
+     "desc": "Hard: 8 eggs incl. 2 golden (3 hits, golden bird cracks 2 eggs), 12 moves, all specials.",
+     "teaches": "Golden eggs and chains",
+     "winCondition": "Hatch 8 eggs",
      "loseCondition": "Out of moves"
     }
    ],
@@ -704,7 +704,8 @@
       "Birds still to fledge → keep going"
      ]
     ]
-   }
+   },
+   "playUrl": "play/egg-watch/"
   },
   {
    "id": "A",

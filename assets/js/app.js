@@ -140,6 +140,7 @@ function proposalGlance(g) {
     h('button', { class: 'xbtn', type: 'button', 'aria-expanded': 'false', onclick: () => go(g.key) }, 'Open X-ray ▸'),
     h('a', { class: 'xbtn alt', href: 'studio.html#p=' + encodeURIComponent(p.id) }, 'Edit in Studio ▸')));
   if (p.gddUrl) box.lastChild.append(h('a', { class: 'xbtn alt', href: p.gddUrl }, '📄 Full GDD'));
+  if (p.playUrl) box.lastChild.append(h('a', { class: 'xbtn', href: p.playUrl }, '▶ Play prototype'));
   return box;
 }
 

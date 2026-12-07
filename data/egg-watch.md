@@ -1,6 +1,6 @@
 # Egg Watch: GDD and 3-level progression
 
-*Focus proposal · Dec 6, 2026 · editable version: [Concept Studio](studio.html)*
+*Focus proposal · updated Dec 7, 2026 · [▶ Play the prototype](play/egg-watch/) · editable version: [Concept Studio](studio.html)*
 
 ## Overview
 
@@ -16,7 +16,7 @@ Egg Watch is a swipe match-3 in the Candy Crush mould where every level is won b
 | --- | --- |
 | 3 levels | Hatchery, Meadow, Storm Ridge |
 | 3 mechanics | Match and specials · Egg to chick to bird lifecycle · Mother Owl meter |
-| Win and lose states | Win: goal birds fledged. Lose: out of moves |
+| Win and lose states | Win: hatch the goal number of eggs. Lose: out of moves |
 | Menu | Splash, Nest Map, Settings |
 | Pop-ups | Level goal, Owl tutorial, Win, Out of moves, Starter pack |
 | Sound | 10 events, listed under Screens, pop-ups and sound |
@@ -48,10 +48,10 @@ Two specials swapped together combine (Feather + Feather = cross, Feather + Nest
 
 **Mechanic 2: Egg → Chick → Bird**
 
-1. **Egg.** A speckled egg in one of the five colours sits in a cell and does not fall. It takes 2 hits: the first cracks it, the second hatches it.
+1. **Egg.** A speckled egg in one of the five colours falls with gravity like a tile but can't be matched. It takes 2 hits: the first cracks it, the second hatches it.
 2. **Chick.** The egg becomes a chick tile of the egg's colour. A chick falls and swaps like any tile.
-3. **Bird.** When a chick is part of a match, or caught in a special, it fledges: it becomes a bird, flies to the nearest uncracked or cracked egg and hits it once. If no eggs are left, the bird clears its row on the way out.
-4. **Goal.** Each level asks for a number of birds fledged; the HUD counts them up.
+3. **Bird.** When a chick is part of a match, or caught in a special, it fledges: it becomes a bird, flies to the nearest egg and hits it once. If no eggs are left, the bird flies off the top.
+4. **Goal.** The HUD shows two requirements: moves left, and eggs left to hatch. Hatching the last egg wins the level.
 
 A hit is any match touching the egg, any special whose area covers it, or a bird landing on it. Golden eggs (level 3 only) need 3 hits and hatch a golden chick whose bird clears a cross (its row and column).
 
@@ -59,7 +59,7 @@ A hit is any match touching the egg, any special whose area covers it, or a bird
 
 Every match adds 1 charge and every special adds 2; the meter is full at 10. Tapping the full Owl makes every egg on the board take one hit and costs no move. It is the comeback button when eggs sit in corners.
 
-**Win:** the goal number of birds fledged. Leftover moves turn into birds that fly off the top for bonus coins (the Gardenscapes leftover-moves payout).
+**Win:** the goal number of eggs hatched. Leftover moves turn into birds that fly off the top for bonus coins (the Gardenscapes leftover-moves payout).
 
 **Lose:** moves reach 0 with the goal unmet. The Out of moves pop-up offers +5 moves.
 
@@ -83,18 +83,18 @@ Each level adds exactly one new idea and removes one safety net: level 1 teaches
 
 | | 1 Hatchery | 2 Meadow | 3 Storm Ridge |
 | --- | --- | --- | --- |
-| Teaches | Crack, hatch, fledge | Reach far eggs | Chain hatches |
+| Difficulty | Tutorial, easy | Normal | Hard |
+| Teaches | Crack, hatch, fledge | Reach corner eggs | Golden eggs and chains |
 | Tile colours | 4 | 5 | 5 |
-| Eggs | 4, centre | 6, 2 on edges or corners | 8, 2 of them golden |
-| Goal (birds) | 4 | 6 | 8 |
-| Moves | 25 | 22 | 20 |
+| Eggs to hatch (goal) | 3, one type (blue) | 7, two colours, 2 in corners | 8, including 2 golden |
+| Moves | 15 | 14 | 12 |
 | Specials on | Feather | Feather, Nest Bomb | All three |
 | Owl meter | Hidden | Introduced | On |
-| Element types | 3 (tile, egg, chick) | 4 (+ Owl) | 4 (+ golden egg) |
-| First-try win target | about 90% | about 70% | about 45% |
+| New element | Egg, chick | Owl | Golden egg (3 hits, its bird cracks 2 eggs) |
+| Bot playtest: moves left at win | won using 2 to 5 moves | 1 to 10 of 14 | 0 to 5 of 12, 1 loss in 6 |
 | Mood | Morning, calm | Midday, breezy | Dusk, wind and rain |
 
-The win targets and move counts are starting values for playtests, not tested numbers. Tune moves so a lost level usually ends one or two birds short.
+Move counts were tuned with an automated playtest bot that always picks a move next to an egg; human players are less efficient, so expect more losses on levels 2 and 3. Tune moves so a lost level usually ends one or two birds short.
 
 **Level 1: Hatchery (tutorial)**
 
@@ -105,15 +105,15 @@ The win targets and move counts are starting values for playtests, not tested nu
 
 **Level 2: Meadow**
 
-- Two eggs sit in corners where plain matches rarely reach. The answer is a Feather, a Nest Bomb or the Owl.
+- Seven eggs in two colours (blue and yellow), two of them in the bottom corners where plain matches rarely reach. The answer is a Feather, a Nest Bomb or the Owl.
 - The Owl meter appears with a one-screen tutorial pop-up the first time it fills.
-- Second idea: specials hit eggs in their whole area. A Feather along the bottom row hitting two eggs at once is the scripted "aha".
+- Second idea: specials hit eggs in their whole area. A Feather along the bottom row hitting two eggs at once is the "aha".
 
 **Level 3: Storm Ridge**
 
-- Two golden eggs need 3 hits and hatch golden chicks whose birds clear a cross.
-- Eggs are spaced so that at least one bird-cracks-egg chain is needed to finish in 20 moves.
-- Sunburst is unlocked; swapping it with a chick's colour fledges every chick of that colour at once, the biggest moment in the game.
+- New egg version: two golden eggs need 3 hits and hatch golden chicks. A golden chick's bird cracks two eggs instead of one, so more birds are in the air at once.
+- Eggs sit on all four edges, and 12 moves for 8 eggs means at least one bird-cracks-egg chain is needed.
+- Sunburst is unlocked; swapping it with a chick's colour fledges every chick of that colour at once.
 - The last bird of the level flies to the Nest Map and unlocks the Aviary page.
 
 **What to borrow, with references**
@@ -163,6 +163,12 @@ Six screens and five pop-ups cover the brief; the board screen is the only one t
 | UI tap | Soft pop |
 
 ## Art concept brief
+
+**Wireframes to start from** (greybox, 390×844, captured from the playable build). Pink labels name each UI element; dashed ovals are eggs, thick circles are chicks, thick squares are specials.
+
+| 01 Nest Map | 02 Gameplay, every object | 03 Out of moves pop-up |
+| --- | --- | --- |
+| ![Nest Map wireframe](play/egg-watch/wireframes/01-nest-map.png) | ![Gameplay wireframe](play/egg-watch/wireframes/02-gameplay-board.png) | ![Out of moves wireframe](play/egg-watch/wireframes/03-out-of-moves-popup.png) |
 
 The art goal is instant readability at phone size: chunky, round, soft-shaded 2D with one strong silhouette per element and a palette that shifts from morning to dusk across the three levels. About 45 sprites in total.
 
@@ -229,6 +235,9 @@ The lifecycle must be playable with grey boxes by day 4, because it is the riski
 - Should a lost level show how many birds were missing, to make the near-miss visible?
 
 ## Sources
+
+**Coding the match-3 and feel (used in the prototype):** [How to make a game like Candy Crush, part 3 (Kodeco)](https://www.raywenderlich.com/?p=132117) · [The logic behind match-3 games (Azumo)](https://azumo.com/insights/the-logic-behind-match-3-games) · [Phaser match-3 tutorial](https://generalistprogrammer.com/tutorials/phaser-match-3-puzzle-tutorial) · [Six Match postmortem: junction matches](https://gamedeveloper.com/design/six-match-or-how-i-learned-to-stop-worrying-and-finish-the-game) · [CS50 Games match-3 notes](https://cs50.harvard.edu/games/notes/3/) · [Juice it or lose it (video)](https://www.youtube.com/watch?v=Fy0aCDmgnxg) · [Angry Birds Match hatchlings (App Store story)](https://apps.apple.com/us/story/id1293104353)
+
 
 - [Playrix level design rules](https://gameworldobserver.com/2019/09/27/playrix-levels-elements-match-3), Game World Observer
 - [Royal Match: the new king from Turkey](https://www.deconstructoroffun.com/blog/2021/3/21/royal-match-the-new-king-from-turkey), Deconstructor of Fun

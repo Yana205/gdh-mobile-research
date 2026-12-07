@@ -65,3 +65,12 @@ Playwright suites used so far live outside the repo (`/home/claude/tools/test_si
 - Proposals B and C: X-ray rows, levels and sound lists were written from the 3-concept summary; the team should review them in the Studio.
 - The Elementals card uses the hand-coded demo; its data rows in proposals.json are a simplified mirror for the Studio preview. Keep them in sync if the design changes.
 - Script/style links carry ?v=<date> cache-bust tags; bump them on every release (sed one-liner in this file's history).
+
+## Egg Watch playable prototype (play/egg-watch/)
+- One self-contained file: `play/egg-watch/index.html` (no libraries). Levels are the `LEVELS` array at the top of the script: colours, moves, goal, eggs (row, col, colour, gold), enabled specials, Owl on/off.
+- HUD requirements: moves left + eggs left to hatch. Win = all goal eggs hatched; lose = 0 moves → Out of moves pop-up (mock ad / 900 coins / give up).
+- Sources (mechanic, animation, match-3 code) are in the game's Sources screen and in `data/egg-watch.md`.
+- URL flags: `?level=1..3` start a level · `?seed=N` repeatable board · `?wire=1` greybox mode · `?wire=1&screen=map|board|lose&level=N&title=...` wireframe captures.
+- Playtest bot: `python3 tools/egg-watch-playtest.py 1,2,3 5` (needs a local server on :8799 serving the repo root). Last tuning (Dec 7): L1 won using 2–5 moves; L2 1–10 of 14 left; L3 0–5 of 12 left, 1 loss in 6.
+- Wireframes for art: `python3 tools/egg-watch-wireframes.py` → `play/egg-watch/wireframes/*.png` (390×844 @2x).
+- Next steps: art pass on top of the wireframes; real 7×7 Egg Watch in the site X-ray is still a 6×6 stand-in.

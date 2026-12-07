@@ -422,3 +422,7 @@ dialog.lightbox .closebtn{position:absolute;top:8px;right:8px;background:rgba(0,
 .artpending b{color:var(--ink);font:600 13px var(--f-body)}
 .artpending span{font:600 11px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:#b36b00}
 .article p,.article li,.article td{overflow-wrap:anywhere}
+/* Egg Watch hub: wireframe / art table — phone-shaped thumbnails side by side */
+.article table img.zoom,.article table .artpending{width:min(220px,40vw);max-width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.article table .artpending{aspect-ratio:390/844;min-height:0}
+.article table td:first-child{min-width:140px}

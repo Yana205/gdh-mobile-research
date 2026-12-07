@@ -24,7 +24,9 @@ Level 1 is the template. Levels 2 and 3 reuse the same components, behaviours an
 
 ### 1. Layout
 
-![Level 1 idle board](play/egg-watch/wireframes/01-idle-board.png)
+| 01 Idle board | 02 First match → crack | 03 Second match → hatch |
+| --- | --- | --- |
+| ![Idle board wireframe](play/egg-watch/wireframes/01-idle-board.png) | ![Crack wireframe](play/egg-watch/wireframes/02-hatch-by-swipe.png) | ![Hatch wireframe](play/egg-watch/wireframes/03-swipe-bird-fledge.png) |
 
 | Item | Where | Value |
 | --- | --- | --- |
@@ -70,13 +72,9 @@ One egg takes at most 1 hit per cascade step, so a big match can't hatch it alon
 
 | Beat | Tip line | Wireframe |
 | --- | --- | --- |
-| Start | "Swipe birds to make 3 next to the egg" + hand | 01 above |
-| First crack | "Cracked! One more match next to it" | 02 below |
-| First hatch | "It hatched! The bird flies away. Hatch them all" | 03 below |
-
-| 02 First match → crack | 03 Second match → hatch |
-| --- | --- |
-| ![Crack wireframe](play/egg-watch/wireframes/02-hatch-by-swipe.png) | ![Hatch wireframe](play/egg-watch/wireframes/03-swipe-bird-fledge.png) |
+| Start | "Swipe birds to make 3 next to the egg" + hand | 01 |
+| First crack | "Cracked! One more match next to it" | 02 |
+| First hatch | "It hatched! The bird flies away. Hatch them all" | 03 |
 
 ### 5. Animation and sound library (shared by all 3 levels)
 
